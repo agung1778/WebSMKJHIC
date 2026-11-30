@@ -135,9 +135,11 @@ class IntentEngine
     /** @var array<string,array<int,string>> */
     public const INTENT_CATEGORIES = [
         'spmb' => ['spmb'],
+        'fee' => ['spmb', 'contact'],
         'major_list' => ['major'],
         'major_detail' => ['major'],
-        'teacher' => ['teacher'],
+        'leader' => ['leader', 'teacher'],
+        'teacher' => ['teacher', 'leader'],
         'facility' => ['facility'],
         'extracurricular' => ['extracurricular'],
         'achievement' => ['achievement'],
@@ -176,6 +178,22 @@ class IntentEngine
             [
                 'name' => 'whoami_help',
                 'patterns' => ['bisa bantu', 'tolong bantu', 'bisa jelasin', 'bantu dong', 'help'],
+            ],
+            [
+                'name' => 'leader',
+                'patterns' => [
+                    'kepala sekolah', 'kepsek', 'siapa kepala sekolah', 'kepala smk',
+                    'pimpinan', 'struktur', 'waka', 'wakil kepala', 'kepala sekolahnya',
+                    'direktur', 'ketua yayasan',
+                ],
+            ],
+            [
+                'name' => 'fee',
+                'patterns' => [
+                    'biaya', 'biaya masuk', 'biaya pendaftaran', 'spp', 'uang gedung',
+                    'uang pangkal', 'biaya spp', 'biaya sekolah', 'berapa biaya',
+                    'uang sekolah', 'beasiswa', 'tarif', 'biaya pendidikan',
+                ],
             ],
             [
                 'name' => 'spmb',

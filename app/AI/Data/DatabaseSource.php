@@ -91,8 +91,29 @@ class DatabaseSource implements KnowledgeSource
     {
         return $this->guard(function () {
             $out = [];
+            $allMajors = Major::orderBy('id')->get();
 
-            foreach (Major::orderBy('id')->get() as $major) {
+            // Summary record: Semua Jurusan
+            $linesSummary = [
+                "SMK Amaliah memiliki 9 program keahlian (jurusan) unggulan yang terakreditasi:",
+                "- SMK Amaliah 1 (Teknologi & Desain Kreatif): PPLG (Pemrograman Perangkat Lunak dan Gim), TJKT (Teknik Komputer & Jaringan), DKV (Desain Komunikasi Visual), Animasi.",
+                "- SMK Amaliah 2 (Bisnis, Manajemen & Pariwisata): AKL (Akuntansi dan Keuangan Lembaga), MP (Manajemen Perkantoran), BR (Bisnis Retail), LPS (Layanan Perbankan Syariah), DPB (Desain & Produksi Busana).",
+            ];
+            $out[] = KnowledgeRecord::make(
+                'major_all_summary',
+                'major',
+                'Daftar Semua Jurusan SMK Amaliah 1 & 2',
+                implode("\n", $linesSummary)
+            )
+                ->withSourceUrl(url('/majors'))
+                ->withKeywords([
+                    'jurusan', 'prodi', 'program studi', 'daftar jurusan', 'jurusan apa saja',
+                    'jurusan apa aja', 'pilihan jurusan', 'semua jurusan', 'kompetensi keahlian',
+                    'smk amaliah 1', 'smk amaliah 2',
+                ])
+                ->withMetadata(['field' => 'summary']);
+
+            foreach ($allMajors as $major) {
                 $url = url('/majors/' . $major->id);
 
                 $out[] = KnowledgeRecord::make(
@@ -330,6 +351,36 @@ class DatabaseSource implements KnowledgeSource
         return $this->guard(function () {
             $out = [];
 
+            // Summary Record: Kepala Sekolah & Pimpinan Inti
+            $leaderSummary = [
+                "Pimpinan dan Kepala Sekolah SMK Amaliah 1 & 2 Ciawi Bogor:",
+                "1. Kepala Sekolah SMK Amaliah 1: Isma Tri Pamungkas, S.Pd., Gr (Menaungi bidang Teknologi Informasi & Seni Desain: PPLG, TJKT, DKV, Animasi).",
+                "2. Kepala Sekolah SMK Amaliah 2: Amirudin Muslim, M.M., M.Pd., Gr (Menaungi bidang Bisnis, Manajemen & Pariwisata: AKL, MP, BR, LPS, DPB).",
+                "3. Wakil Kepala Sekolah (Waka) & Pimpinan:",
+                "- Waka Kurikulum SMK 1: Rd. Hendriawan Tansyah, S.T., Gr., ACA., MTA.",
+                "- Waka Kurikulum SMK 2: Siti Wadiah, SE.I., MM., Gr.",
+                "- Waka Kesiswaan SMK 1: Syahrul Ramdoni, S.I.Kom., Gr.",
+                "- Waka Kesiswaan SMK 2: Gilang Gumilar, SE.I., M.Pd., Gr.",
+                "- Waka Hubungan Industri (Hubin) SMK 1: Muhamad Romdoni, S.I.Kom.",
+                "- Waka Hubungan Industri (Hubin) SMK 2: Yulianti Ramadhan, S.Pd., Gr.",
+                "- Waka Sarana dan Prasarana: Abdul Azis Sudrajat, S.Kom., Gr., MOS.",
+                "- Kepala Tata Usaha (TU): Yeni Latifah, S.Kom., Gr.",
+            ];
+
+            $out[] = KnowledgeRecord::make(
+                'leadership_summary',
+                'leader',
+                'Pimpinan dan Kepala Sekolah SMK Amaliah 1 & 2',
+                implode("\n", $leaderSummary)
+            )
+                ->withSourceUrl(url('/about'))
+                ->withKeywords([
+                    'kepala sekolah', 'kepsek', 'siapa kepala sekolah', 'kepala sekolah smk amaliah 1',
+                    'kepala sekolah smk amaliah 2', 'pimpinan', 'struktur', 'waka', 'wakil kepala',
+                    'kepala sekolahnya', 'isma tri pamungkas', 'amirudin muslim',
+                ])
+                ->withMetadata(['field' => 'leadership_summary']);
+
             foreach (Teacher::orderBy('id')->get() as $teacher) {
                 $lines = [
                     $teacher->name,
@@ -344,9 +395,14 @@ class DatabaseSource implements KnowledgeSource
                     $lines[] = 'Unit: ' . $teacher->school;
                 }
 
+                $posLower = strtolower((string) $teacher->position);
+                $isKepsek = str_contains($posLower, 'kepala smk') || str_contains($posLower, 'kepala sekolah');
+                $isWaka = str_contains($posLower, 'wakil') || str_contains($posLower, 'waka');
+                $isKaprog = str_contains($posLower, 'kepala kompetensi') || str_contains($posLower, 'kaprog');
+
                 $out[] = KnowledgeRecord::make(
                     'teacher',
-                    'teacher',
+                    $isKepsek ? 'leader' : 'teacher',
                     'Guru ' . $teacher->name,
                     implode("\n", $lines)
                 )
@@ -357,7 +413,15 @@ class DatabaseSource implements KnowledgeSource
                         $teacher->subject,
                         'guru',
                         'pengajar',
-                        strtolower((string) $teacher->position),
+                        $posLower,
+                        $isKepsek ? 'kepala sekolah' : null,
+                        $isKepsek ? 'kepsek' : null,
+                        $isKepsek ? 'pimpinan' : null,
+                        $isWaka ? 'wakil kepala sekolah' : null,
+                        $isWaka ? 'waka' : null,
+                        $isKaprog ? 'kepala jurusan' : null,
+                        $isKaprog ? 'kaprog' : null,
+                        $teacher->school,
                     ]))
                     ->withMetadata([
                         'field' => 'teacher',
@@ -624,8 +688,11 @@ class DatabaseSource implements KnowledgeSource
                         $leader->position,
                         'pimpinan',
                         'kepala',
+                        'kepala sekolah',
+                        'kepsek',
                         'direktur',
                         'ketua',
+                        $leader->school,
                     ]))
                     ->withMetadata(['field' => 'leader', 'position' => $leader->position]);
             }

@@ -158,6 +158,25 @@ class AIEngine
                     $result['breakdown']['intent_category'] = $categoryBoost;
                 }
 
+                // Berikan booster kuat untuk dokumen rangkuman bila cocok dengan intent daftar/umum
+                $titleLower = mb_strtolower((string) $item['knowledge']->title);
+                $isSummary = false;
+                if ($intent === 'major_list' && (str_contains($titleLower, 'semua jurusan') || str_contains($titleLower, 'daftar semua jurusan'))) {
+                    $isSummary = true;
+                } elseif ($intent === 'extracurricular' && (str_contains($titleLower, 'daftar ekstrakurikuler') || str_contains($titleLower, 'semua ekstrakurikuler'))) {
+                    $isSummary = true;
+                } elseif ($intent === 'leader' && (str_contains($titleLower, 'pimpinan dan kepala') || str_contains($titleLower, 'kepala sekolah'))) {
+                    $isSummary = true;
+                } elseif ($intent === 'fee' && (str_contains($titleLower, 'biaya pendaftaran') || str_contains($titleLower, 'spp'))) {
+                    $isSummary = true;
+                }
+
+                if ($isSummary) {
+                    $result['score'] = 1.0;
+                    $result['confidence'] = max($result['confidence'], 0.95);
+                    $result['breakdown']['summary_boost'] = 0.45;
+                }
+
                 $evaluated[] = $result;
             }
 
@@ -169,9 +188,32 @@ class AIEngine
                     $evaluated
                 );
 
+                // Tarik dokumen ringkasan khusus sesuai intent bila belum ada di evaluated
+                $targetedTitles = match ($intent) {
+                    'major_list' => ['%Semua Jurusan%'],
+                    'extracurricular' => ['%Daftar Ekstrakurikuler%'],
+                    'leader' => ['%Pimpinan dan Kepala Sekolah%', '%Kepala Sekolah SMK Amaliah 1%', '%Kepala Sekolah SMK Amaliah 2%'],
+                    'fee' => ['%Biaya Pendaftaran, SPP%'],
+                    default => [],
+                };
+
+                foreach ($targetedTitles as $pattern) {
+                    $targeted = \App\Models\AiKnowledge::where('title', 'like', $pattern)
+                        ->whereNotIn('id', $existingIds)
+                        ->first();
+                    if ($targeted) {
+                        $res = $this->relevance->evaluate($targeted, 1.0, $queryTokens, $expanded, $maxSearchScore);
+                        $res['score'] = 1.0;
+                        $res['confidence'] = 0.96;
+                        $res['breakdown']['targeted_intent'] = 1.0;
+                        $evaluated[] = $res;
+                        $existingIds[] = $targeted->id;
+                    }
+                }
+
                 $boosted = \App\Models\AiKnowledge::whereIn('category', $intentCategories)
                     ->whereNotIn('id', $existingIds)
-                    ->limit(3)
+                    ->limit(4)
                     ->get();
 
                 foreach ($boosted as $knowledge) {
@@ -195,8 +237,13 @@ class AIEngine
                 }
             }
 
-            // 5. Urutkan berdasarkan score desc
-            usort($evaluated, static fn ($a, $b): int => $b['score'] <=> $a['score']);
+            // 5. Urutkan berdasarkan score desc, lalu confidence desc bila tie
+            usort($evaluated, static function ($a, $b): int {
+                if ($b['score'] !== $a['score']) {
+                    return $b['score'] <=> $a['score'];
+                }
+                return $b['confidence'] <=> $a['confidence'];
+            });
 
             // 6. Context & sources
             $topScore = $evaluated !== [] ? (float) $evaluated[0]['score'] : 0.0;
@@ -433,7 +480,9 @@ class AIEngine
         'instagram', 'facebook', 'youtube', 'visi', 'misi', 'yayasan',
         'profil', 'sejarah', 'statistik', 'jumlah', 'mata pelajaran', 'nilai',
         'kurikulum', 'wali kelas', 'kapro', 'kepala sekolah', 'alumni',
-        'testimoni', 'beasiswa', 'rekrutmen', 'smk',
+        'testimoni', 'beasiswa', 'rekrutmen', 'smk', 'biaya', 'spp',
+        'uang gedung', 'uang pangkal', 'biaya pendaftaran', 'uang sekolah',
+        'kepsek', 'pimpinan',
     ];
 
     /**
@@ -443,6 +492,6 @@ class AIEngine
      */
     protected const SCOPE_WORDS = [
         'lab', 'ekskul', 'paskibra', 'osis', 'rohis', 'juara', 'lomba',
-        'prodi', 'smk',
+        'prodi', 'smk', 'spp', 'waka', 'kepsek',
     ];
 }

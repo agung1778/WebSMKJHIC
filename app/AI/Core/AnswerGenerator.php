@@ -87,8 +87,8 @@ class AnswerGenerator
             return 'Maaf, saya belum menemukan informasi yang sesuai di data sekolah. Bisa Anda coba mengutarakan dengan kata lain atau tanyakan seputar jurusan, pendaftaran, fasilitas, atau kegiatan sekolah?';
         }
 
-        // Jawaban berbasis konteks (extractive ringkas)
-        $answer = $this->buildFromContext($question, $context);
+        // Jawaban berbasis konteks (extractive ringkas & terstruktur)
+        $answer = $this->buildFromContext($question, $context, $intent, $sources);
 
         if ($answer === '') {
             return 'Maaf, saya tidak bisa menyusun jawaban yang jelas dari data yang tersedia.';
@@ -105,7 +105,7 @@ class AnswerGenerator
     protected function splitSentences(string $text): array
     {
         $protected = (string) preg_replace_callback(
-            '/\b(Jl|No|Rt|Rw|Kp|Kec|Kab|Prov|dsb|dll|utsb|pt|_cv|tb)\./iu',
+            '/\b(Jl|No|Rt|Rw|Kp|Kec|Kab|Prov|dsb|dll|utsb|pt|_cv|tb|SE|S\.Pd|M\.Pd|S\.Kom|M\.Kom|Gr|Ir|Dr|Drs)\./iu',
             static fn (array $m): string => str_replace('.', "\u{2024}", $m[0]),
             $text
         );
@@ -120,63 +120,164 @@ class AnswerGenerator
         return $out;
     }
 
-    protected function buildFromContext(string $question, string $context): string
+    /**
+     * Menyusun jawaban dari konteks dokumen dengan mempertahankan struktur dan kejelasan informasi.
+     */
+    protected function buildFromContext(string $question, string $context, string $intent = 'general', array $sources = []): string
     {
-        $blocks = preg_split('/\R{2,}/u', $context, -1, PREG_SPLIT_NO_EMPTY) ?: [];
-        $sentences = [];
+        $rawBlocks = preg_split('/\R*---\R*/u', $context, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        if ($rawBlocks === []) {
+            return '';
+        }
 
-        foreach ($blocks as $block) {
-            // Buang prefix kategori [MAJOR] dan separator.
-            $block = (string) preg_replace('/^\[[A-Z_]+\]\s*/u', '', trim($block));
-            $block = str_replace('---', ' ', $block);
-            $block = trim($block);
+        $cleanedBlocks = [];
+        foreach ($rawBlocks as $b) {
+            $clean = (string) preg_replace('/^\[[A-Z_]+\]\s*/u', '', trim($b));
+            if ($clean !== '') {
+                $cleanedBlocks[] = $clean;
+            }
+        }
 
-            if ($block === '') {
-                continue;
+        if ($cleanedBlocks === []) {
+            return '';
+        }
+
+        // 1. Prioritaskan blok yang paling relevan dengan intent khusus:
+        if ($intent === 'major_list') {
+            foreach ($cleanedBlocks as $block) {
+                if (stripos($block, 'SMK Amaliah 1') !== false && stripos($block, 'SMK Amaliah 2') !== false) {
+                    return $this->formatStructuredBlock($block);
+                }
+            }
+        }
+
+        if ($intent === 'leader') {
+            $qLower = mb_strtolower($question);
+            if (str_contains($qLower, 'amaliah 1') || str_contains($qLower, 'smk 1') || str_contains($qLower, 'smk1')) {
+                foreach ($cleanedBlocks as $block) {
+                    if (stripos($block, 'Kepala Sekolah SMK Amaliah 1 -') !== false || stripos($block, 'Kepala Sekolah SMK Amaliah 1:') !== false) {
+                        return $this->formatStructuredBlock($block);
+                    }
+                }
             }
 
-            // Pecah menjadi kalimat. Abbreviation umum (Jl., No., dsb.) tidak
-            // dianggap sebagai akhir kalimat.
-            $parts = $this->splitSentences($block);
+            if (str_contains($qLower, 'amaliah 2') || str_contains($qLower, 'smk 2') || str_contains($qLower, 'smk2')) {
+                foreach ($cleanedBlocks as $block) {
+                    if (stripos($block, 'Kepala Sekolah SMK Amaliah 2 -') !== false || stripos($block, 'Kepala Sekolah SMK Amaliah 2:') !== false) {
+                        return $this->formatStructuredBlock($block);
+                    }
+                }
+            }
 
+            foreach ($cleanedBlocks as $block) {
+                if (stripos($block, 'Pimpinan dan Kepala Sekolah') !== false) {
+                    return $this->formatStructuredBlock($block);
+                }
+            }
+        }
+
+        if ($intent === 'spmb') {
+            $spmbParts = [];
+            foreach ($cleanedBlocks as $block) {
+                if (stripos($block, 'Penerimaan murid baru') !== false || stripos($block, 'Detail Pendaftaran') !== false || stripos($block, 'Gelombang') !== false) {
+                    $spmbParts[] = $block;
+                }
+            }
+            if ($spmbParts !== []) {
+                return $this->formatStructuredBlock(implode("\n", array_unique($spmbParts)));
+            }
+        }
+
+        if ($intent === 'fee') {
+            foreach ($cleanedBlocks as $block) {
+                if (stripos($block, 'Biaya Pendaftaran') !== false || stripos($block, 'SPP') !== false) {
+                    return $this->formatStructuredBlock($block);
+                }
+            }
+        }
+
+        if ($intent === 'extracurricular') {
+            foreach ($cleanedBlocks as $block) {
+                if (stripos($block, 'Daftar Ekstrakurikuler') !== false) {
+                    return $this->formatStructuredBlock($block);
+                }
+            }
+        }
+
+        if ($intent === 'location' || $intent === 'contact') {
+            foreach ($cleanedBlocks as $block) {
+                if (stripos($block, 'Kontak') !== false || stripos($block, 'Alamat') !== false || stripos($block, 'WhatsApp') !== false) {
+                    return $this->formatStructuredBlock($block);
+                }
+            }
+        }
+
+        // 2. Jika blok teratas memiliki struktur poin/baris yang rapi (misal profil, kontak, guru, fasilitas), gunakan blok teratas secara utuh
+        $firstBlock = $cleanedBlocks[0];
+
+        // Jika blok teratas berisi multi-line info (seperti Nama Guru, Jabatan, Mapel), rapikan barisnya:
+        if (substr_count($firstBlock, "\n") >= 1 && mb_strlen($firstBlock) <= 600) {
+            return $this->formatStructuredBlock($firstBlock);
+        }
+
+        // 3. Fallback: Ekstraksi kalimat terbaik dari beberapa blok pertama
+        $sentences = [];
+        foreach ($cleanedBlocks as $block) {
+            $parts = $this->splitSentences($block);
             foreach ($parts as $part) {
                 $part = trim($part);
-
-                if ($part === '' || mb_strlen($part) <= 8) {
+                if ($part === '' || mb_strlen($part) <= 10) {
                     continue;
                 }
-
                 $sentences[] = $part;
             }
         }
 
         if ($sentences === []) {
-            return '';
+            return $this->formatStructuredBlock($firstBlock);
         }
 
-        // Buang kalimat yang isinya sama dengan kalimat sebelumnya
-        // (serang terjadi karena title dan content memakai frasa mirip).
+        // Deduplikasi kalimat yang mirip
         $unique = [];
-
         foreach ($sentences as $sentence) {
             $isDuplicate = false;
-
             foreach ($unique as $kept) {
-                if (Similarity::ratio($kept, $sentence) >= 0.82) {
+                if (Similarity::ratio($kept, $sentence) >= 0.80) {
                     $isDuplicate = true;
                     break;
                 }
             }
-
             if (! $isDuplicate) {
                 $unique[] = $sentence;
             }
         }
 
-        $picked = array_slice($unique, 0, 2);
+        // Ambil hingga 3 kalimat terpenting
+        $picked = array_slice($unique, 0, 3);
+        $result = trim(implode(' ', $picked));
 
-        // Bila kalimat pertama hanya berupa judul tanpa titik, gabungkan
-        // dengan kalimat berikutnya agar terbaca seperti jawaban.
-        return trim(implode(' ', $picked));
+        return $result;
+    }
+
+    /**
+     * Merapikan blok teks berbaris atau berpoin agar terbaca indah.
+     */
+    protected function formatStructuredBlock(string $block): string
+    {
+        // Pisahkan bullet points atau nomor urut ke baris baru jika tergabung
+        $block = (string) preg_replace('/(?<=[.!?:\n])\s+(?=[-•*]|\d+\.\s+)/u', "\n", $block);
+
+        $lines = preg_split('/\R+/u', trim($block)) ?: [];
+        $out = [];
+
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if ($line === '') {
+                continue;
+            }
+            $out[] = $line;
+        }
+
+        return implode("\n", $out);
     }
 }

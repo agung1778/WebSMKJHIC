@@ -113,6 +113,8 @@ class DefaultSeeder
             ['name' => 'thanks', 'description' => 'Ucapan terima kasih', 'patterns' => ['terima kasih', 'makasih']],
             ['name' => 'bye', 'description' => 'Penutup percakapan', 'patterns' => ['sampai jumpa', 'dadah', 'wassalam']],
             ['name' => 'spmb', 'description' => 'Informasi pendaftaran', 'patterns' => ['spmb', 'ppdb', 'cara daftar', 'pendaftaran', 'daftar']],
+            ['name' => 'fee', 'description' => 'Biaya pendaftaran dan SPP', 'patterns' => ['biaya', 'biaya masuk', 'biaya pendaftaran', 'spp', 'uang gedung', 'uang pangkal', 'biaya spp', 'biaya sekolah', 'beasiswa']],
+            ['name' => 'leader', 'description' => 'Pimpinan dan Kepala Sekolah', 'patterns' => ['kepala sekolah', 'kepsek', 'siapa kepala sekolah', 'pimpinan', 'struktur', 'waka', 'wakil kepala']],
             ['name' => 'major_list', 'description' => 'Daftar jurusan', 'patterns' => ['jurusan apa aja', 'daftar jurusan', 'pilihan jurusan']],
             ['name' => 'major_detail', 'description' => 'Detail satu jurusan', 'patterns' => ['tentang jurusan', 'deskripsi jurusan']],
             ['name' => 'teacher', 'description' => 'Informasi guru', 'patterns' => ['guru', 'pengajar', 'siapa yang mengajar']],
