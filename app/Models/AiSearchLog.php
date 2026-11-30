@@ -9,16 +9,20 @@ class AiSearchLog extends Model
     protected $table = 'ai_search_logs';
 
     protected $fillable = [
-        'query', 'normalized_query', 'intent', 'entities',
-        'keywords', 'matched', 'confidence', 'answered', 'duration_ms',
+        'question',
+        'intent',
+        'entities',
+        'expanded_terms',
+        'method',
+        'result_count',
+        'top_score',
+        'duration_ms',
     ];
 
     protected $casts = [
-        'entities'     => 'array',
-        'keywords'     => 'array',
-        'matched'      => 'array',
-        'confidence'   => 'float',
-        'answered'     => 'boolean',
-        'duration_ms'  => 'integer',
+        'entities'       => 'array',
+        'expanded_terms' => 'array',
+        'top_score'      => 'float',
+        'duration_ms'    => 'float',
     ];
 }

@@ -50,6 +50,9 @@ use App\Http\Controllers\PublicPage\AIChatbotController;
 use App\Http\Controllers\PublicPage\PublicDownloadController;
 use App\Http\Controllers\PublicPage\PublicPkkController;
 use App\Http\Controllers\DownloadController;
+use App\Http\Controllers\AiCustomKnowledgeController;
+use App\Http\Controllers\AiLearningController;
+use App\Http\Controllers\AiSettingController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -272,5 +275,26 @@ Route::middleware(['auth', 'role:admin,superadmin'])->group(function () {
         Route::put('/tiktok-posts/{tiktokPost}', [TiktokPostController::class, 'update'])->name('tiktok-posts.update');
         Route::post('/tiktok-posts/{tiktokPost}/toggle', [TiktokPostController::class, 'toggle'])->name('tiktok-posts.toggle');
         Route::delete('/tiktok-posts/{tiktokPost}', [TiktokPostController::class, 'destroy'])->name('tiktok-posts.destroy');
+
+        // AI Chatbot & Knowledge Hub Management
+        Route::prefix('ai')->name('ai.')->group(function () {
+            // Basis Pengetahuan Kustom / Tanya-Jawab
+            Route::post('knowledge/reindex', [AiCustomKnowledgeController::class, 'reindex'])->name('knowledge.reindex');
+            Route::post('knowledge/{knowledge}/toggle', [AiCustomKnowledgeController::class, 'toggleStatus'])->name('knowledge.toggle');
+            Route::resource('knowledge', AiCustomKnowledgeController::class);
+
+            // Belajar Mandiri AI & Pertanyaan Pengunjung
+            Route::get('learning', [AiLearningController::class, 'index'])->name('learning.index');
+            Route::post('learning/{log}/suggest', [AiLearningController::class, 'suggest'])->name('learning.suggest');
+            Route::post('learning/{log}/approve', [AiLearningController::class, 'approve'])->name('learning.approve');
+            Route::post('learning/{log}/ignore', [AiLearningController::class, 'ignore'])->name('learning.ignore');
+            Route::delete('learning/{log}', [AiLearningController::class, 'destroy'])->name('learning.destroy');
+            Route::post('learning/clear-ignored', [AiLearningController::class, 'clearIgnored'])->name('learning.clear-ignored');
+
+            // Pengaturan AI (Gemini / Groq / Model)
+            Route::get('settings', [AiSettingController::class, 'index'])->name('settings.index');
+            Route::put('settings', [AiSettingController::class, 'update'])->name('settings.update');
+            Route::post('settings/test', [AiSettingController::class, 'testConnection'])->name('settings.test');
+        });
     });
 });

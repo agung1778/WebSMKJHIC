@@ -69,11 +69,11 @@ class AnswerGenerator
             return $this->byeReplies[array_rand($this->byeReplies)];
         }
 
-        // 2. Jika LLM Gemini aktif, gunakan RAG untuk menyintesis jawaban yang luwes dan akurat
+        // 2. Jika LLM (Gemini / Groq) aktif, gunakan RAG untuk menyintesis jawaban yang luwes dan akurat
         if ($this->gemini->isAvailable()) {
             $llmReply = $this->gemini->generate($question, $context, $history);
             if (!empty($llmReply)) {
-                $this->engineUsed = 'gemini';
+                $this->engineUsed = $this->gemini->provider() === 'groq' ? 'groq' : 'gemini';
                 return $llmReply;
             }
         }

@@ -2,18 +2,21 @@
 
 namespace App\AI\LLM;
 
+use App\Models\AiSetting;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class GeminiClient
 {
+    protected string $provider;
     protected string $apiKey;
     protected string $model;
     protected int $timeout;
     protected float $temperature;
     protected int $maxTokens;
     protected ?string $customSystemPrompt;
+    protected bool $isEnabled;
 
     public function __construct(
         ?string $apiKey = null,
@@ -21,46 +24,182 @@ class GeminiClient
         ?int $timeout = null,
         ?float $temperature = null,
         ?int $maxTokens = null,
-        ?string $customSystemPrompt = null
+        ?string $customSystemPrompt = null,
+        ?string $provider = null
     ) {
-        $this->apiKey = $apiKey ?? (string) config('ai.llm.api_key', '');
-        $this->model = $model ?? (string) config('ai.llm.model', 'gemini-1.5-flash');
-        $this->timeout = $timeout ?? (int) config('ai.llm.timeout', 8);
-        $this->temperature = $temperature ?? (float) config('ai.llm.temperature', 0.4);
-        $this->maxTokens = $maxTokens ?? (int) config('ai.llm.max_tokens', 800);
-        $this->customSystemPrompt = $customSystemPrompt ?? config('ai.llm.system_prompt');
+        $setting = null;
+        try {
+            $setting = class_exists(AiSetting::class) ? AiSetting::current() : null;
+        } catch (Throwable) {
+            $setting = null;
+        }
+
+        $this->provider = $provider
+            ?? ($setting?->provider ?? (string) config('ai.llm.driver', 'gemini'));
+
+        $this->apiKey = $apiKey
+            ?? ($setting?->api_key ? trim($setting->api_key) : (string) config('ai.llm.api_key', ''));
+
+        $this->model = $model
+            ?? ($setting?->model ?? (string) config('ai.llm.model', 'gemini-1.5-flash'));
+
+        $this->timeout = $timeout
+            ?? (int) config('ai.llm.timeout', 8);
+
+        $this->temperature = $temperature
+            ?? (float) ($setting?->temperature ?? config('ai.llm.temperature', 0.4));
+
+        $this->maxTokens = $maxTokens
+            ?? (int) ($setting?->max_tokens ?? config('ai.llm.max_tokens', 800));
+
+        $this->customSystemPrompt = $customSystemPrompt
+            ?? ($setting?->system_prompt ?? config('ai.llm.system_prompt'));
+
+        $this->isEnabled = $setting ? (bool) $setting->is_enabled : (bool) config('ai.llm.enabled', true);
     }
 
     /**
-     * Memeriksa apakah client siap digunakan (ada API Key & driver aktif).
+     * Memeriksa apakah client siap digunakan (ada API Key & provider aktif).
      */
     public function isAvailable(): bool
     {
-        return !empty($this->apiKey) && (bool) config('ai.llm.enabled', true);
+        if (! $this->isEnabled || $this->provider === 'local') {
+            return false;
+        }
+
+        return ! empty($this->apiKey);
+    }
+
+    public function provider(): string
+    {
+        return $this->provider;
+    }
+
+    public function model(): string
+    {
+        return $this->model;
     }
 
     /**
-     * Menghasilkan jawaban menggunakan Google Gemini REST API dengan konteks RAG.
-     *
-     * @param string $question Pertanyaan pengguna
-     * @param string $context Konteks data sekolah yang diambil dari database/web
-     * @param array<int, array{role: string, message: string}> $history Riwayat percakapan sebelumnya
-     * @return string|null Jawaban teks atau null jika gagal/fallback
+     * Menghasilkan jawaban menggunakan API LLM (Gemini atau Groq) dengan konteks RAG.
      */
     public function generate(string $question, string $context = '', array $history = []): ?string
     {
-        if (!$this->isAvailable()) {
+        if (! $this->isAvailable()) {
             return null;
         }
 
+        if ($this->provider === 'groq') {
+            return $this->generateWithGroq($question, $context, $history);
+        }
+
+        return $this->generateWithGemini($question, $context, $history);
+    }
+
+    /**
+     * Menguji koneksi API ke penyedia AI gratis (Gemini / Groq).
+     *
+     * @return array{success: bool, message: string, provider: string, model: string}
+     */
+    public function testConnection(): array
+    {
+        if (empty($this->apiKey)) {
+            return [
+                'success' => false,
+                'message' => 'API Key masih kosong. Silakan masukkan API Key Anda terlebih dahulu.',
+                'provider' => $this->provider,
+                'model' => $this->model,
+            ];
+        }
+
+        if ($this->provider === 'local') {
+            return [
+                'success' => true,
+                'message' => 'Mesin AI Lokal aktif (beroperasi mandiri tanpa API Key).',
+                'provider' => 'local',
+                'model' => 'local-rag',
+            ];
+        }
+
+        try {
+            $testPrompt = 'Halo! Mohon jawab singkat dalam 1 kalimat ramah: "Koneksi AI SMK Amaliah aktif dan siap digunakan."';
+
+            if ($this->provider === 'groq') {
+                $reply = $this->callGroqApi([
+                    ['role' => 'user', 'content' => $testPrompt],
+                ], 50);
+            } else {
+                $reply = $this->callGeminiApi([
+                    ['role' => 'user', 'parts' => [['text' => $testPrompt]]],
+                ], 'Anda adalah AI asisten sekolah.', 50);
+            }
+
+            if (! empty($reply)) {
+                return [
+                    'success' => true,
+                    'message' => 'Koneksi berhasil! Respon AI: "' . $reply . '"',
+                    'provider' => $this->provider,
+                    'model' => $this->model,
+                ];
+            }
+
+            return [
+                'success' => false,
+                'message' => 'Penyedia AI tidak mengembalikan respon. Pastikan API Key dan nama model valid.',
+                'provider' => $this->provider,
+                'model' => $this->model,
+            ];
+        } catch (Throwable $e) {
+            return [
+                'success' => false,
+                'message' => 'Gagal terhubung ke API: ' . $e->getMessage(),
+                'provider' => $this->provider,
+                'model' => $this->model,
+            ];
+        }
+    }
+
+    /**
+     * Proses analisis penalaran mandiri ("Dia berpikir jawaban yang cocok itu apa"):
+     * AI menganalisis pertanyaan pengunjung yang belum terjawab / kurang akurat
+     * dan merumuskan draft jawaban terbaik berdasarkan konteks sekolah.
+     */
+    public function reasonAnswer(string $question, string $context = ''): ?string
+    {
+        if (! $this->isAvailable()) {
+            return null;
+        }
+
+        $prompt = "Berikut adalah pertanyaan yang diajukan oleh pengunjung website SMK Amaliah:\n"
+            . "\"{$question}\"\n\n"
+            . "TUGAS PEMBELAJARAN MANDIRI:\n"
+            . "1. Analisis pertanyaan tersebut secara mendalam.\n"
+            . "2. Rumuskan jawaban resmi terbaik yang akurat, ramah, dan berbobot berdasarkan data sekolah.\n"
+            . "3. Jawaban ini akan disimpan sebagai pengetahuan permanen sekolah agar ke depan bot langsung bisa menjawabnya.\n"
+            . "4. Jika terkait biaya/pendaftaran yang belum ada nominalnya di data, arahkan ke Panitia SPMB di WhatsApp 0856-4901-1449.\n"
+            . "5. Format jawaban langsung dalam bentuk teks jawaban akhir (tanpa kata pembuka seperti 'Tentu, ini jawabannya').";
+
+        return $this->generate($prompt, $context, []);
+    }
+
+    /**
+     * Handler untuk Google Gemini API
+     */
+    protected function generateWithGemini(string $question, string $context = '', array $history = []): ?string
+    {
+        $systemInstruction = $this->buildSystemInstruction($context);
+        $contents = $this->buildGeminiContents($question, $history);
+
+        return $this->callGeminiApi($contents, $systemInstruction, $this->maxTokens);
+    }
+
+    protected function callGeminiApi(array $contents, string $systemInstruction, int $maxTokens): ?string
+    {
         $endpoint = sprintf(
             'https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s',
             urlencode($this->model),
             $this->apiKey
         );
-
-        $systemInstruction = $this->buildSystemInstruction($context);
-        $contents = $this->buildContents($question, $history);
 
         $payload = [
             'systemInstruction' => [
@@ -71,7 +210,7 @@ class GeminiClient
             'contents' => $contents,
             'generationConfig' => [
                 'temperature' => $this->temperature,
-                'maxOutputTokens' => $this->maxTokens,
+                'maxOutputTokens' => $maxTokens,
             ],
         ];
 
@@ -86,12 +225,12 @@ class GeminiClient
                 $data = $response->json();
                 $reply = $data['candidates'][0]['content']['parts'][0]['text'] ?? null;
 
-                if (!empty($reply)) {
+                if (! empty($reply)) {
                     return trim($reply);
                 }
             }
 
-            Log::warning('Gemini API call failed', [
+            Log::warning('Gemini API call returned non-success', [
                 'status' => $response->status(),
                 'body' => $response->json() ?? $response->body(),
             ]);
@@ -100,7 +239,75 @@ class GeminiClient
         } catch (Throwable $e) {
             Log::warning('Gemini API exception occurred: ' . $e->getMessage(), [
                 'model' => $this->model,
-                'question' => $question,
+            ]);
+
+            return null;
+        }
+    }
+
+    /**
+     * Handler untuk Groq API (OpenAI-compatible)
+     */
+    protected function generateWithGroq(string $question, string $context = '', array $history = []): ?string
+    {
+        $systemInstruction = $this->buildSystemInstruction($context);
+
+        $messages = [
+            ['role' => 'system', 'content' => $systemInstruction],
+        ];
+
+        // Riwayat
+        $recentHistory = array_slice($history, -6);
+        foreach ($recentHistory as $turn) {
+            $role = ($turn['role'] ?? 'user') === 'user' ? 'user' : 'assistant';
+            $text = trim($turn['message'] ?? '');
+            if ($text !== '') {
+                $messages[] = ['role' => $role, 'content' => $text];
+            }
+        }
+
+        $messages[] = ['role' => 'user', 'content' => $question];
+
+        return $this->callGroqApi($messages, $this->maxTokens);
+    }
+
+    protected function callGroqApi(array $messages, int $maxTokens): ?string
+    {
+        $endpoint = 'https://api.groq.com/openai/v1/chat/completions';
+
+        $payload = [
+            'model' => $this->model,
+            'messages' => $messages,
+            'temperature' => $this->temperature,
+            'max_tokens' => $maxTokens,
+        ];
+
+        try {
+            $response = Http::withHeaders([
+                'Authorization' => 'Bearer ' . $this->apiKey,
+                'Content-Type' => 'application/json',
+            ])
+            ->timeout($this->timeout)
+            ->post($endpoint, $payload);
+
+            if ($response->successful()) {
+                $data = $response->json();
+                $reply = $data['choices'][0]['message']['content'] ?? null;
+
+                if (! empty($reply)) {
+                    return trim($reply);
+                }
+            }
+
+            Log::warning('Groq API call returned non-success', [
+                'status' => $response->status(),
+                'body' => $response->json() ?? $response->body(),
+            ]);
+
+            return null;
+        } catch (Throwable $e) {
+            Log::warning('Groq API exception occurred: ' . $e->getMessage(), [
+                'model' => $this->model,
             ]);
 
             return null;
@@ -145,16 +352,12 @@ class GeminiClient
     }
 
     /**
-     * Membangun payload riwayat percakapan dan pertanyaan terakhir.
-     *
-     * @param array<int, array{role: string, message: string}> $history
-     * @return array<int, array{role: string, parts: array<int, array{text: string}>}>
+     * Membangun payload Gemini.
      */
-    protected function buildContents(string $question, array $history = []): array
+    protected function buildGeminiContents(string $question, array $history = []): array
     {
         $contents = [];
 
-        // Masukkan riwayat percakapan (maksimal 6 interaksi terakhir)
         $recentHistory = array_slice($history, -6);
         foreach ($recentHistory as $turn) {
             $role = ($turn['role'] ?? 'user') === 'user' ? 'user' : 'model';
@@ -169,7 +372,6 @@ class GeminiClient
             }
         }
 
-        // Pertanyaan terakhir
         $contents[] = [
             'role' => 'user',
             'parts' => [

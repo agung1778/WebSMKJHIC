@@ -237,6 +237,16 @@ class AIEngine
                 }
             }
 
+            // Dokumen custom_qa resmi yang diinput oleh admin diprioritaskan
+            foreach ($evaluated as &$ev) {
+                if (($ev['knowledge']->metadata['type'] ?? '') === 'custom_qa') {
+                    $boostMultiplier = (float) ($ev['knowledge']->metadata['boost'] ?? 1.25);
+                    $ev['score'] = round(min(1.0, $ev['score'] * $boostMultiplier), 6);
+                    $ev['confidence'] = round(min(1.0, $ev['confidence'] * $boostMultiplier), 6);
+                }
+            }
+            unset($ev);
+
             // 5. Urutkan berdasarkan score desc, lalu confidence desc bila tie
             usort($evaluated, static function ($a, $b): int {
                 if ($b['score'] !== $a['score']) {
@@ -328,6 +338,9 @@ class AIEngine
                 'top_score' => $topScore,
                 'duration_ms' => round($duration, 2),
             ]);
+
+            // Pencatatan pembelajaran mandiri AI (Self-Learning Log)
+            $this->recordLearningLog($question, $response, $intent, $topConfidence, $sessionId, $meta, $ctx['context'] ?? '');
 
             return $response;
         } catch (Throwable $e) {
@@ -494,4 +507,93 @@ class AIEngine
         'lab', 'ekskul', 'paskibra', 'osis', 'rohis', 'juara', 'lomba',
         'prodi', 'smk', 'spp', 'waka', 'kepsek',
     ];
+
+    /**
+     * Catat interaksi ke log pembelajaran mandiri AI.
+     */
+    protected function recordLearningLog(
+        string $question,
+        array $response,
+        string $intent,
+        float $confidence,
+        ?string $sessionId,
+        array $meta,
+        array|string $context = ''
+    ): void {
+        try {
+            if (! \Illuminate\Support\Facades\Schema::hasTable('ai_learning_logs')) {
+                return;
+            }
+
+            $trimmed = trim($question);
+            if ($trimmed === '' || in_array($intent, ['greeting', 'thanks', 'bye'], true)) {
+                return;
+            }
+
+            $normalized = \App\AI\NLP\Normalizer::normalizePhrase($trimmed);
+            $answered = (bool) ($response['answered'] ?? false);
+            $answer = (string) ($response['answer'] ?? '');
+
+            $log = \App\Models\AiLearningLog::where('question', $trimmed)
+                ->orWhere('normalized_question', $normalized)
+                ->first();
+
+            if ($log) {
+                $log->increment('frequency');
+                $log->update([
+                    'given_answer' => $answer ?: $log->given_answer,
+                    'confidence'   => max($log->confidence, $confidence),
+                    'answered'     => $answered ? true : $log->answered,
+                    'intent'       => $intent !== 'general' ? $intent : $log->intent,
+                    'session_id'   => $sessionId ?? $log->session_id,
+                    'user_ip'      => $meta['ip'] ?? $log->user_ip,
+                ]);
+            } else {
+                $log = \App\Models\AiLearningLog::create([
+                    'question'            => $trimmed,
+                    'normalized_question' => $normalized,
+                    'given_answer'        => $answer,
+                    'intent'              => $intent,
+                    'confidence'          => $confidence,
+                    'answered'            => $answered,
+                    'frequency'           => 1,
+                    'status'              => 'pending',
+                    'session_id'          => $sessionId,
+                    'user_ip'             => $meta['ip'] ?? null,
+                ]);
+            }
+
+            // Auto-learning: Jika opsi auto_learn aktif, dan jawaban dihasilkan oleh model LLM (Gemini/Groq)
+            // dengan keyakinan sangat tinggi (> 0.85) pada intent spesifik sekolah, simpan sebagai pengetahuan permanen.
+            $setting = \App\Models\AiSetting::current();
+            $engineType = $response['meta']['engine'] ?? ($response['engine'] ?? '');
+            $isLLM = in_array($engineType, ['gemini', 'groq'], true);
+
+            if ($setting && $setting->auto_learn_enabled && $isLLM && $answered && $confidence >= 0.85 && $intent !== 'general' && $intent !== 'out_of_scope') {
+                $exists = \App\Models\AiCustomKnowledge::where('question', $trimmed)->exists();
+                if (! $exists && mb_strlen($answer) > 20) {
+                    $category = in_array($intent, ['ppdb', 'jurusan', 'fasilitas', 'ekskul', 'pimpinan', 'akademik'], true)
+                        ? $intent
+                        : 'umum';
+
+                    $qa = \App\Models\AiCustomKnowledge::create([
+                        'question'         => $trimmed,
+                        'answer'           => $answer,
+                        'category'         => $category,
+                        'keywords'         => array_values(array_unique(\App\AI\NLP\Tokenizer::tokensForSearch($trimmed))),
+                        'is_active'        => true,
+                        'confidence_boost' => 1.15,
+                    ]);
+
+                    $log->update([
+                        'status'               => 'approved',
+                        'learned_knowledge_id' => $qa->id,
+                        'suggested_answer'     => $answer,
+                    ]);
+                }
+            }
+        } catch (\Throwable $e) {
+            // Logging failure should not disrupt the chatbot response.
+        }
+    }
 }

@@ -16,6 +16,27 @@ class GeminiChatbotTest extends TestCase
         Config::set('ai.llm.enabled', true);
         Config::set('ai.llm.api_key', 'test-gemini-key-123');
         Config::set('ai.llm.model', 'gemini-1.5-flash');
+
+        if (class_exists(\App\Models\AiSetting::class)) {
+            \App\Models\AiSetting::current()->update([
+                'api_key' => 'test-gemini-key-123',
+                'provider' => 'gemini',
+                'model' => 'gemini-1.5-flash',
+                'is_enabled' => true,
+            ]);
+        }
+    }
+
+    protected function tearDown(): void
+    {
+        if (class_exists(\App\Models\AiSetting::class)) {
+            \App\Models\AiSetting::current()->update([
+                'api_key' => '',
+                'provider' => 'local',
+            ]);
+        }
+
+        parent::tearDown();
     }
 
     public function test_gemini_client_is_available_when_configured(): void

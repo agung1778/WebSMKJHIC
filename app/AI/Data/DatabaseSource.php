@@ -49,7 +49,8 @@ class DatabaseSource implements KnowledgeSource
             ->achievements()
             ->writings()
             ->leaders()
-            ->schoolStats();
+            ->schoolStats()
+            ->customKnowledge();
 
         return $this->records;
     }
@@ -734,5 +735,46 @@ class DatabaseSource implements KnowledgeSource
                     ]),
             ];
         }, 'school_settings');
+    }
+
+    /**
+     * Basis pengetahuan kustom / tanya-jawab resmi yang dimasukkan admin.
+     */
+    protected function customKnowledge(): self
+    {
+        return $this->guard(function () {
+            if (! \Illuminate\Support\Facades\Schema::hasTable('ai_custom_knowledges')) {
+                return [];
+            }
+
+            $items = \App\Models\AiCustomKnowledge::where('is_active', true)->get();
+            $records = [];
+
+            foreach ($items as $item) {
+                $category = $item->category ?: 'umum';
+                $keywords = array_filter(array_merge(
+                    \App\AI\NLP\Tokenizer::tokensForSearch($item->question),
+                    is_array($item->keywords) ? $item->keywords : (explode(',', (string) $item->keywords)),
+                    [$category, 'tanya jawab', 'faq', 'info']
+                ));
+
+                $records[] = KnowledgeRecord::make(
+                    'custom_qa_' . $item->id,
+                    $category,
+                    $item->question,
+                    $item->answer
+                )
+                ->withSourceId((string) $item->id)
+                ->withSourceUrl(url('/'))
+                ->withKeywords(array_values(array_unique($keywords)))
+                ->withMetadata([
+                    'type' => 'custom_qa',
+                    'qa_id' => $item->id,
+                    'boost' => $item->confidence_boost ?? 1.2,
+                ]);
+            }
+
+            return $records;
+        }, 'ai_custom_knowledges');
     }
 }

@@ -96,6 +96,14 @@
                 ],
             ],
             [
+                'label' => 'AI & Chatbot',
+                'items' => [
+                    ['title' => 'Basis Pengetahuan (Q&A)', 'icon' => 'fa-solid fa-brain', 'routes' => ['admin.ai.knowledge.*'], 'url' => 'admin.ai.knowledge.index'],
+                    ['title' => 'Belajar Mandiri AI', 'icon' => 'fa-solid fa-graduation-cap', 'routes' => ['admin.ai.learning.*'], 'url' => 'admin.ai.learning.index'],
+                    ['title' => 'Pengaturan AI Gratis', 'icon' => 'fa-solid fa-robot', 'routes' => ['admin.ai.settings.*'], 'url' => 'admin.ai.settings.index'],
+                ],
+            ],
+            [
                 'label' => 'Monitoring',
                 'items' => array_merge(
                     [
