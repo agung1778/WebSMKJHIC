@@ -231,6 +231,8 @@ Route::middleware(['auth', 'role:admin,superadmin'])->group(function () {
         Route::resource('leaders', SchoolLeaderController::class);
 
         // Rute untuk Prestasi
+        Route::post('/achievements/import-instagram/fetch', [AchievementController::class, 'fetchInstagram'])->name('achievements.instagram.fetch');
+        Route::post('/achievements/import-instagram/sync', [AchievementController::class, 'syncInstagramFeed'])->name('achievements.instagram.sync');
         Route::resource('achievements', AchievementController::class);
 
         // Rute untuk Ekstrakurikuler

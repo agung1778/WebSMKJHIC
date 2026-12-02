@@ -15,6 +15,11 @@
             title="Prestasi"
             subtitle="Kelola prestasi siswa dan sekolah yang ditampilkan di website.">
             <x-slot:actions>
+                <a class="app-btn app-btn-lg" href="{{ route('admin.achievements.create', ['instagram' => 1]) }}"
+                   aria-label="Ambil dari Instagram" title="Ambil dari Instagram"
+                   style="border-color:rgba(225,48,108,0.35);background:linear-gradient(135deg,rgba(225,48,108,0.1),rgba(247,119,55,0.1));color:var(--text)">
+                    <i class="fa-brands fa-instagram" style="color:#E1306C"></i><span class="hide-mob">Ambil dari Instagram</span>
+                </a>
                 <a class="app-btn app-btn-primary app-btn-lg" href="{{ route('admin.achievements.create') }}">
                     <i class="fa-solid fa-plus"></i><span class="hide-mob">Tambah Prestasi</span>
                 </a>

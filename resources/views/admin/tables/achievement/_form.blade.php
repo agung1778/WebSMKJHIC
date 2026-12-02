@@ -39,8 +39,9 @@
 
     <div class="form-section space-y-4 h-fit">
         <h4 class="form-section-title"><i class="fa-solid fa-image" style="color:var(--brand)"></i> Dokumentasi</h4>
-        <x-admin-components::dropzone name="image" label="Foto / Bukti Prestasi" :required="!$item" :current="$item->image ?? null"
-            hint="Rasio 4:3 disarankan. Maks. 5MB." />
+        <input type="hidden" name="instagram_image_path" id="instagram-image-path" value="{{ old('instagram_image_path') }}">
+        <x-admin-components::dropzone name="image" label="Foto / Bukti Prestasi" :required="!$item" :current="$item->image ?? old('instagram_image_path')"
+            hint="Rasio 4:3 disarankan. Maks. 5MB. Atau ambil otomatis dari Instagram di atas." />
     </div>
 </div>
 
