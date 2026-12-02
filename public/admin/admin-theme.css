@@ -105,6 +105,8 @@ html.dark {
     box-shadow: 0 1px 4px rgba(0,0,0,0.03);
     flex-wrap: nowrap !important;
     align-items: center !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     transition: left 0.25s ease !important;
 }
 body.sidebar-collapsed .topbar {
@@ -308,7 +310,7 @@ body.sidebar-collapsed .nav-group-toggle, body.sidebar-collapsed .nav-link { jus
 }
 @media (max-width: 480px) {
     .app-content { padding-inline: 10px; }
-    .topbar { padding-inline: 10px; }
+    .topbar { padding-inline: 10px; position: fixed !important; top: 0 !important; }
     .admin-panel-name { font-size: 13.5px; }
     .admin-panel-caption { font-size: 10px; }
     .content-context { font-size: 10px; }

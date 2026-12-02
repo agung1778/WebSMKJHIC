@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Models\SchoolProgram;
 use App\Models\News;
@@ -140,11 +141,12 @@ class AdminController extends Controller
 
         // Password hanya diupdate jika diisi
         if (!empty($validated['password'])) {
-            $user->fill($validated)->save();
+            $validated['password'] = Hash::make($validated['password']);
         } else {
             unset($validated['password']);
-            $user->fill($validated)->save();
         }
+
+        $user->fill($validated)->save();
 
         return redirect()->route('admin.users')->with('success', "Data admin \"{$user->name}\" berhasil diperbarui.");
     }
