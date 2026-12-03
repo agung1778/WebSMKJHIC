@@ -183,6 +183,79 @@ class GeminiClient
     }
 
     /**
+     * Analisis teks + gambar (Multimodal Vision) menggunakan Gemini atau Groq Vision.
+     */
+    public function generateWithImage(string $prompt, string $imageBytes, string $mimeType = 'image/jpeg'): ?string
+    {
+        if (! $this->isAvailable() || $imageBytes === '') {
+            return null;
+        }
+
+        $base64 = base64_encode($imageBytes);
+        $systemInstruction = 'Anda adalah asisten ekstraksi data prestasi sekolah yang teliti membaca teks pada gambar poster, sertifikat, dan caption.';
+
+        if ($this->provider === 'groq') {
+            $endpoint = 'https://api.groq.com/openai/v1/chat/completions';
+            $payload = [
+                'model' => 'meta-llama/llama-4-scout-17b-16e-instruct',
+                'messages' => [
+                    ['role' => 'system', 'content' => $systemInstruction],
+                    [
+                        'role' => 'user',
+                        'content' => [
+                            ['type' => 'text', 'text' => $prompt],
+                            [
+                                'type' => 'image_url',
+                                'image_url' => [
+                                    'url' => "data:{$mimeType};base64,{$base64}",
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+                'temperature' => $this->temperature,
+                'max_tokens' => $this->maxTokens,
+            ];
+
+            try {
+                $response = Http::withHeaders([
+                    'Content-Type' => 'application/json',
+                    'Authorization' => 'Bearer ' . $this->apiKey,
+                ])->timeout($this->timeout)->post($endpoint, $payload);
+
+                if ($response->successful()) {
+                    $reply = $response->json('choices.0.message.content');
+                    if (is_string($reply) && trim($reply) !== '') {
+                        return trim($reply);
+                    }
+                }
+            } catch (Throwable $e) {
+                Log::warning('Groq Vision exception occurred: ' . $e->getMessage());
+            }
+
+            // Fallback ke text-only jika model vision gagal
+            return $this->generate($prompt, '', []);
+        }
+
+        $contents = [
+            [
+                'role' => 'user',
+                'parts' => [
+                    ['text' => $prompt],
+                    [
+                        'inline_data' => [
+                            'mime_type' => $mimeType,
+                            'data' => $base64,
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        return $this->callGeminiApi($contents, $systemInstruction, $this->maxTokens);
+    }
+
+    /**
      * Handler untuk Google Gemini API
      */
     protected function generateWithGemini(string $question, string $context = '', array $history = []): ?string

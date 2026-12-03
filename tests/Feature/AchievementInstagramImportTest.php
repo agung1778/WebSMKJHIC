@@ -179,4 +179,101 @@ class AchievementInstagramImportTest extends TestCase
         $this->createdAchievementIds[] = $achievement->id;
         $this->assertSame($igPath, $achievement->image);
     }
+
+    public function test_extractor_reads_achievement_rank_from_image_via_ai_vision(): void
+    {
+        Storage::fake('public');
+        $admin = $this->createAdmin();
+
+        AiSetting::current()->update([
+            'provider' => 'gemini',
+            'api_key' => 'test-gemini-key',
+            'model' => 'gemini-1.5-flash',
+            'is_enabled' => true,
+        ]);
+
+        $fakeImg = UploadedFile::fake()->image('poster-juara.jpg', 600, 800);
+        $storedPath = $fakeImg->store('uploads/instagram', 'public');
+
+        $post = new InstaPost([
+            'caption' => 'Selamat ya! Bangga banget sama pencapaian kalian hari ini!',
+            'path' => $storedPath,
+            'post_url' => 'https://www.instagram.com/p/VisionPost1/',
+            'instagram_media_id' => 'VisionPost1',
+            'is_active' => true,
+        ]);
+        $post->created_at = '2026-10-12 09:30:00';
+        $post->save();
+        $this->createdPostIds[] = $post->id;
+
+        Http::fake([
+            'https://generativelanguage.googleapis.com/*' => Http::response([
+                'candidates' => [[
+                    'content' => [
+                        'parts' => [[
+                            'text' => json_encode([
+                                'title' => 'Juara 1 LKS Cyber Security',
+                                'category' => 'Individual',
+                                'level' => 'Nasional',
+                                'winner' => 'Raka Pratama',
+                                'description' => 'Raka Pratama berhasil meraih Juara 1 LKS Cyber Security tingkat Nasional.',
+                            ]),
+                        ]],
+                    ],
+                ]],
+            ], 200),
+        ]);
+
+        $response = $this->actingAs($admin)->postJson(route('admin.achievements.instagram.fetch'), [
+            'insta_post_id' => $post->id,
+        ]);
+
+        $response->assertOk()->assertJson(['ok' => true]);
+        $data = $response->json('data');
+
+        $this->assertSame('Juara 1 LKS Cyber Security', $data['title']);
+        $this->assertSame('Individual', $data['category']);
+        $this->assertSame('Nasional', $data['level']);
+        $this->assertSame('Raka Pratama', $data['winner']);
+        $this->assertSame('2026-10-12', $data['date']);
+        $this->assertSame('ai_vision_gemini', $data['extracted_by']);
+    }
+
+    public function test_extractor_reads_post_date_from_taken_at_timestamp_in_html(): void
+    {
+        Storage::fake('public');
+        $admin = $this->createAdmin();
+
+        $pngBytes = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+        $timestamp = strtotime('2025-08-17 10:00:00 Asia/Jakarta');
+
+        Http::fake([
+            'https://www.instagram.com/p/DatePost88/*' => Http::response(
+                '<html><head>'
+                . '<meta property="og:image" content="https://scontent.cdninstagram.com/v/t51/date.png" />'
+                . '<meta property="og:description" content="Selamat kepada Tim Paskibra meraih Juara 1 tingkat Kabupaten" />'
+                . '<script>{"taken_at_timestamp":' . $timestamp . '}</script>'
+                . '</head><body></body></html>',
+                200
+            ),
+            'https://www.instagram.com/p/DatePost88/' => Http::response(
+                '<html><head>'
+                . '<meta property="og:image" content="https://scontent.cdninstagram.com/v/t51/date.png" />'
+                . '<meta property="og:description" content="Selamat kepada Tim Paskibra meraih Juara 1 tingkat Kabupaten" />'
+                . '<script>{"taken_at_timestamp":' . $timestamp . '}</script>'
+                . '</head><body></body></html>',
+                200
+            ),
+            'https://scontent.cdninstagram.com/*' => Http::response($pngBytes, 200, [
+                'Content-Type' => 'image/png',
+            ]),
+        ]);
+
+        $response = $this->actingAs($admin)->postJson(route('admin.achievements.instagram.fetch'), [
+            'post_url' => 'https://www.instagram.com/p/DatePost88/',
+        ]);
+
+        $response->assertOk()->assertJson(['ok' => true]);
+        $this->assertSame('2025-08-17', $response->json('data.date'));
+    }
 }

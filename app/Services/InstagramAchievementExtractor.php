@@ -102,7 +102,7 @@ class InstagramAchievementExtractor
             ?? ($existing?->created_at?->format('Y-m-d'))
             ?? now()->format('Y-m-d');
 
-        $extracted = $this->extractFields($rawCaption, $date);
+        $extracted = $this->extractFields($rawCaption, $date, $imagePath);
 
         return array_merge($extracted, [
             'image_path' => $imagePath,
@@ -136,7 +136,7 @@ class InstagramAchievementExtractor
         $rawCaption = trim((string) ($post->caption ?? ''));
         $date = $post->created_at ? $post->created_at->format('Y-m-d') : now()->format('Y-m-d');
 
-        $extracted = $this->extractFields($rawCaption, $date);
+        $extracted = $this->extractFields($rawCaption, $date, $imagePath);
 
         return array_merge($extracted, [
             'image_path' => $imagePath,
@@ -160,16 +160,24 @@ class InstagramAchievementExtractor
      *     extracted_by: string
      * }
      */
-    public function extractFields(string $rawCaption, ?string $date = null): array
+    public function extractFields(string $rawCaption, ?string $date = null, ?string $imageStoragePath = null): array
     {
         $cleanDate = $this->normalizeDate($date);
         $heuristic = $this->extractWithHeuristics($rawCaption, $cleanDate);
 
-        if ($rawCaption === '' || ! $this->llm->isAvailable()) {
+        if (! $this->llm->isAvailable()) {
             return $heuristic;
         }
 
-        $aiResult = $this->extractWithLlm($rawCaption);
+        $hasImage = $imageStoragePath !== null
+            && $imageStoragePath !== ''
+            && Storage::disk('public')->exists($imageStoragePath);
+
+        if ($rawCaption === '' && ! $hasImage) {
+            return $heuristic;
+        }
+
+        $aiResult = $this->extractWithLlm($rawCaption, $hasImage ? $imageStoragePath : null);
         if (! is_array($aiResult)) {
             return $heuristic;
         }
@@ -190,29 +198,47 @@ class InstagramAchievementExtractor
             'winner' => $winner !== '' ? mb_substr($winner, 0, 255) : $heuristic['winner'],
             'date' => $cleanDate,
             'description' => $description !== '' ? $description : $heuristic['description'],
-            'extracted_by' => 'ai_' . $this->llm->provider(),
+            'extracted_by' => ($hasImage ? 'ai_vision_' : 'ai_') . $this->llm->provider(),
         ];
     }
 
     /**
-     * Gunakan AI LLM (Gemini / Groq) untuk mengekstrak field prestasi dari caption Instagram.
+     * Gunakan AI LLM / Vision (Gemini / Groq) untuk mengekstrak field prestasi
+     * dari GAMBAR poster/sertifikat + caption Instagram.
      *
      * @return array<string, string>|null
      */
-    protected function extractWithLlm(string $rawCaption): ?array
+    protected function extractWithLlm(string $rawCaption, ?string $imageStoragePath = null): ?array
     {
-        $prompt = "Ekstrak informasi prestasi sekolah dari caption postingan Instagram berikut ke dalam format JSON murni.\n\n"
-            . "Caption Instagram:\n\"\"\"\n{$rawCaption}\n\"\"\"\n\n"
+        $captionSection = $rawCaption !== ''
+            ? "Caption Instagram:\n\"\"\"\n{$rawCaption}\n\"\"\"\n\n"
+            : "Caption Instagram: (kosong)\n\n";
+
+        $prompt = "Ekstrak informasi prestasi sekolah dari GAMBAR poster/sertifikat Instagram (bila dilampirkan) dan caption postingan Instagram berikut ke dalam format JSON murni.\n"
+            . "PENTING: Sering kali nama prestasi, peringkat juara (misal Juara 1 / Juara 2 / Medali Emas), tingkatan lomba, atau nama pemenang tertulis jelas di DALAM GAMBAR poster, bukan di caption. Bacalah teks pada gambar dengan teliti dan prioritaskan info juara/prestasi dari gambar bila caption tidak menyebutkannya.\n\n"
+            . $captionSection
             . "Aturan output:\n"
             . "- Balas HANYA dengan objek JSON valid tanpa markdown code fence atau teks tambahan.\n"
             . "- Field wajib:\n"
-            . "  1. \"title\": Nama prestasi / kejuaraan yang ringkas dan jelas (maks 120 karakter).\n"
+            . "  1. \"title\": Nama prestasi / peringkat juara yang ringkas dan jelas (contoh: \"Juara 1 LKS Web Technologies\", maks 120 karakter).\n"
             . "  2. \"category\": Pilih tepat satu: \"Individual\" (jika diraih siswa/guru/tim spesifik) atau \"Institutional\" (jika penghargaan untuk sekolah/institusi SMK Amaliah).\n"
             . "  3. \"level\": Tingkatan kejuaraan/penghargaan (contoh: \"Sekolah\", \"Kecamatan\", \"Kabupaten\", \"Provinsi\", \"Nasional\", \"Internasional\").\n"
             . "  4. \"winner\": Nama pemenang atau penerima prestasi (nama siswa/siswi/tim/institusi).\n"
-            . "  5. \"description\": Deskripsi prestasi yang rapi dalam Bahasa Indonesia (2-4 kalimat, tanpa spam hashtag).";
+            . "  5. \"description\": Deskripsi prestasi yang rapi dalam Bahasa Indonesia (2-4 kalimat, gabungkan detail dari gambar dan caption tanpa spam hashtag).";
 
-        $raw = $this->llm->generate($prompt, '', []);
+        $raw = null;
+        if ($imageStoragePath !== null && Storage::disk('public')->exists($imageStoragePath)) {
+            $bytes = (string) Storage::disk('public')->get($imageStoragePath);
+            $ext = strtolower(pathinfo($imageStoragePath, PATHINFO_EXTENSION));
+            $mime = match ($ext) {
+                'png' => 'image/png',
+                'webp' => 'image/webp',
+                default => 'image/jpeg',
+            };
+            $raw = $this->llm->generateWithImage($prompt, $bytes, $mime);
+        } else {
+            $raw = $this->llm->generate($prompt, '', []);
+        }
         if (! is_string($raw) || trim($raw) === '') {
             return null;
         }
@@ -388,12 +414,45 @@ class InstagramAchievementExtractor
 
     protected function extractDateFromHtml(string $html): ?string
     {
+        // 1. Meta tag published time
+        $publishedTime = $this->extractMetaContent($html, 'article:published_time');
+        if ($publishedTime) {
+            try {
+                return Carbon::parse($publishedTime)->timezone(config('app.timezone', 'Asia/Jakarta'))->format('Y-m-d');
+            } catch (Throwable) {
+            }
+        }
+
+        // 2. Tag <time datetime="...">
+        if (preg_match('/<time[^>]+datetime=["\']([^"\']+)["\']/i', $html, $m)) {
+            try {
+                return Carbon::parse($m[1])->timezone(config('app.timezone', 'Asia/Jakarta'))->format('Y-m-d');
+            } catch (Throwable) {
+            }
+        }
+
+        // 3. JSON-LD / embedded JSON uploadDate / datePublished
+        if (preg_match('/"(?:uploadDate|datePublished)"\s*:\s*"([^"]+)"/i', $html, $m)) {
+            try {
+                return Carbon::parse($m[1])->timezone(config('app.timezone', 'Asia/Jakarta'))->format('Y-m-d');
+            } catch (Throwable) {
+            }
+        }
+
+        // 4. Embedded Instagram JSON Unix timestamp ("taken_at_timestamp": 1763164800 / "taken_at": 1763164800)
+        if (preg_match('/"(?:taken_at_timestamp|taken_at)"\s*:\s*(\d{9,12})/i', $html, $m)) {
+            try {
+                return Carbon::createFromTimestamp((int) $m[1], config('app.timezone', 'Asia/Jakarta'))->format('Y-m-d');
+            } catch (Throwable) {
+            }
+        }
+
+        // 5. Format og:description Instagram ("... on November 15, 2026:")
         $raw = $this->extractMetaContent($html, 'og:description') ?? '';
         if (preg_match('/\bon\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4})\s*:/', $raw, $m)) {
             try {
                 return Carbon::parse($m[1])->format('Y-m-d');
             } catch (Throwable) {
-                return null;
             }
         }
 

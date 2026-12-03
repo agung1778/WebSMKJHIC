@@ -177,10 +177,16 @@
                         setDescription(d.description);
                         setImagePreview(d.image_path, d.image_url);
 
-                        const engineLabel = (d.extracted_by || '').startsWith('ai_')
-                            ? 'AI Ekstraktor'
-                            : 'Smart Parser';
-                        showStatus(`Berhasil diambil dari Instagram (${engineLabel})! Silakan periksa kembali detail di bawah lalu klik Simpan Prestasi.`, false);
+                        const mode = d.extracted_by || '';
+                        let statusMsg = 'Berhasil diambil dari Instagram! Silakan periksa kembali detail di bawah lalu klik Simpan Prestasi.';
+                        if (mode.startsWith('ai_vision_')) {
+                            statusMsg = 'Berhasil diambil dari Instagram (AI Vision: Gambar Poster + Caption)! Silakan periksa kembali detail di bawah lalu klik Simpan Prestasi.';
+                        } else if (mode.startsWith('ai_')) {
+                            statusMsg = 'Berhasil diambil dari Instagram (AI Ekstraktor)! Silakan periksa kembali detail di bawah lalu klik Simpan Prestasi.';
+                        } else {
+                            statusMsg = 'Berhasil diambil dari Instagram (Smart Parser Caption). Tips: Pasang API Key Gemini/Groq gratis di menu Pengaturan AI Gratis agar AI dapat membaca teks juara langsung dari gambar poster.';
+                        }
+                        showStatus(statusMsg, false);
                     } catch (err) {
                         showStatus(err.message || 'Terjadi kesalahan saat mengambil postingan Instagram.', true);
                     } finally {
