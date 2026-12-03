@@ -28,6 +28,14 @@ class AnswerGenerator
         return $this->engineUsed;
     }
 
+    /**
+     * @return array{prompt_tokens:int,completion_tokens:int,total_tokens:int}
+     */
+    public function lastUsage(): array
+    {
+        return $this->gemini->lastUsage();
+    }
+
     protected array $greetingReplies = [
         'Halo! Saya asisten informasi SMK Amaliah. Ada yang bisa saya bantu terkait sekolah, jurusan, pendaftaran, atau fasilitas?',
         'Hai! Bisa saya bantu mencari informasi tentang SMK Amaliah?',
@@ -69,32 +77,29 @@ class AnswerGenerator
             return $this->byeReplies[array_rand($this->byeReplies)];
         }
 
-        // 2. Jika LLM (Gemini / Groq) aktif, gunakan RAG untuk menyintesis jawaban yang luwes dan akurat
+        // 2. Gunakan LLM jika tersedia. Untuk pertanyaan seputar SMK Amaliah,
+        //    izinkan LLM menjawab dengan konteks yang ada (meski terbatas) agar
+        //    pertanyaan tetap terjawab. LLM dibatasi oleh system prompt + konteks RAG.
+        $hasContext = $context !== '' || $sources !== [];
+
         if ($this->gemini->isAvailable()) {
             $llmReply = $this->gemini->generate($question, $context, $history);
-            if (!empty($llmReply)) {
+            if (! empty($llmReply)) {
                 $this->engineUsed = $this->gemini->provider() === 'groq' ? 'groq' : 'gemini';
                 return $llmReply;
             }
         }
 
-        // 3. Fallback lokal (Extractive) jika LLM tidak aktif / gagal memproses:
-        if ($context === '' || $topConfidence < AIConfig::minConfidence() || $topScore < AIConfig::minRelevance()) {
-            if (AIConfig::isStrict()) {
-                return 'Maaf, saya tidak menemukan informasi yang cukup akurat untuk menjawab pertanyaan tersebut berdasarkan data SMK Amaliah.';
+        // 3. Fallback lokal (extractive) jika LLM tidak aktif / gagal memproses.
+        if ($hasContext) {
+            $answer = $this->buildFromContext($question, $context, $intent, $sources);
+            if ($answer !== '') {
+                return trim($answer);
             }
-
-            return 'Maaf, saya belum menemukan informasi yang sesuai di data sekolah. Bisa Anda coba mengutarakan dengan kata lain atau tanyakan seputar jurusan, pendaftaran, fasilitas, atau kegiatan sekolah?';
         }
 
-        // Jawaban berbasis konteks (extractive ringkas & terstruktur)
-        $answer = $this->buildFromContext($question, $context, $intent, $sources);
-
-        if ($answer === '') {
-            return 'Maaf, saya tidak bisa menyusun jawaban yang jelas dari data yang tersedia.';
-        }
-
-        return trim($answer);
+        // 4. Jika benar-benar tidak ada data relevan dan LLM tidak tersedia.
+        return 'Maaf, saya belum menemukan informasi yang cukup di data website ini. Silakan tanyakan dengan lebih spesifik seputar SMK Amaliah, seperti jurusan, pendaftaran, fasilitas, kegiatan, atau kontak sekolah.';
     }
 
     /**

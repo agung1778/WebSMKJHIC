@@ -4,6 +4,7 @@ namespace App\AI\Core;
 
 use App\AI\Memory\ConversationMemory;
 use App\AI\Support\AIConfig;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -46,6 +47,14 @@ class AIEngine
 
             if (mb_strlen($question) > AIConfig::maxQuestionLength()) {
                 $question = mb_substr($question, 0, AIConfig::maxQuestionLength());
+            }
+
+            $quotaIdentifier = $this->quotaIdentifier($sessionId, $options);
+            if ($this->isQuotaExceeded($quotaIdentifier)) {
+                return $this->formatter->direct(
+                    'Maaf, jatah token pertanyaan Anda hari ini sudah habis. Silakan coba lagi besok.',
+                    'quota_exceeded'
+                );
             }
 
             // Ingat pertanyaan pengguna
@@ -123,9 +132,7 @@ class AIEngine
             // sudah lolos karena sinyalnya datang dari intent, bukan dari teks.
             if (! $intentDriven && ! $this->withinScope($question, $intent, $entities, $expanded)) {
                 return $this->formatter->direct(
-                    'Maaf, saya hanya bisa menjawab pertanyaan seputar SMK Amaliah '
-                    . 'seperti jurusan, pendaftaran, fasilitas, kegiatan, guru, '
-                    . 'dan informasi sekolah lainnya.',
+                    'Maaf, pertanyaan tersebut di luar pemahaman website ini. Silakan tanyakan informasi yang berkaitan dengan SMK Amaliah, seperti jurusan, pendaftaran, fasilitas, kegiatan, atau informasi sekolah lainnya.',
                     'out_of_scope'
                 );
             }
@@ -273,6 +280,7 @@ class AIEngine
                 $history
             );
             $engineType = method_exists($this->answer, 'engineUsed') ? $this->answer->engineUsed() : 'ai-engine';
+            $this->recordTokenUsage($quotaIdentifier, $this->answer->lastUsage());
 
             // 8. Response
             $duration = (microtime(true) - $start) * 1000;
@@ -595,5 +603,72 @@ class AIEngine
         } catch (\Throwable $e) {
             // Logging failure should not disrupt the chatbot response.
         }
+    }
+
+    /**
+     * @param  array<string,mixed>  $options
+     */
+    protected function quotaIdentifier(string $sessionId, array $options = []): string
+    {
+        $id = trim($sessionId);
+        if ($id === '') {
+            $ip = (string) ($options['ip'] ?? 'unknown');
+            $ua = (string) ($options['user_agent'] ?? 'unknown');
+            $id = 'ip_' . sha1($ip . '|' . $ua);
+        }
+
+        return $id;
+    }
+
+    protected function isQuotaExceeded(string $identifier): bool
+    {
+        if (! (bool) config('ai.quota.enabled', true)) {
+            return false;
+        }
+
+        $limit = (int) config('ai.quota.daily_tokens', 5000);
+        if ($limit <= 0) {
+            return false;
+        }
+
+        return $this->usedTokensToday($identifier) >= $limit;
+    }
+
+    protected function usedTokensToday(string $identifier): int
+    {
+        $key = $this->quotaCacheKey($identifier);
+
+        return (int) Cache::get($key, 0);
+    }
+
+    /**
+     * @param  array{prompt_tokens?:int,completion_tokens?:int,total_tokens?:int}  $usage
+     */
+    protected function recordTokenUsage(string $identifier, array $usage): void
+    {
+        if (! (bool) config('ai.quota.enabled', true)) {
+            return;
+        }
+
+        $total = (int) ($usage['total_tokens'] ?? 0);
+        if ($total <= 0) {
+            return;
+        }
+
+        $key = $this->quotaCacheKey($identifier);
+        $ttl = now()->copy()->endOfDay();
+
+        if (! Cache::has($key)) {
+            Cache::put($key, 0, $ttl);
+        }
+
+        Cache::increment($key, $total);
+    }
+
+    protected function quotaCacheKey(string $identifier): string
+    {
+        $date = now()->toDateString();
+
+        return 'ai:quota:' . $date . ':' . sha1($identifier);
     }
 }

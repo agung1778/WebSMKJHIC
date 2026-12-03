@@ -17,6 +17,8 @@ class GeminiClient
     protected int $maxTokens;
     protected ?string $customSystemPrompt;
     protected bool $isEnabled;
+    /** @var array{prompt_tokens:int,completion_tokens:int,total_tokens:int} */
+    protected array $lastUsage = ['prompt_tokens' => 0, 'completion_tokens' => 0, 'total_tokens' => 0];
 
     public function __construct(
         ?string $apiKey = null,
@@ -81,10 +83,25 @@ class GeminiClient
     }
 
     /**
+     * @return array{prompt_tokens:int,completion_tokens:int,total_tokens:int}
+     */
+    public function lastUsage(): array
+    {
+        return $this->lastUsage;
+    }
+
+    protected function resetUsage(): void
+    {
+        $this->lastUsage = ['prompt_tokens' => 0, 'completion_tokens' => 0, 'total_tokens' => 0];
+    }
+
+    /**
      * Menghasilkan jawaban menggunakan API LLM (Gemini atau Groq) dengan konteks RAG.
      */
     public function generate(string $question, string $context = '', array $history = []): ?string
     {
+        $this->resetUsage();
+
         if (! $this->isAvailable()) {
             return null;
         }
@@ -296,6 +313,13 @@ class GeminiClient
 
             if ($response->successful()) {
                 $data = $response->json();
+                $usage = $data['usageMetadata'] ?? [];
+                $this->lastUsage = [
+                    'prompt_tokens' => (int) ($usage['promptTokenCount'] ?? 0),
+                    'completion_tokens' => (int) ($usage['candidatesTokenCount'] ?? 0),
+                    'total_tokens' => (int) ($usage['totalTokenCount'] ?? 0),
+                ];
+
                 $reply = $data['candidates'][0]['content']['parts'][0]['text'] ?? null;
 
                 if (! empty($reply)) {
@@ -365,6 +389,13 @@ class GeminiClient
 
             if ($response->successful()) {
                 $data = $response->json();
+                $usage = $data['usage'] ?? [];
+                $this->lastUsage = [
+                    'prompt_tokens' => (int) ($usage['prompt_tokens'] ?? 0),
+                    'completion_tokens' => (int) ($usage['completion_tokens'] ?? 0),
+                    'total_tokens' => (int) ($usage['total_tokens'] ?? 0),
+                ];
+
                 $reply = $data['choices'][0]['message']['content'] ?? null;
 
                 if (! empty($reply)) {

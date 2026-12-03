@@ -9,10 +9,10 @@
 
 return [
     // 1. Google Gemini API Key (Wajib diisi)
-    'gemini_api_key' => getenv('GEMINI_API_KEY') ?: 'MASUKKAN_API_KEY_GEMINI_ANDA_DI_SINI',
+    'gemini_api_key' => getenv('GEMINI_API_KEY') ?: (getenv('GOOGLE_API_KEY') ?: ''),
 
-    // 2. Model Gemini (gemini-1.5-flash gratis dan cepat)
-    'gemini_model' => 'gemini-1.5-flash',
+    // 2. Model Gemini (gunakan model yang kompatibel dengan API key)
+    'gemini_model' => getenv('GEMINI_MODEL') ?: 'gemini-3.5-flash-lite',
 
     // 3. Nama Brand / Website
     'bot_name' => 'AI Customer Assistant',

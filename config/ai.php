@@ -153,6 +153,16 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Token Quota (Per Browser / Session / Hari)
+    |--------------------------------------------------------------------------
+    */
+    'quota' => [
+        'enabled' => filter_var(env('AI_QUOTA_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
+        'daily_tokens' => (int) env('AI_DAILY_TOKEN_LIMIT', 5000),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Knowledge Sources
     |--------------------------------------------------------------------------
     | DatabaseConnector membaca tabel website. Daftar di bawah controlling
