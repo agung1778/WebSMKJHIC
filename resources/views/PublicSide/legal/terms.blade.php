@@ -5,7 +5,7 @@
 
 @section('content')
     @php
-        $amaliahGreen = '#63cd00';
+        $amaliahGreen = '#76c442';
         $amaliahDark = '#282829';
     @endphp
 

@@ -79,8 +79,9 @@ class CustomErrorPagesAndEnhancementsTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Hubungi Kami via WhatsApp');
-        $response->assertSee('SPMB SMK Amaliah 1');
-        $response->assertSee('SPMB SMK Amaliah 2');
+        $response->assertSee('Pendaftaran SMK Amaliah 1 &amp; 2', false);
+        $response->assertSee('Chat SPMB SMK Amaliah 1');
+        $response->assertSee('Chat SPMB SMK Amaliah 2');
         $response->assertSee('Tata Usaha & Informasi Umum', false);
     }
 

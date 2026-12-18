@@ -83,7 +83,7 @@
                     @foreach ($providers as $provKey => $provInfo)
                         @php $isSelected = old('provider', $setting->provider) === $provKey; @endphp
                         <label class="relative flex flex-col p-4 rounded-xl border cursor-pointer transition select-none"
-                            style="background:{{ $isSelected ? 'rgba(99,205,0,0.08)' : 'var(--surface)' }};border-color:{{ $isSelected ? 'var(--brand)' : 'var(--border)' }};box-shadow:{{ $isSelected ? '0 0 0 1px var(--brand)' : 'none' }}">
+                            style="background:{{ $isSelected ? 'rgba(118,196,66,0.08)' : 'var(--surface)' }};border-color:{{ $isSelected ? 'var(--brand)' : 'var(--border)' }};box-shadow:{{ $isSelected ? '0 0 0 1px var(--brand)' : 'none' }}">
                             <div class="flex items-center justify-between gap-2 mb-1.5">
                                 <input type="radio" name="provider" value="{{ $provKey }}"
                                     {{ $isSelected ? 'checked' : '' }}
@@ -247,7 +247,7 @@
             const card = radio.closest('label');
             if (!card) return;
             if (radio.value === provider) {
-                card.style.background = 'rgba(99,205,0,0.08)';
+                card.style.background = 'rgba(118,196,66,0.08)';
                 card.style.borderColor = 'var(--brand)';
                 card.style.boxShadow = '0 0 0 1px var(--brand)';
             } else {

@@ -33,7 +33,7 @@
         </div>
         @if($pct !== null)
             <div class="progress-track flex-1" style="max-width:120px">
-                <div class="progress-fill" style="width:{{ $pct }}%;background:{{ $pct > 85 ? '#E11D48' : '#63CD00' }}"></div>
+                <div class="progress-fill" style="width:{{ $pct }}%;background:{{ $pct > 85 ? '#E11D48' : '#76c442' }}"></div>
             </div>
         @endif
         @if($trend)

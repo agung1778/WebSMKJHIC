@@ -12,7 +12,7 @@
             theme: {
                 extend: {
                     colors: {
-                        brand: '#63cd00',
+                        brand: '#76c442',
                         'brand-dark': '#4fb800',
                         dark: '#282829',
                     }
@@ -30,12 +30,12 @@
 </head>
 <body class="flex items-center justify-center min-h-screen px-4 py-10 text-gray-800 antialiased relative overflow-hidden">
     {{-- Glow Background Accents --}}
-    <div class="absolute -top-32 -left-32 w-96 h-96 bg-[#63cd00]/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-[#76c442]/15 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="w-full max-w-xl p-6 sm:p-10 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 text-center relative overflow-hidden z-10">
         {{-- Top Accent Bar --}}
-        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-400 via-[#63cd00] to-emerald-500"></div>
+        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-400 via-[#76c442] to-emerald-500"></div>
 
         {{-- Logo Sekolah & Error Code Badge --}}
         <div class="flex flex-col items-center justify-center mb-6">
@@ -43,7 +43,7 @@
                 <img src="{{ asset('assets/logo/am.webp') }}" alt="SMK Amaliah" class="w-full h-full object-contain">
             </div>
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold tracking-wider">
-                <span class="w-2 h-2 rounded-full bg-[#63cd00] animate-pulse"></span>
+                <span class="w-2 h-2 rounded-full bg-[#76c442] animate-pulse"></span>
                 KODE ERROR 404
             </div>
         </div>
@@ -64,16 +64,16 @@
             </p>
             <div class="grid grid-cols-2 gap-2 text-xs">
                 <a href="{{ url('/') }}" class="flex items-center gap-2 p-2 rounded-xl bg-white border border-gray-200/70 hover:border-emerald-300 hover:text-emerald-700 transition">
-                    <i class="fa-solid fa-house text-[#63cd00]"></i> Beranda Utama
+                    <i class="fa-solid fa-house text-[#426f2d]"></i> Beranda Utama
                 </a>
                 <a href="{{ url('/majors') }}" class="flex items-center gap-2 p-2 rounded-xl bg-white border border-gray-200/70 hover:border-emerald-300 hover:text-emerald-700 transition">
-                    <i class="fa-solid fa-graduation-cap text-[#63cd00]"></i> Program Kejuruan
+                    <i class="fa-solid fa-graduation-cap text-[#426f2d]"></i> Program Kejuruan
                 </a>
                 <a href="{{ url('/teachers') }}" class="flex items-center gap-2 p-2 rounded-xl bg-white border border-gray-200/70 hover:border-emerald-300 hover:text-emerald-700 transition">
-                    <i class="fa-solid fa-chalkboard-user text-[#63cd00]"></i> Guru & Staf
+                    <i class="fa-solid fa-chalkboard-user text-[#426f2d]"></i> Guru & Staf
                 </a>
                 <a href="{{ url('/infospmb') }}" class="flex items-center gap-2 p-2 rounded-xl bg-white border border-gray-200/70 hover:border-emerald-300 hover:text-emerald-700 transition">
-                    <i class="fa-solid fa-user-plus text-[#63cd00]"></i> Pendaftaran SPMB
+                    <i class="fa-solid fa-user-plus text-[#426f2d]"></i> Pendaftaran SPMB
                 </a>
             </div>
         </div>
@@ -81,7 +81,7 @@
         {{-- Tombol Aksi Utama --}}
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a href="{{ url('/') }}" 
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#63cd00] hover:bg-[#4fb800] text-white font-semibold rounded-xl text-sm transition-all duration-200 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#63cd00]/50">
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#76c442] hover:bg-[#426f2d] text-[#25351b] hover:text-white font-semibold rounded-xl text-sm transition-all duration-200 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#76c442]/50">
                 <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
             </a>
             <button onclick="window.history.length > 1 ? window.history.back() : window.location.href='/'"

@@ -12,7 +12,7 @@
 
         {{-- Panel Ambil Otomatis dari Instagram --}}
         <div class="form-section space-y-4" id="ig-importer-card"
-             style="border:1px solid rgba(225,48,108,0.28);background:linear-gradient(135deg,rgba(225,48,108,0.04),rgba(99,205,0,0.03))">
+             style="border:1px solid rgba(225,48,108,0.28);background:linear-gradient(135deg,rgba(225,48,108,0.04),rgba(118,196,66,0.03))">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <span class="flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-sm"
@@ -104,9 +104,9 @@
                 function showStatus(message, isError = false) {
                     statusEl.textContent = message;
                     statusEl.classList.remove('hidden');
-                    statusEl.style.background = isError ? 'rgba(239,68,68,0.12)' : 'rgba(99,205,0,0.14)';
+                    statusEl.style.background = isError ? 'rgba(239,68,68,0.12)' : 'rgba(118,196,66,0.14)';
                     statusEl.style.color = isError ? '#dc2626' : '#15803d';
-                    statusEl.style.border = isError ? '1px solid rgba(239,68,68,0.3)' : '1px solid rgba(99,205,0,0.35)';
+                    statusEl.style.border = isError ? '1px solid rgba(239,68,68,0.3)' : '1px solid rgba(118,196,66,0.35)';
                 }
 
                 function setField(name, value) {

@@ -84,6 +84,9 @@ class TeacherDutiesAndStaffTest extends TestCase
         $response = $this->get(route('public.teachers.index'));
         $response->assertOk();
         $response->assertSee('Dra. Hj. Nurjanah Kusuma, M.Pd.');
+        $response->assertDontSee('Guru 1 & 2 (Gabungan)');
+        $response->assertSee('id="teacherSearchInput"', false);
+        $response->assertSee('class="fw-tabs"', false);
 
         $showResponse = $this->get(route('public.teachers.show', $teacher));
         $showResponse->assertOk();

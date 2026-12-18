@@ -4,7 +4,7 @@
 @section('description', Str::limit(strip_tags($partner->description ?? ''), 170))
 
 @php
-    $amaliahGreen = '#63cd00';
+    $amaliahGreen = '#76c442';
     $amaliahDark = '#282829';
     $hasImages = isset($partnersImages) && $partnersImages->isNotEmpty();
     $slideCount = $hasImages ? $partnersImages->count() : 0;
@@ -34,9 +34,9 @@
             @else
                 <div class="absolute inset-0">
                     <div class="absolute -top-24 -right-16 w-96 h-96 rounded-full opacity-25"
-                        style="background: radial-gradient(circle, #63cd00 0%, transparent 70%)"></div>
+                        style="background: radial-gradient(circle, #76c442 0%, transparent 70%)"></div>
                     <div class="absolute bottom-0 left-0 w-full h-2/3"
-                        style="background: radial-gradient(ellipse at bottom left, rgba(99,205,0,.18) 0%, transparent 60%)"></div>
+                        style="background: radial-gradient(ellipse at bottom left, rgba(118,196,66,.18) 0%, transparent 60%)"></div>
                 </div>
             @endif
 
@@ -46,27 +46,27 @@
             <div class="relative z-10 h-full max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
                 <span
                     class="inline-flex items-center gap-2 w-fit text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white bg-black/60 backdrop-blur border border-white/20 rounded-full px-3.5 sm:px-4 py-1 sm:py-1.5 mb-2.5 sm:mb-4 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-[#63cd00] shadow-sm shadow-[#63cd00]/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#76c442] shadow-sm shadow-[#76c442]/80"></span>
                     Detail Mitra — Industry Partners
                 </span>
                 <h1 class="text-white text-2xl sm:text-3xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-sm">{{ $partner->name }}</h1>
                 <p class="mt-2.5 sm:mt-4 max-w-2xl text-gray-100 text-sm sm:text-base lg:text-lg leading-relaxed font-normal">
                     @if($partner->sector)
-                        <span class="inline-flex items-center gap-1.5 font-medium"><i class="fas fa-briefcase text-xs text-[#63cd00]"></i> {{ $partner->sector }}</span>
+                        <span class="inline-flex items-center gap-1.5 font-medium"><i class="fas fa-briefcase text-xs text-[#426f2d]"></i> {{ $partner->sector }}</span>
                     @endif
                     @if($partner->city)
-                        <span class="inline-flex items-center gap-1.5 ml-3 sm:ml-4 font-medium"><i class="fas fa-map-marker-alt text-xs text-[#63cd00]"></i> {{ $partner->city }}</span>
+                        <span class="inline-flex items-center gap-1.5 ml-3 sm:ml-4 font-medium"><i class="fas fa-map-marker-alt text-xs text-[#426f2d]"></i> {{ $partner->city }}</span>
                     @endif
                 </p>
 
                 <div class="mt-5 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
                     <a href="{{ route('public.partners.index') }}"
-                        class="inline-flex items-center gap-2 bg-[#63cd00] text-[#1c1c1d] font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#59E300] hover:-translate-y-0.5 transition-all duration-300 shadow-md">
+                        class="inline-flex items-center gap-2 bg-[#76c442] text-[#25351b] font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#426f2d] hover:text-white hover:-translate-y-0.5 transition-all duration-300 shadow-md">
                         <i class="fas fa-arrow-left"></i> Semua Mitra
                     </a>
                     @if($partner->hasValidLogo())
                         <a href="{{ route('public.partners.download-logo', $partner) }}"
-                            class="inline-flex items-center gap-2 bg-white/15 backdrop-blur border border-white/25 text-white font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#63cd00] hover:text-[#1c1c1d] hover:border-[#63cd00] hover:-translate-y-0.5 transition-all duration-300 shadow-md">
+                            class="inline-flex items-center gap-2 bg-white/15 backdrop-blur border border-white/25 text-white font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#76c442] hover:text-[#1c1c1d] hover:border-[#76c442] hover:-translate-y-0.5 transition-all duration-300 shadow-md">
                             <i class="fas fa-download"></i> Unduh Logo Perusahaan
                         </a>
                     @endif
@@ -100,7 +100,7 @@
                         </li>
                         <li class="flex items-center gap-1.5 sm:gap-2.5">
                             <i class="fas fa-chevron-right text-white/40 text-[10px]"></i>
-                            <span class="inline-flex items-center font-medium text-[#63cd00] truncate max-w-xs">{{ $partner->name }}</span>
+                            <span class="inline-flex items-center font-medium text-[#426f2d] truncate max-w-xs">{{ $partner->name }}</span>
                         </li>
                     </ol>
                 </nav>
@@ -240,7 +240,7 @@
                         <div class="space-y-3">
                             @forelse($randomPartners as $suggestedPartner)
                                 <a href="{{ route('public.partners.show', $suggestedPartner) }}"
-                                    class="flex items-center group p-3 rounded-xl border border-transparent hover:border-[#63cd00]/40 hover:bg-[#63cd00]/5 transition-all duration-200">
+                                    class="flex items-center group p-3 rounded-xl border border-transparent hover:border-[#76c442]/40 hover:bg-[#76c442]/5 transition-all duration-200">
                                     <div
                                         class="w-16 h-16 bg-gray-50 rounded-xl flex items-center justify-center p-1.5 border border-gray-200 mr-4 flex-shrink-0">
                                         @if($suggestedPartner->logo)

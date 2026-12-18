@@ -2,7 +2,7 @@
 <style>
     /* Warna tema */
     :root {
-        --ts-green: #63cd00;
+        --ts-green: #76c442;
         --ts-green-soft: #eefde2;
         --ts-ink: #111827;
         --ts-muted: #6b7280;
@@ -63,7 +63,7 @@
     .ts-btn:hover { color: var(--ts-ink); }
     .ts-btn.is-active {
         background: var(--ts-green); color: #ffffff;
-        box-shadow: 0 4px 12px -2px rgba(99, 205, 0, 0.45);
+        box-shadow: 0 4px 12px -2px rgba(118, 196, 66, 0.45);
     }
     @media (max-width: 599px) {
         .ts-tabs { display: flex; flex-wrap: wrap; border-radius: 1rem; }
@@ -173,7 +173,7 @@
         position: absolute; inset: 0;
         display: flex; align-items: center; justify-content: center;
         font-size: clamp(3.2rem, 8vw + 0.75rem, 5.5rem); font-weight: 700;
-        color: #63cd00;
+        color: #76c442;
         background: linear-gradient(145deg, #282829 0%, #3b3b3c 100%);
     }
     .teacher-card__avatar::after {
@@ -202,8 +202,8 @@
         border: 1px solid rgba(255, 255, 255, 0.2);
         backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
     }
-    .ts-chip--green { color: #ffffff; background: rgba(20, 20, 22, 0.92); border-color: rgba(99, 205, 0, 0.5); }
-    .ts-chip--green i { color: #63cd00; }
+    .ts-chip--green { color: #ffffff; background: rgba(20, 20, 22, 0.92); border-color: rgba(118, 196, 66, 0.5); }
+    .ts-chip--green i { color: #76c442; }
 
     /* Kartu info detail guru di halaman show */
     .ts-info-card {
@@ -254,7 +254,7 @@
         background: #ffffff; color: #475569; border: 1px solid var(--ts-border);
         box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
     }
-    .ts-badge--green { background: var(--ts-green-soft); color: #3f8600; border-color: rgba(99, 205, 0, 0.3); }
+    .ts-badge--green { background: var(--ts-green-soft); color: #3f8600; border-color: rgba(118, 196, 66, 0.3); }
 
     .ts-info-row { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 0.75rem; }
     @media (min-width: 640px) { .ts-info-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

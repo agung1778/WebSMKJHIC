@@ -6,7 +6,7 @@
 @include('PublicSide.teachers._styles')
 
 @php
-    $amaliahGreen = '#63cd00';
+    $amaliahGreen = '#76c442';
     $amaliahDark = '#282829';
     $total = $teachers->count();
     $heroImage = $hasImages ? $mainImages->first() : null;
@@ -27,12 +27,6 @@
         ['key' => 'staff',  'label' => 'Staff',             'icon' => 'fa-users-gear'],
     ];
 
-    $statCards = [
-        ['key' => 'merged', 'label' => 'Guru 1 & 2 (Gabungan)', 'icon' => 'fa-school-circle-check', 'fg' => '#b45309', 'bg' => '#fef3c7'],
-        ['key' => 'a1',     'label' => 'Guru SMK Amaliah 1',    'icon' => 'fa-school',              'fg' => '#3f8600', 'bg' => '#eefde2'],
-        ['key' => 'a2',     'label' => 'Guru SMK Amaliah 2',    'icon' => 'fa-school-flag',         'fg' => '#1d4ed8', 'bg' => '#e0e7ff'],
-        ['key' => 'staff',  'label' => 'Staf / Kependidikan',   'icon' => 'fa-users-gear',          'fg' => '#282829', 'bg' => '#f1f5f9'],
-    ];
 @endphp
 
 @section('content')
@@ -47,9 +41,9 @@
             @else
                 <div class="absolute inset-0">
                     <div class="absolute -top-24 -right-16 w-96 h-96 rounded-full opacity-25"
-                        style="background: radial-gradient(circle, #63cd00 0%, transparent 70%)"></div>
+                        style="background: radial-gradient(circle, #76c442 0%, transparent 70%)"></div>
                     <div class="absolute bottom-0 left-0 w-full h-2/3"
-                        style="background: radial-gradient(ellipse at bottom left, rgba(99,205,0,.18) 0%, transparent 60%)"></div>
+                        style="background: radial-gradient(ellipse at bottom left, rgba(118,196,66,.18) 0%, transparent 60%)"></div>
                 </div>
             @endif
 
@@ -59,7 +53,7 @@
             <div class="relative z-10 h-full max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
                 <span
                     class="inline-flex items-center gap-2 w-fit text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white bg-black/60 backdrop-blur border border-white/20 rounded-full px-3.5 sm:px-4 py-1 sm:py-1.5 mb-2.5 sm:mb-4 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-[#63cd00] shadow-sm shadow-[#63cd00]/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#76c442] shadow-sm shadow-[#76c442]/80"></span>
                     Tenaga Pendidik & Kependidikan
                 </span>
                 <h1 class="text-white text-2xl sm:text-3xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-sm">Guru & Staf SMK Amaliah</h1>
@@ -70,7 +64,7 @@
 
                 <div class="mt-5 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
                     <a href="#daftarGuru"
-                        class="inline-flex items-center gap-2 bg-[#63cd00] text-[#1c1c1d] font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#59E300] hover:-translate-y-0.5 transition-all duration-300 shadow-md">
+                        class="inline-flex items-center gap-2 bg-[#76c442] text-[#25351b] font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#426f2d] hover:text-white hover:-translate-y-0.5 transition-all duration-300 shadow-md">
                         <i class="fa-solid fa-user-tie"></i> Lihat Daftar Guru & Staf
                     </a>
                     <a href="{{ route('public.about.index') }}"
@@ -93,32 +87,10 @@
                         </li>
                         <li class="flex items-center gap-1.5 sm:gap-2.5">
                             <i class="fa-solid fa-chevron-right text-white/40 text-[10px]"></i>
-                            <span class="inline-flex items-center font-medium text-[#63cd00]">Guru & Staf</span>
+                            <span class="inline-flex items-center font-medium text-[#426f2d]">Guru & Staf</span>
                         </li>
                     </ol>
                 </nav>
-            </div>
-        </div>
-    </section>
-
-    {{-- ============================ STATISTIK KATEGORI ============================ --}}
-    <section class="bg-gray-50">
-        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-                @foreach($statCards as $card)
-                    <div
-                        class="group flex items-center gap-3 sm:gap-4 bg-white border border-gray-200 rounded-2xl p-3.5 sm:p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg hover:border-[#63cd00] transition-all duration-300">
-                        <div
-                            class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-base sm:text-lg transition-transform duration-300 group-hover:scale-110"
-                            style="background:{{ $card['bg'] }};color:{{ $card['fg'] }}">
-                            <i class="fa-solid {{ $card['icon'] }}"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="text-xl sm:text-2xl font-extrabold text-[#282829] leading-none">{{ $counts[$card['key']] ?? 0 }}</p>
-                            <p class="mt-1 text-[11px] sm:text-xs font-semibold text-gray-700 line-clamp-2 min-h-[2.5em] leading-snug">{{ $card['label'] }}</p>
-                        </div>
-                    </div>
-                @endforeach
             </div>
         </div>
     </section>
@@ -144,7 +116,7 @@
                     </span>
                     <input type="text" id="teacherSearchInput"
                         placeholder="Cari nama guru, mapel, atau tugas tambahan..."
-                        class="w-full pl-10 pr-10 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-full focus:bg-white focus:outline-none focus:border-[#63cd00] focus:ring-2 focus:ring-[#63cd00]/20 shadow-xs transition-all">
+                        class="w-full pl-10 pr-10 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-full focus:bg-white focus:outline-none focus:border-[#76c442] focus:ring-2 focus:ring-[#76c442]/20 shadow-xs transition-all">
                     <button type="button" id="clearSearchBtn" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600 cursor-pointer">
                         <i class="fa-solid fa-circle-xmark text-sm"></i>
                     </button>
@@ -174,7 +146,7 @@
 
                 {{-- Pesan jika pencarian tidak ditemukan --}}
                 <div id="noTeacherSearchMessage" class="hidden empty-state mt-8">
-                    <div class="w-14 h-14 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#63cd00] text-xl">
+                    <div class="w-14 h-14 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#426f2d] text-xl">
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </div>
                     <p class="font-semibold text-gray-700">Guru atau staf tidak ditemukan.</p>
@@ -184,7 +156,7 @@
                 {{-- Pesan saat total kosong --}}
                 @if ($total === 0)
                     <div class="fw-empty fw-empty--all empty-state mt-8">
-                        <div class="w-14 h-14 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#63cd00] text-xl">
+                        <div class="w-14 h-14 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#426f2d] text-xl">
                             <i class="fa-solid fa-school"></i>
                         </div>
                         <p class="font-semibold text-gray-700">Belum ada guru atau staf yang didaftarkan.</p>
@@ -195,7 +167,7 @@
                 @foreach($filterGroups as $group)
                     @if (($counts[$group['key']] ?? 0) === 0)
                         <div class="fw-empty fw-empty--{{ $group['key'] }} empty-state mt-8">
-                            <div class="w-14 h-14 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#63cd00] text-xl">
+                            <div class="w-14 h-14 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#426f2d] text-xl">
                                 <i class="fa-solid fa-folder-open"></i>
                             </div>
                             <p class="font-semibold text-gray-700">{{ $group['label'] }} belum memiliki data.</p>

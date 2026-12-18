@@ -4,7 +4,7 @@
 @section('description', Str::limit(strip_tags($major->description), 160, '...'))
 
 @php
-    $amaliahGreen = '#63cd00';
+    $amaliahGreen = '#76c442';
     $amaliahDark = '#1c1c1d';
     $brandGreen = '#00875a';
 

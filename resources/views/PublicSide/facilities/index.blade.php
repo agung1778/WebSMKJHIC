@@ -20,7 +20,7 @@
             @php $slug = \Illuminate\Support\Str::slug($type); @endphp
             #fcr-{{ $slug }}:checked ~ .fc-tabs label[for="fcr-{{ $slug }}"] {
                 background: var(--fc-green); color: #ffffff;
-                box-shadow: 0 4px 12px -2px rgba(99, 205, 0, 0.45);
+                box-shadow: 0 4px 12px -2px rgba(118, 196, 66, 0.45);
             }
             #fcr-{{ $slug }}:checked ~ .fc-tabs label[for="fcr-{{ $slug }}"] .fc-count { background: rgba(255, 255, 255, 0.25); color: #ffffff; }
             #fcr-{{ $slug }}:checked ~ .fc-grid .fc-card[data-g~="{{ $slug }}"] { display: flex; }
@@ -90,34 +90,6 @@
                         </li>
                     </ol>
                 </nav>
-            </div>
-        </div>
-    </section>
-
-    {{-- ============================ STATISTIK (SESUAI GAMBAR 1) ============================ --}}
-    <section class="bg-white border-b border-gray-100">
-        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
-                <div class="group bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 text-center shadow-xs hover:border-[#00875a] hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                    <div class="mx-auto w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#e6f4ea] border border-[#00875a]/30 flex items-center justify-center shadow-xs group-hover:bg-[#00875a] group-hover:border-[#00875a] transition-colors duration-300">
-                        <i class="fa-solid fa-building text-[#00875a] group-hover:text-white transition-colors duration-300 text-base sm:text-lg"></i>
-                    </div>
-                    <div class="mt-2.5 sm:mt-3 text-2xl sm:text-3xl font-extrabold text-[#1c1c1d] tracking-tight">
-                        {{ $total }}
-                    </div>
-                    <div class="mt-1 text-xs sm:text-sm font-semibold text-gray-700 leading-snug">Total Fasilitas</div>
-                </div>
-                @foreach ($types as $type)
-                    <div class="group bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 text-center shadow-xs hover:border-[#00875a] hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                        <div class="mx-auto w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#e6f4ea] border border-[#00875a]/30 flex items-center justify-center shadow-xs group-hover:bg-[#00875a] group-hover:border-[#00875a] transition-colors duration-300">
-                            <i class="fa-solid {{ $type === 'Lab' ? 'fa-flask' : ($type === 'Akademik' ? 'fa-book-open' : ($type === 'Olahraga' ? 'fa-futbol' : 'fa-building')) }} text-[#00875a] group-hover:text-white transition-colors duration-300 text-base sm:text-lg"></i>
-                        </div>
-                        <div class="mt-2.5 sm:mt-3 text-2xl sm:text-3xl font-extrabold text-[#1c1c1d] tracking-tight">
-                            {{ $typeCounts[$type] ?? 0 }}
-                        </div>
-                        <div class="mt-1 text-xs sm:text-sm font-semibold text-gray-700 leading-snug">{{ $type }}</div>
-                    </div>
-                @endforeach
             </div>
         </div>
     </section>

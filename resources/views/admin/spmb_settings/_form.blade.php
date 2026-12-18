@@ -207,7 +207,7 @@
                 var widths = { kecil: '420px', sedang: '560px', besar: '720px' };
                 var aligns = { atas: 'flex-start', tengah: 'center', bawah: 'flex-end' };
                 var themes = {
-                    hijau: 'linear-gradient(135deg, #63cd00 0%, #3e9b00 55%, #282829 100%)',
+                    hijau: 'linear-gradient(135deg, #76c442 0%, #426f2d 55%, #282829 100%)',
                     gelap: 'linear-gradient(135deg, #3f3f46 0%, #27272a 60%, #18181b 100%)',
                     biru: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #172554 100%)',
                     ungu: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #3b0764 100%)',

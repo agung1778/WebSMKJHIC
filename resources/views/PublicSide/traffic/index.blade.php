@@ -6,7 +6,7 @@
 @section('content')
     <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         @php
-            $amaliahGreen = '#63cd00';
+            $amaliahGreen = '#76c442';
             $amaliahDark = '#282829';
             $fmt = fn ($n) => number_format((float) $n, 0, ',', '.');
             $weeklyTotal = ['visitors' => (int) $weekly->sum('visitors'), 'clicks' => (int) $weekly->sum('clicks')];
@@ -154,10 +154,10 @@
                         data: vData,
                         backgroundColor: function (ctx) {
                             const { ctx: c, chartArea } = ctx.chart;
-                            if (!chartArea) return '#63cd00';
+                            if (!chartArea) return '#76c442';
                             const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-                            g.addColorStop(0, 'rgba(99,205,0,0.15)');
-                            g.addColorStop(1, '#63cd00');
+                            g.addColorStop(0, 'rgba(118,196,66,0.15)');
+                            g.addColorStop(1, '#76c442');
                             return g;
                         },
                         hoverBackgroundColor: '#53b800',
@@ -207,20 +207,20 @@
                     datasets: [{
                         label: @json(__('Pengunjung')),
                         data: dailyData.map(d => d.visitors),
-                        borderColor: '#63cd00',
+                        borderColor: '#76c442',
                         backgroundColor: function (ctx) {
                             const chart = ctx.chart;
                             const { ctx: c, chartArea } = chart;
-                            if (!chartArea) return 'rgba(99,205,0,0.1)';
+                            if (!chartArea) return 'rgba(118,196,66,0.1)';
                             const g = c.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-                            g.addColorStop(0, 'rgba(99,205,0,0.05)');
-                            g.addColorStop(1, 'rgba(99,205,0,0.35)');
+                            g.addColorStop(0, 'rgba(118,196,66,0.05)');
+                            g.addColorStop(1, 'rgba(118,196,66,0.35)');
                             return g;
                         },
                         fill: true,
                         tension: 0.4,
                         borderWidth: 3,
-                        pointBackgroundColor: '#63cd00',
+                        pointBackgroundColor: '#76c442',
                         pointBorderColor: '#ffffff',
                         pointBorderWidth: 2,
                         pointRadius: 3,

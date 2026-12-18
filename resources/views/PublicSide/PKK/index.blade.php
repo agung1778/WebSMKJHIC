@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     @php
 
-        $amaliahGreen = $amaliahGreen ?? '#63cd00';
+        $amaliahGreen = $amaliahGreen ?? '#76c442';
         $amaliahDark = $amaliahDark ?? '#282829';
     @endphp
     <style>
@@ -75,8 +75,8 @@
 
         .search-input:focus {
             background-color: white;
-            border-color: #63cd00;
-            box-shadow: 0 4px 15px rgba(99, 205, 0, 0.1);
+            border-color: #76c442;
+            box-shadow: 0 4px 15px rgba(118, 196, 66, 0.1);
         }
 
         .search-btn {
@@ -84,7 +84,7 @@
             right: 5px;
             top: 5px;
             bottom: 5px;
-            background-color: #63cd00;
+            background-color: #76c442;
             color: white;
             padding: 0 30px;
             border-radius: 50px;
@@ -104,12 +104,12 @@
 
                 <div class="w-full lg:w-1/2 text-center lg:text-left space-y-6" style="padding-left: 50px">
                     <span
-                        class="inline-block py-1 px-3 rounded-full bg-green-50 text-[#63cd00] text-xs font-bold tracking-wider uppercase mb-2 border border-green-100">
+                        class="inline-block py-1 px-3 rounded-full bg-green-50 text-[#426f2d] text-xs font-bold tracking-wider uppercase mb-2 border border-green-100">
                         {{ __('Galeri Produk TeFa') }}
                     </span>
                     <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
                         {{ __('Karya Inovatif') }} <br>
-                        <span class="text-[#63cd00]">{{ __('Siswa SMK Amaliah') }}</span>
+                        <span class="text-[#426f2d]">{{ __('Siswa SMK Amaliah') }}</span>
                     </h1>
                     <p class="text-gray-500 text-lg leading-relaxed">
                         {{ __('Platform etalase digital untuk menampilkan produk kreatif, jasa, dan teknologi tepat guna hasil pembelajaran berbasis industri.') }}
@@ -139,7 +139,7 @@
                             </div>
                             <div
                                 class="bg-gray-50 h-40 rounded-2xl border border-gray-100 flex flex-col items-center justify-center text-center p-4 shadow-sm">
-                                <span class="text-3xl font-bold text-[#63cd00]">{{ $projects->total() }}+</span>
+                                <span class="text-3xl font-bold text-[#426f2d]">{{ $projects->total() }}+</span>
                                 <span class="text-sm text-gray-500 font-semibold uppercase mt-1">{{ __('Karya Siswa') }}</span>
                             </div>
                         </div>

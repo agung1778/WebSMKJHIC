@@ -297,7 +297,7 @@
                                             @endif
                                         </div>
                                         <div class="min-w-0">
-                                            <p class="text-sm font-semibold text-gray-800 leading-snug line-clamp-2 hover:text-[#63cd00] transition-colors duration-200">
+                                            <p class="text-sm font-semibold text-gray-800 leading-snug line-clamp-2 hover:text-[#426f2d] transition-colors duration-200">
                                                 {{ $item->name }}
                                             </p>
                                             <span class="pg-meta mt-1.5 inline-flex">

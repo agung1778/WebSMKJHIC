@@ -6,7 +6,7 @@
 
     {{-- Konfigurasi Warna Utama --}}
     @php
-        $amaliahGreen = '#63cd00';
+        $amaliahGreen = '#76c442';
         $amaliahDark = '#282829';
     @endphp
 
@@ -39,7 +39,7 @@
                         @if ($spmbSetting && $spmbSetting->wave_name)
                             <span
                                 class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-gray-800 text-sm font-semibold shadow-sm border border-gray-100">
-                                <i class="fas fa-bullhorn text-[#63cd00]"></i> {{ $spmbSetting->wave_name }}
+                                <i class="fas fa-bullhorn text-[#426f2d]"></i> {{ $spmbSetting->wave_name }}
                             </span>
                         @endif
                     </div>
@@ -184,7 +184,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
                     {{-- SMK 1 --}}
                     <div
-                        class="bg-gray-50 rounded-2xl p-8 shadow-sm border-2 border-transparent hover:border-[#63cd00] hover:bg-white transition-all duration-300 transform hover:-translate-y-1">
+                        class="bg-gray-50 rounded-2xl p-8 shadow-sm border-2 border-transparent hover:border-[#76c442] hover:bg-white transition-all duration-300 transform hover:-translate-y-1">
                         <div class="flex items-center gap-4 mb-8 pb-6 border-b border-gray-200">
                             <div
                                 class="w-14 h-14 rounded-xl flex items-center justify-center bg-blue-100 text-blue-600 shadow-sm">
@@ -210,7 +210,7 @@
 
                     {{-- SMK 2 --}}
                     <div
-                        class="bg-gray-50 rounded-2xl p-8 shadow-sm border-2 border-transparent hover:border-[#63cd00] hover:bg-white transition-all duration-300 transform hover:-translate-y-1">
+                        class="bg-gray-50 rounded-2xl p-8 shadow-sm border-2 border-transparent hover:border-[#76c442] hover:bg-white transition-all duration-300 transform hover:-translate-y-1">
                         <div class="flex items-center gap-4 mb-8 pb-6 border-b border-gray-200">
                             <div class="w-14 h-14 rounded-xl flex items-center justify-center shadow-sm"
                                 style="background-color: {{ $amaliahGreen }}; color: white;">
@@ -305,7 +305,7 @@
 
                 @foreach ($advantages as $adv)
                     <div
-                        class="bg-gray-50 p-6 rounded-2xl flex flex-col items-start border-2 border-transparent hover:border-[#63cd00] hover:bg-white transition-all duration-300 shadow-sm hover:shadow-lg transform hover:-translate-y-1">
+                        class="bg-gray-50 p-6 rounded-2xl flex flex-col items-start border-2 border-transparent hover:border-[#76c442] hover:bg-white transition-all duration-300 shadow-sm hover:shadow-lg transform hover:-translate-y-1">
                         <div class="p-4 rounded-xl mb-4" style="background-color: {{ $amaliahGreen }};">
                             <i class="fas {{ $adv['icon'] }} text-2xl text-white"></i>
                         </div>
@@ -319,7 +319,7 @@
         {{-- ================= KONTAK BANTUAN ================= --}}
         <section class="py-16 max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-section">
             <div
-                class="bg-white rounded-2xl p-8 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 border-2 border-transparent hover:border-[#63cd00] transition-colors duration-300 shadow-lg">
+                class="bg-white rounded-2xl p-8 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 border-2 border-transparent hover:border-[#76c442] transition-colors duration-300 shadow-lg">
 
                 <div class="text-center lg:text-left">
                     <h2 class="text-3xl font-bold text-gray-800 mb-2">Butuh Bantuan?</h2>

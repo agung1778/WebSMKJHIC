@@ -188,7 +188,7 @@
 
     {{-- ==================== SPMB BADGE ==================== --}}
     @if($spmb)
-        <div class="app-card fade-up flex flex-col sm:flex-row items-center gap-4 p-5" style="border-left:4px solid {{ $spmb->status === 'Buka' ? '#63CD00' : '#9CA3AF' }}">
+        <div class="app-card fade-up flex flex-col sm:flex-row items-center gap-4 p-5" style="border-left:4px solid {{ $spmb->status === 'Buka' ? '#76c442' : '#9CA3AF' }}">
             <span class="w-11 h-11 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style="background:{{ $spmb->status === 'Buka' ? 'var(--green-soft)' : 'var(--surface-3)' }};color:{{ $spmb->status === 'Buka' ? '#16A34A' : '#9CA3AF' }}">
                 <i class="fa-solid fa-door-open"></i>
             </span>
@@ -231,10 +231,10 @@
                     datasets: [{
                         label: 'Pengunjung',
                         data: data.data,
-                        borderColor: '#63CD00',
-                        backgroundColor: 'rgba(99,205,0,0.12)',
+                        borderColor: '#76c442',
+                        backgroundColor: 'rgba(118,196,66,0.12)',
                         borderWidth: 2.5,
-                        pointBackgroundColor: '#63CD00',
+                        pointBackgroundColor: '#76c442',
                         pointBorderColor: '#fff',
                         pointBorderWidth: 2,
                         pointRadius: 4,
@@ -252,7 +252,7 @@
                             backgroundColor: cssVar('--surface-3', '#282829'),
                             titleColor: cssVar('--text', '#E5E7EB'),
                             bodyColor: cssVar('--text', '#fff'),
-                            borderColor: '#63CD00',
+                            borderColor: '#76c442',
                             borderWidth: 1,
                             cornerRadius: 12,
                             padding: 12,

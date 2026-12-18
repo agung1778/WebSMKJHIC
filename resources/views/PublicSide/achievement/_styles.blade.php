@@ -1,7 +1,7 @@
 {{-- Styles bersama untuk halaman Achievement (index & detail) — tema website SMK Amaliah --}}
 <style>
     :root {
-        --ac-green: #63cd00;
+        --ac-green: #76c442;
         --ac-green-soft: #eefde2;
         --ac-ink: #111827;
         --ac-muted: #6b7280;
@@ -69,7 +69,7 @@
     .ac-thumb-fallback::after {
         content: '';
         position: absolute; inset: 0;
-        background: radial-gradient(circle at 80% 15%, rgba(99, 205, 0, 0.18) 0%, transparent 55%);
+        background: radial-gradient(circle at 80% 15%, rgba(118, 196, 66, 0.18) 0%, transparent 55%);
     }
 
     /* Grid kartu — radio filter (tanpa JavaScript) */

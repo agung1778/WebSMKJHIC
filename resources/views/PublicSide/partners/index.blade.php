@@ -4,7 +4,7 @@
 @section('description', 'Mitra industri SMK Amaliah 1 & 2 Ciawi-Bogor: kerja sama strategis di bidang industri, bisnis, dan profesional untuk mendukung lulusan siap kerja.')
 
 @php
-    $amaliahGreen = '#63cd00';
+    $amaliahGreen = '#76c442';
     $amaliahDark = '#282829';
     $hasImages = isset($partnersImages) && $partnersImages->isNotEmpty();
     $slideCount = $hasImages ? $partnersImages->count() : 0;
@@ -40,9 +40,9 @@
             @else
                 <div class="absolute inset-0">
                     <div class="absolute -top-24 -right-16 w-96 h-96 rounded-full opacity-25"
-                        style="background: radial-gradient(circle, #63cd00 0%, transparent 70%)"></div>
+                        style="background: radial-gradient(circle, #76c442 0%, transparent 70%)"></div>
                     <div class="absolute bottom-0 left-0 w-full h-2/3"
-                        style="background: radial-gradient(ellipse at bottom left, rgba(99,205,0,.18) 0%, transparent 60%)"></div>
+                        style="background: radial-gradient(ellipse at bottom left, rgba(118,196,66,.18) 0%, transparent 60%)"></div>
                 </div>
             @endif
 
@@ -52,7 +52,7 @@
             <div class="relative z-10 h-full max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
                 <span
                     class="inline-flex items-center gap-2 w-fit text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white bg-black/60 backdrop-blur border border-white/20 rounded-full px-3.5 sm:px-4 py-1 sm:py-1.5 mb-2.5 sm:mb-4 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-[#63cd00] shadow-sm shadow-[#63cd00]/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#76c442] shadow-sm shadow-[#76c442]/80"></span>
                     Bermitra dengan Industri — SMK Amaliah 1 & 2
                 </span>
                 <h1 class="text-white text-2xl sm:text-3xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-sm">Industry Partners</h1>
@@ -62,7 +62,7 @@
 
                 <div class="mt-5 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
                     <a href="#daftarMitra"
-                        class="inline-flex items-center gap-2 bg-[#63cd00] text-[#1c1c1d] font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#59E300] hover:-translate-y-0.5 transition-all duration-300 shadow-md">
+                        class="inline-flex items-center gap-2 bg-[#76c442] text-[#25351b] font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#426f2d] hover:text-white hover:-translate-y-0.5 transition-all duration-300 shadow-md">
                         <i class="fas fa-handshake"></i> Jelajahi Mitra
                     </a>
                     <a href="https://wa.me/6285649011449" target="_blank" rel="noopener noreferrer"
@@ -85,7 +85,7 @@
                         </li>
                         <li class="flex items-center gap-1.5 sm:gap-2.5">
                             <i class="fas fa-chevron-right text-white/40 text-[10px]"></i>
-                            <span class="inline-flex items-center font-medium text-[#63cd00]">Industry Partners</span>
+                            <span class="inline-flex items-center font-medium text-[#426f2d]">Industry Partners</span>
                         </li>
                     </ol>
                 </nav>
@@ -107,9 +107,9 @@
                 @endphp
                 @foreach($stats as $stat)
                     <div
-                        class="fade-in-section flex items-center gap-3 sm:gap-4 bg-gray-50 border border-gray-200 rounded-2xl p-4 sm:p-6 hover:border-[#63cd00] hover:shadow-md transition-all duration-300">
+                        class="fade-in-section flex items-center gap-3 sm:gap-4 bg-gray-50 border border-gray-200 rounded-2xl p-4 sm:p-6 hover:border-[#76c442] hover:shadow-md transition-all duration-300">
                         <div
-                            class="flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#63cd00]/10 text-[#63cd00] flex items-center justify-center">
+                            class="flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#76c442]/10 text-[#426f2d] flex items-center justify-center">
                             <i class="{{ $stat['icon'] }} text-base sm:text-lg"></i>
                         </div>
                         <div class="min-w-0">
@@ -143,7 +143,7 @@
                         <i class="fas fa-search text-slate-400 text-xs sm:text-sm"></i>
                     </span>
                     <input type="search" id="partnerSearchInput" placeholder="Cari nama mitra..."
-                        class="w-full pl-10 sm:pl-11 pr-4 py-2.5 sm:py-3 border border-gray-300 rounded-full text-xs sm:text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#63cd00] transition">
+                        class="w-full pl-10 sm:pl-11 pr-4 py-2.5 sm:py-3 border border-gray-300 rounded-full text-xs sm:text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#76c442] transition">
                 </div>
                 <div id="sectorFilters" class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide flex-nowrap sm:flex-wrap">
                     <button type="button" data-sector="" class="sector-pill active">Semua ({{ $totalPartners }})</button>
@@ -160,11 +160,11 @@
                 @forelse($partners as $partner)
                     <div data-name="{{ strtolower($partner->name) }}"
                         data-sector="{{ strtolower($partner->sector ?? '') }}"
-                        class="partner-card group bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 flex flex-col text-center shadow-sm sm:shadow-md transition-all duration-300 hover:border-[#63cd00] hover:shadow-xl hover:-translate-y-1 h-full">
+                        class="partner-card group bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 flex flex-col text-center shadow-sm sm:shadow-md transition-all duration-300 hover:border-[#76c442] hover:shadow-xl hover:-translate-y-1 h-full">
 
                         {{-- Logo / Inisial --}}
                         <div
-                            class="relative h-28 w-full bg-gray-50 rounded-xl flex items-center justify-center p-4 mb-4 border border-gray-200 overflow-hidden transition-colors duration-300 group-hover:bg-[#63cd00]/5">
+                            class="relative h-28 w-full bg-gray-50 rounded-xl flex items-center justify-center p-4 mb-4 border border-gray-200 overflow-hidden transition-colors duration-300 group-hover:bg-[#76c442]/5">
                             @if($partner->logo)
                                 <img src="{{ img_url($partner->logo, 160, 90) }}" width="160" height="90" loading="lazy" alt="Logo {{ $partner->name }}"
                                     class="max-h-20 w-auto object-contain">
@@ -173,7 +173,7 @@
                                     $initials = collect(explode(' ', $partner->name))->take(2)->map(fn($w) => strtoupper(mb_substr($w, 0, 1)))->implode('');
                                 @endphp
                                 <div class="flex flex-col items-center justify-center">
-                                    <div class="w-12 h-12 rounded-full bg-[#63cd00]/15 text-[#3E9B00] font-extrabold text-base flex items-center justify-center shadow-xs mb-1">
+                                    <div class="w-12 h-12 rounded-full bg-[#76c442]/15 text-[#3E9B00] font-extrabold text-base flex items-center justify-center shadow-xs mb-1">
                                         {{ $initials ?: 'MI' }}
                                     </div>
                                     <span class="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Mitra Industri</span>
@@ -208,12 +208,12 @@
                         {{-- Aksi --}}
                         <div class="w-full mt-auto pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
                             <a href="{{ route('public.partners.show', $partner) }}"
-                                class="flex-1 inline-flex items-center justify-center gap-2 bg-[#1c1c1d] hover:bg-[#63cd00] hover:text-[#1c1c1d] text-white text-xs font-bold px-4 py-2.5 rounded-full transition-all duration-300 shadow-xs">
+                                class="flex-1 inline-flex items-center justify-center gap-2 bg-[#1c1c1d] hover:bg-[#76c442] hover:text-[#1c1c1d] text-white text-xs font-bold px-4 py-2.5 rounded-full transition-all duration-300 shadow-xs">
                                 Lihat Detail <i class="fas fa-arrow-right text-[10px]"></i>
                             </a>
                             @if($partner->company_contact)
                                 <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $partner->company_contact) }}" target="_blank" rel="noopener" title="Kontak: {{ $partner->company_contact }}"
-                                    class="h-9 w-9 flex-shrink-0 inline-flex items-center justify-center bg-gray-100 border border-gray-200 hover:bg-[#63cd00]/15 hover:text-[#2e7000] hover:border-[#63cd00]/40 text-gray-600 rounded-full transition-colors duration-300">
+                                    class="h-9 w-9 flex-shrink-0 inline-flex items-center justify-center bg-gray-100 border border-gray-200 hover:bg-[#76c442]/15 hover:text-[#2e7000] hover:border-[#76c442]/40 text-gray-600 rounded-full transition-colors duration-300">
                                     <i class="fas fa-phone-alt text-xs"></i>
                                 </a>
                             @endif
@@ -238,7 +238,7 @@
             {{-- Tombol Muat Lebih Banyak --}}
             <div id="loadMoreContainer" class="text-center mt-10">
                 <button type="button" id="loadMoreBtn"
-                    class="inline-flex items-center gap-2 bg-white border-2 border-gray-200 hover:border-[#63cd00] text-[#282829] hover:text-[#63cd00] font-bold text-sm px-8 py-3.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300">
+                    class="inline-flex items-center gap-2 bg-white border-2 border-gray-200 hover:border-[#76c442] text-[#282829] hover:text-[#426f2d] font-bold text-sm px-8 py-3.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300">
                     <span>Tampilkan Lebih Banyak Mitra</span>
                     <i class="fas fa-chevron-down text-xs"></i>
                 </button>
@@ -246,7 +246,7 @@
 
             {{-- CTA Kerja Sama --}}
             <div class="mt-16 bg-[#282829] rounded-3xl p-8 sm:p-12 text-center text-white relative overflow-hidden shadow-xl">
-                <div class="absolute -top-12 -right-12 w-64 h-64 rounded-full bg-[#63cd00]/15 blur-2xl"></div>
+                <div class="absolute -top-12 -right-12 w-64 h-64 rounded-full bg-[#76c442]/15 blur-2xl"></div>
                 <div class="relative z-10 max-w-2xl mx-auto">
                     <h3 class="text-2xl sm:text-3xl font-bold">Tertarik Bermitra dengan SMK Amaliah 1 & 2?</h3>
                     <p class="mt-3 text-white/80 text-sm sm:text-base leading-relaxed">
@@ -254,7 +254,7 @@
                     </p>
                     <div class="mt-6 flex flex-wrap justify-center gap-3">
                         <a href="https://wa.me/6285649011449" target="_blank" rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 bg-[#63cd00] text-[#282829] font-bold text-sm sm:text-base px-6 py-3 rounded-full hover:bg-[#59E300] transition-all shadow-md">
+                            class="inline-flex items-center gap-2 bg-[#76c442] text-[#282829] font-bold text-sm sm:text-base px-6 py-3 rounded-full hover:bg-[#426f2d] transition-all shadow-md">
                             <i class="fab fa-whatsapp"></i> Hubungi Tim Kerjasama
                         </a>
                     </div>
@@ -288,10 +288,10 @@
         }
         .sector-pill:hover { background: #f3f4f6; }
         .sector-pill.active {
-            background: #63cd00;
-            border-color: #63cd00;
+            background: #76c442;
+            border-color: #76c442;
             color: #ffffff;
-            box-shadow: 0 8px 18px rgba(99, 205, 0, 0.28);
+            box-shadow: 0 8px 18px rgba(118, 196, 66, 0.28);
         }
     </style>
 

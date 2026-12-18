@@ -9,6 +9,15 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Soft grass green accents shared by public pages using Tailwind utilities. */
+    --color-lime-400: #d2eab8;
+    --color-lime-500: #91cf5d;
+    --color-lime-600: #76c442;
+    --color-green-400: #d2eab8;
+    --color-green-500: #91cf5d;
+    --color-green-600: #426f2d;
+    --color-emerald-400: #a9d977;
+    --color-emerald-500: #76c442;
 }
 
 /* FontAwesome loaded via CDN with preload in layout */

@@ -4,7 +4,7 @@
 @section('description', 'Program Keahlian SMK Amaliah 1 & 2 Ciawi-Bogor: Rekayasa Perangkat Lunak, Animasi, Teknik Komputer & Jaringan, Desain Komunikasi Visual, dan program bisnis & pariwisata.')
 
 @php
-    $amaliahGreen = '#63cd00';
+    $amaliahGreen = '#76c442';
     $amaliahDark = '#282829';
     $hasHeroImages = isset($majorsImages) && $majorsImages->isNotEmpty();
     $slideCount = $hasHeroImages ? $majorsImages->count() : 0;
@@ -37,9 +37,9 @@
             @else
                 <div class="absolute inset-0">
                     <div class="absolute -top-24 -right-16 w-96 h-96 rounded-full opacity-25"
-                        style="background: radial-gradient(circle, #63cd00 0%, transparent 70%)"></div>
+                        style="background: radial-gradient(circle, #76c442 0%, transparent 70%)"></div>
                     <div class="absolute bottom-0 left-0 w-full h-2/3"
-                        style="background: radial-gradient(ellipse at bottom left, rgba(99,205,0,.18) 0%, transparent 60%)"></div>
+                        style="background: radial-gradient(ellipse at bottom left, rgba(118,196,66,.18) 0%, transparent 60%)"></div>
                 </div>
             @endif
 
@@ -49,7 +49,7 @@
             <div class="relative z-10 h-full max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
                 <span
                     class="inline-flex items-center gap-2 w-fit text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white bg-black/60 backdrop-blur border border-white/20 rounded-full px-3.5 sm:px-4 py-1 sm:py-1.5 mb-2.5 sm:mb-4 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-[#63cd00] shadow-sm shadow-[#63cd00]/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#76c442] shadow-sm shadow-[#76c442]/80"></span>
                     Program Keahlian — SMK Amaliah 1 & 2
                 </span>
                 <h1 class="text-white text-2xl sm:text-3xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-sm">Major Competency</h1>
@@ -61,7 +61,7 @@
 
                 <div class="mt-5 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
                     <a href="#daftarJurusan"
-                        class="inline-flex items-center gap-2 bg-[#63cd00] text-[#1c1c1d] font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#59E300] hover:-translate-y-0.5 transition-all duration-300 shadow-md">
+                        class="inline-flex items-center gap-2 bg-[#76c442] text-[#25351b] font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#426f2d] hover:text-white hover:-translate-y-0.5 transition-all duration-300 shadow-md">
                         <i class="fa-solid fa-sitemap"></i> Lihat Jurusan
                     </a>
                     <a href="https://ppdb.smkamaliah.sch.id/login" target="_blank" rel="noopener noreferrer"
@@ -84,7 +84,7 @@
                         </li>
                         <li class="flex items-center gap-1.5 sm:gap-2.5">
                             <i class="fa-solid fa-chevron-right text-white/40 text-[10px]"></i>
-                            <span class="inline-flex items-center font-medium text-[#63cd00]">Major Competency</span>
+                            <span class="inline-flex items-center font-medium text-[#426f2d]">Major Competency</span>
                         </li>
                     </ol>
                 </nav>
@@ -104,10 +104,10 @@
                 @endphp
                 @foreach($schoolFocus as $f)
                     <div
-                        class="fade-in-section group relative overflow-hidden bg-white border border-gray-200 rounded-2xl p-5 sm:p-7 shadow-xs hover:border-[#63cd00] hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                        class="fade-in-section group relative overflow-hidden bg-white border border-gray-200 rounded-2xl p-5 sm:p-7 shadow-xs hover:border-[#76c442] hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                         <div class="flex items-start gap-4">
                             <div
-                                class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#eefde2] border border-emerald-200 flex items-center justify-center shadow-xs group-hover:bg-[#63cd00] group-hover:border-[#63cd00] transition-colors duration-300">
+                                class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#eefde2] border border-emerald-200 flex items-center justify-center shadow-xs group-hover:bg-[#76c442] group-hover:border-[#76c442] transition-colors duration-300">
                                 <i class="fa-solid {{ $f['icon'] }} text-lg text-[#2e7000] group-hover:text-[#1c1c1d] transition-colors duration-300"></i>
                             </div>
                             <div>
@@ -136,9 +136,9 @@
                 <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1c1c1d] tracking-tight">Program Keahlian</h2>
                 <p class="mt-3 text-sm sm:text-base lg:text-lg text-gray-700 leading-relaxed font-normal">Pilih program keahlian sesuai minat, bakat, dan rencana karier Anda.</p>
                 <div class="flex items-center justify-center gap-x-2 mx-auto mt-4">
-                    <div class="w-16 h-1 rounded-full bg-[#63cd00]"></div>
-                    <div class="w-6 h-1 rounded-full bg-[#63cd00]/60"></div>
-                    <div class="w-3 h-1 rounded-full bg-[#63cd00]/30"></div>
+                    <div class="w-16 h-1 rounded-full bg-[#76c442]"></div>
+                    <div class="w-6 h-1 rounded-full bg-[#76c442]/60"></div>
+                    <div class="w-3 h-1 rounded-full bg-[#76c442]/30"></div>
                 </div>
             </div>
 
@@ -181,7 +181,7 @@
                             x-transition:leave="transition ease-in duration-200"
                             x-transition:leave-start="opacity-100 transform scale-100"
                             x-transition:leave-end="opacity-0 transform scale-95"
-                            class="fade-in-section bg-white rounded-2xl border border-gray-200/90 shadow-sm transition-all duration-300 group overflow-hidden flex flex-col hover:shadow-xl hover:border-[#63cd00] hover:-translate-y-1">
+                            class="fade-in-section bg-white rounded-2xl border border-gray-200/90 shadow-sm transition-all duration-300 group overflow-hidden flex flex-col hover:shadow-xl hover:border-[#76c442] hover:-translate-y-1">
 
                             {{-- Gambar Utama --}}
                             <a href="{{ route('public.majors.show', $major) }}" class="block h-48 sm:h-56 lg:h-60 relative overflow-hidden bg-gray-100">
@@ -240,7 +240,7 @@
                                 {{-- Footer --}}
                                 <div class="mt-6 flex items-center gap-4">
                                     <a href="{{ route('public.majors.show', $major) }}"
-                                        class="inline-flex items-center gap-2 justify-center bg-[#1c1c1d] hover:bg-[#63cd00] hover:text-[#1c1c1d] text-white text-sm font-bold px-6 py-2.5 rounded-full transition-all duration-300 w-full shadow-xs">
+                                        class="inline-flex items-center gap-2 justify-center bg-[#1c1c1d] hover:bg-[#76c442] hover:text-[#1c1c1d] text-white text-sm font-bold px-6 py-2.5 rounded-full transition-all duration-300 w-full shadow-xs">
                                         Selengkapnya <i class="fa-solid fa-arrow-right text-xs"></i>
                                     </a>
                                 </div>

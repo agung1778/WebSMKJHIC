@@ -649,7 +649,7 @@
                             label: 'Pengunjung',
                             data: daily.map(function (d) { return d.visitors; }),
                             backgroundColor: function (ctx) {
-                                return makeGradient(ctx.chart.ctx, ctx.chartArea, '#63cd00', 'rgba(99,205,0,0.12)');
+                                return makeGradient(ctx.chart.ctx, ctx.chartArea, '#76c442', 'rgba(118,196,66,0.12)');
                             },
                             hoverBackgroundColor: '#5bd300',
                             borderRadius: { topLeft: 6, topRight: 6, bottomLeft: 2, bottomRight: 2 },
@@ -740,7 +740,7 @@
                             label: 'Pengunjung',
                             data: weekly.map(function (w) { return w.visitors; }),
                             backgroundColor: function (ctx) {
-                                return makeGradient(ctx.chart.ctx, ctx.chartArea, '#63cd00', 'rgba(99,205,0,0.12)');
+                                return makeGradient(ctx.chart.ctx, ctx.chartArea, '#76c442', 'rgba(118,196,66,0.12)');
                             },
                             hoverBackgroundColor: '#5bd300',
                             borderRadius: 6,
@@ -785,7 +785,7 @@
                             label: 'Pengunjung',
                             data: monthly.map(function (m) { return m.visitors; }),
                             backgroundColor: function (ctx) {
-                                return makeGradient(ctx.chart.ctx, ctx.chartArea, '#63cd00', 'rgba(99,205,0,0.12)');
+                                return makeGradient(ctx.chart.ctx, ctx.chartArea, '#76c442', 'rgba(118,196,66,0.12)');
                             },
                             hoverBackgroundColor: '#5bd300',
                             borderRadius: 6,

@@ -1,4 +1,4 @@
-﻿@extends('layouts.admin-app')
+@extends('layouts.admin-app')
 
 @section('title', 'Guru & Staf')
 
@@ -277,7 +277,7 @@
                             Pilih Berkas CSV atau Excel (.xlsx, .csv) <span class="text-red-500">*</span>
                         </label>
                         <input type="file" name="file" id="teacherImportFileInput" accept=".csv, .xlsx, .xls, .txt" required
-                            class="block w-full text-xs text-gray-700 dark:text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#63cd00]/15 file:text-[#2d6600] hover:file:bg-[#63cd00]/25 border border-gray-200 dark:border-gray-700 rounded-xl p-2 bg-white dark:bg-gray-800 cursor-pointer focus:outline-none">
+                            class="block w-full text-xs text-gray-700 dark:text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#76c442]/15 file:text-[#2d6600] hover:file:bg-[#76c442]/25 border border-gray-200 dark:border-gray-700 rounded-xl p-2 bg-white dark:bg-gray-800 cursor-pointer focus:outline-none">
                     </div>
 
                     {{-- Jaminan Keamanan Data & Proteksi Foto --}}
@@ -316,10 +316,10 @@
         color: var(--text, #0f172a);
     }
     .teacher-tab-btn.active {
-        background-color: #63cd00 !important;
+        background-color: #76c442 !important;
         color: #ffffff !important;
-        border-color: #63cd00 !important;
-        box-shadow: 0 2px 8px rgba(99, 205, 0, 0.35);
+        border-color: #76c442 !important;
+        box-shadow: 0 2px 8px rgba(118, 196, 66, 0.35);
     }
     .dark .teacher-tab-btn {
         background-color: rgba(30, 41, 59, 0.7);
@@ -353,9 +353,9 @@
         color: var(--text, #0f172a);
     }
     .teacher-pg-btn.active {
-        background: #63cd00 !important;
+        background: #76c442 !important;
         color: #ffffff !important;
-        border-color: #63cd00 !important;
+        border-color: #76c442 !important;
     }
     .teacher-pg-btn:disabled {
         opacity: 0.4;

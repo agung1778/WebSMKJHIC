@@ -150,8 +150,8 @@
         <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <div class="max-w-2xl mb-10">
-                <span class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-[#63cd00] mb-3">
-                    <span class="w-6 h-0.5 rounded-full bg-[#63cd00]"></span>
+                <span class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-[#426f2d] mb-3">
+                    <span class="w-6 h-0.5 rounded-full bg-[#76c442]"></span>
                     Galeri Prestasi
                 </span>
                 <h2 class="text-3xl lg:text-4xl font-extrabold text-[#282829] tracking-tight">Kebanggaan SMK Amaliah</h2>
@@ -208,7 +208,7 @@
                                         <span class="ac-meta"><i class="fa-solid fa-award"></i> {{ $achievement->category }}</span>
                                         <span class="ac-meta"><i class="fa-regular fa-calendar"></i> {{ \Carbon\Carbon::parse($achievement->date)->format('d M Y') }}</span>
                                     </div>
-                                    <h3 class="text-lg font-bold text-[#282829] leading-snug line-clamp-2 group-hover:text-[#63cd00] transition-colors duration-200">
+                                    <h3 class="text-lg font-bold text-[#282829] leading-snug line-clamp-2 group-hover:text-[#426f2d] transition-colors duration-200">
                                         {{ $achievement->title }}
                                     </h3>
                                     <p class="text-gray-500 text-sm leading-relaxed line-clamp-3 mt-2 flex-grow">
@@ -226,7 +226,7 @@
                         @empty
                             <div class="ac-empty ac-empty--all">
                                 <div class="ac-empty__inner">
-                                    <div class="w-14 h-14 mx-auto rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#63cd00] text-xl">
+                                    <div class="w-14 h-14 mx-auto rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#426f2d] text-xl">
                                         <i class="fa-solid fa-award"></i>
                                     </div>
                                     <div>
@@ -240,7 +240,7 @@
                         @foreach ($categories as $category)
                             <div class="ac-empty" data-e="{{ \Illuminate\Support\Str::slug($category) }}">
                                 <div class="ac-empty__inner">
-                                    <div class="w-14 h-14 mx-auto rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#63cd00] text-xl">
+                                    <div class="w-14 h-14 mx-auto rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#426f2d] text-xl">
                                         <i class="fa-solid fa-layer-group"></i>
                                     </div>
                                     <div>
@@ -268,8 +268,8 @@
         <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-3 lg:gap-x-12 gap-10 items-center">
                 <div class="lg:col-span-1">
-                    <span class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-[#63cd00] mb-3">
-                        <span class="w-6 h-0.5 rounded-full bg-[#63cd00]"></span>
+                    <span class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-[#426f2d] mb-3">
+                        <span class="w-6 h-0.5 rounded-full bg-[#76c442]"></span>
                         Sejarah & Semangat
                     </span>
                     <h2 class="text-3xl lg:text-4xl font-extrabold text-[#282829] tracking-tight">Berprestasi, Berkarakter, Bermartabat</h2>
@@ -285,7 +285,7 @@
                         </article>
                     @else
                         <div class="bg-gray-50 border border-[#eef0f3] rounded-2xl p-10 text-center">
-                            <div class="w-16 h-16 mx-auto rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#63cd00] text-2xl mb-4">
+                            <div class="w-16 h-16 mx-auto rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#426f2d] text-2xl mb-4">
                                 <i class="fa-solid fa-book-open"></i>
                             </div>
                             <h3 class="text-lg font-bold text-gray-800">Konten Belum Tersedia</h3>

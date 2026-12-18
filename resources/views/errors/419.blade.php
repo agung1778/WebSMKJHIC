@@ -11,7 +11,7 @@
             theme: {
                 extend: {
                     colors: {
-                        brand: '#63cd00',
+                        brand: '#76c442',
                         'brand-dark': '#4fb800',
                         dark: '#282829',
                     }
@@ -30,7 +30,7 @@
 <body class="flex items-center justify-center min-h-screen px-4 py-8 text-gray-800 antialiased">
     <div class="w-full max-w-lg p-6 sm:p-10 bg-white rounded-3xl shadow-xl border border-gray-100 text-center relative overflow-hidden">
         {{-- Aksen Dekorasi Atas --}}
-        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-400 via-[#63cd00] to-emerald-500"></div>
+        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-400 via-[#76c442] to-emerald-500"></div>
 
         {{-- Logo Sekolah --}}
         <div class="flex justify-center mb-6">
@@ -41,7 +41,7 @@
 
         {{-- Badge Status --}}
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-4">
-            <span class="w-2 h-2 rounded-full bg-[#63cd00] animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-[#76c442] animate-pulse"></span>
             Keamanan Sesi Diperbarui
         </div>
 
@@ -65,7 +65,7 @@
         {{-- Tombol Aksi Responsif --}}
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
             <button onclick="window.location.reload()" 
-                class="w-full sm:w-auto px-6 py-3 bg-[#63cd00] hover:bg-[#4fb800] text-white font-semibold rounded-xl text-sm transition-all duration-200 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#63cd00]/50 cursor-pointer">
+                class="w-full sm:w-auto px-6 py-3 bg-[#76c442] hover:bg-[#426f2d] text-[#25351b] hover:text-white font-semibold rounded-xl text-sm transition-all duration-200 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#76c442]/50 cursor-pointer">
                 Muat Ulang Halaman
             </button>
             <button onclick="window.history.length > 1 ? window.history.back() : window.location.href='/'"

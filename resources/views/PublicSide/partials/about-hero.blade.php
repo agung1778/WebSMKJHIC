@@ -41,9 +41,9 @@
         @else
             <div class="absolute inset-0">
                 <div class="absolute -top-24 -right-16 w-96 h-96 rounded-full opacity-25"
-                    style="background: radial-gradient(circle, #63cd00 0%, transparent 70%)"></div>
+                    style="background: radial-gradient(circle, #76c442 0%, transparent 70%)"></div>
                 <div class="absolute bottom-0 left-0 w-full h-2/3"
-                    style="background: radial-gradient(ellipse at bottom left, rgba(99,205,0,.18) 0%, transparent 60%)"></div>
+                    style="background: radial-gradient(ellipse at bottom left, rgba(118,196,66,.18) 0%, transparent 60%)"></div>
             </div>
         @endif
 
@@ -55,7 +55,7 @@
         <div class="relative z-10 h-full max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
             <span
                 class="inline-flex items-center gap-2 w-fit text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white bg-black/60 backdrop-blur border border-white/20 rounded-full px-3.5 sm:px-4 py-1 sm:py-1.5 mb-2.5 sm:mb-4 shadow-sm">
-                <span class="w-2 h-2 rounded-full bg-[#63cd00] shadow-sm shadow-[#63cd00]/80"></span>
+                <span class="w-2 h-2 rounded-full bg-[#76c442] shadow-sm shadow-[#76c442]/80"></span>
                 SMK Amaliah 1 & 2 — Ciawi · Bogor
             </span>
             <h1 class="text-white text-2xl sm:text-3xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-sm">{{ $title }}</h1>
@@ -64,7 +64,7 @@
             @if($showCta)
                 <div class="mt-5 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
                     <a href="#jelajahi"
-                        class="inline-flex items-center gap-2 bg-[#63cd00] text-[#1c1c1d] font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#59E300] hover:-translate-y-0.5 transition-all duration-300 shadow-md">
+                        class="inline-flex items-center gap-2 bg-[#76c442] text-[#25351b] font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#426f2d] hover:text-white hover:-translate-y-0.5 transition-all duration-300 shadow-md">
                         <i class="fa-solid fa-compass"></i> Jelajahi Tentang Kami
                     </a>
                     <a href="https://ppdb.smkamaliah.sch.id/login" target="_blank" rel="noopener noreferrer"
@@ -92,7 +92,7 @@
                                     {{ $crumb['label'] }}
                                 </a>
                             @else
-                                <span class="inline-flex items-center font-medium text-[#63cd00]">
+                                <span class="inline-flex items-center font-medium text-[#426f2d]">
                                     {{ $current }}
                                 </span>
                             @endif

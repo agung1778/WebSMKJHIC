@@ -1,7 +1,7 @@
 {{-- Styles bersama untuk halaman News (index & detail) — tema website SMK Amaliah --}}
 <style>
     :root {
-        --nw-accent: #63cd00;
+        --nw-accent: #76c442;
         --nw-accent-soft: #eefde2;
         --nw-ink: #111827;
         --nw-muted: #6b7280;
@@ -15,7 +15,7 @@
         padding: 0.35rem 0.75rem; border-radius: 9999px;
         font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.2;
         color: #282829; background: var(--nw-accent);
-        box-shadow: 0 2px 8px -2px rgba(99, 205, 0, 0.5);
+        box-shadow: 0 2px 8px -2px rgba(118, 196, 66, 0.5);
     }
     .nw-chip--dark { color: #ffffff; background: rgba(40, 40, 41, 0.85); box-shadow: none; }
 
@@ -55,7 +55,7 @@
     .nw-thumb-fallback::after {
         content: '';
         position: absolute; inset: 0;
-        background: radial-gradient(circle at 80% 15%, rgba(99, 205, 0, 0.18) 0%, transparent 55%);
+        background: radial-gradient(circle at 80% 15%, rgba(118, 196, 66, 0.18) 0%, transparent 55%);
     }
 
     /* Tipografi isi artikel */

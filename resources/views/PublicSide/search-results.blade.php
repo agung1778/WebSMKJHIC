@@ -15,7 +15,7 @@
     </head>
 
     @php
-        $amaliahGreen = '#63cd00';
+        $amaliahGreen = '#76c442';
         $amaliahDark = '#282829';
         $amaliahBlue = '#E0E7FF';
 
@@ -49,7 +49,7 @@
                         {{-- Hasil Berita --}}
                         @if($newsResults->isNotEmpty())
                             <div>
-                                <h2 class="text-2xl font-bold text-slate-800 border-b-2 border-[#63cd00] pb-2 mb-6">Berita</h2>
+                                <h2 class="text-2xl font-bold text-slate-800 border-b-2 border-[#76c442] pb-2 mb-6">Berita</h2>
                                 <div class="space-y-6">
                                     @foreach($newsResults as $item)
                                         <a href="{{ route('public.news.show', $item) }}"
@@ -66,7 +66,7 @@
                         {{-- Hasil Guru --}}
                         @if($teacherResults->isNotEmpty())
                             <div>
-                                <h2 class="text-2xl font-bold text-slate-800 border-b-2 border-[#63cd00] pb-2 mb-6">Guru & Staff
+                                <h2 class="text-2xl font-bold text-slate-800 border-b-2 border-[#76c442] pb-2 mb-6">Guru & Staff
                                 </h2>
                                 <div class="space-y-6">
                                     @foreach($teacherResults as $item)
@@ -83,7 +83,7 @@
                         {{-- Hasil Jurusan --}}
                         @if($majorResults->isNotEmpty())
                             <div>
-                                <h2 class="text-2xl font-bold text-slate-800 border-b-2 border-[#63cd00] pb-2 mb-6">Jurusan</h2>
+                                <h2 class="text-2xl font-bold text-slate-800 border-b-2 border-[#76c442] pb-2 mb-6">Jurusan</h2>
                                 <div class="space-y-6">
                                     @foreach($majorResults as $item)
                                         <a href="{{ route('public.majors.show', $item) }}"
@@ -100,7 +100,7 @@
                         {{-- Hasil Mitra --}}
                         @if($partnerResults->isNotEmpty())
                             <div>
-                                <h2 class="text-2xl font-bold text-slate-800 border-b-2 border-[#63cd00] pb-2 mb-6">Mitra Industri
+                                <h2 class="text-2xl font-bold text-slate-800 border-b-2 border-[#76c442] pb-2 mb-6">Mitra Industri
                                 </h2>
                                 <div class="space-y-6">
                                     @foreach($partnerResults as $item)

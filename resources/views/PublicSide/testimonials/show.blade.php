@@ -5,14 +5,14 @@
 
 @section('content')
     @php
-        $amaliahGreen = '#63cd00';
+        $amaliahGreen = '#76c442';
         $amaliahDark = '#282829';
     @endphp
 
     <div>
 
         {{-- HEADER TAUTAN + BREADCRUMB --}}
-        <div class="bg-gradient-to-r from-[#63cd00] to-emerald-500">
+        <div class="bg-gradient-to-r from-[#76c442] to-emerald-500">
             <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 text-center">
                 <nav class="flex justify-center text-xs sm:text-sm mb-3 sm:mb-4 overflow-x-auto scrollbar-hide" aria-label="Breadcrumb">
                     <ol class="inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
@@ -51,7 +51,7 @@
 
                 {{-- KARTU TESTIMONI --}}
                 <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
-                    <div class="h-1.5 sm:h-2 bg-[#63cd00]"></div>
+                    <div class="h-1.5 sm:h-2 bg-[#76c442]"></div>
                     <div class="p-5 sm:p-8 lg:p-10">
                         <div class="flex items-center gap-4 mb-6">
                             @if ($testimonial->photo)
@@ -59,7 +59,7 @@
                                     class="w-20 h-20 rounded-full object-cover ring-4 ring-white shadow-lg">
                             @else
                                 <div
-                                    class="w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold text-[#1c1c1d] bg-[#63cd00]">
+                                    class="w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold text-[#1c1c1d] bg-[#76c442]">
                                     {{ strtoupper(mb_substr(trim($testimonial->name), 0, 1)) }}
                                 </div>
                             @endif

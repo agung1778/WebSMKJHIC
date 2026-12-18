@@ -20,7 +20,7 @@
     </head>
 
     @php
-        $amaliahGreen = '#63cd00';
+        $amaliahGreen = '#76c442';
         $amaliahDark = '#282829';
         $amaliahBlue = '#E0E7FF';
 

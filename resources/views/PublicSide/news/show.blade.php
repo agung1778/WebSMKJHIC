@@ -26,21 +26,21 @@
                 style="background: linear-gradient(180deg, rgba(20,20,22,0.45) 0%, rgba(20,20,22,0.9) 100%)"></div>
 
             <div class="relative z-10 h-full max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-6 sm:pb-10">
-                <span class="nw-chip w-fit mb-2.5 sm:mb-4 text-[11px] sm:text-xs font-bold bg-[#63cd00] text-[#1c1c1d] shadow-sm"><i class="fa-solid fa-newspaper"></i> Berita Sekolah</span>
+                <span class="nw-chip w-fit mb-2.5 sm:mb-4 text-[11px] sm:text-xs font-bold bg-[#76c442] text-[#25351b] shadow-sm"><i class="fa-solid fa-newspaper"></i> Berita Sekolah</span>
                 <h1 class="text-white text-2xl sm:text-3xl lg:text-5xl font-extrabold leading-tight max-w-4xl tracking-tight drop-shadow-sm">
                     {{ $news->title }}
                 </h1>
                 <div class="mt-3 sm:mt-5 flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-1.5 sm:gap-y-2 text-xs sm:text-sm text-gray-100 font-medium">
                     <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-regular fa-calendar text-[#63cd00]"></i>
+                        <i class="fa-regular fa-calendar text-[#426f2d]"></i>
                         {{ $published->format('d F Y') }}
                     </span>
                     <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-user-pen text-[#63cd00]"></i>
+                        <i class="fa-solid fa-user-pen text-[#426f2d]"></i>
                         {{ $news->publisher }}
                     </span>
                     <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-regular fa-clock text-[#63cd00]"></i>
+                        <i class="fa-regular fa-clock text-[#426f2d]"></i>
                         {{ $readMinutes }} menit baca
                     </span>
                 </div>
@@ -66,7 +66,7 @@
                         </li>
                         <li class="inline-flex items-center min-w-0 gap-1.5 sm:gap-2.5">
                             <i class="fa-solid fa-chevron-right text-white/40 text-[10px] flex-shrink-0"></i>
-                            <span class="font-medium text-[#63cd00] truncate max-w-[50vw] sm:max-w-xs" title="{{ $news->title }}">
+                            <span class="font-medium text-[#426f2d] truncate max-w-[50vw] sm:max-w-xs" title="{{ $news->title }}">
                                 {{ $news->title }}
                             </span>
                         </li>
@@ -117,7 +117,7 @@
                                 <i class="fa-brands fa-whatsapp"></i>
                             </a>
                             <a href="{{ url()->current() }}" onclick="navigator.clipboard?.writeText(this.href); alert('Tautan disalin!'); return false;"
-                                class="w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-[#63cd00] hover:text-[#282829] hover:-translate-y-0.5 transition-all duration-200"
+                                class="w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-[#76c442] hover:text-[#282829] hover:-translate-y-0.5 transition-all duration-200"
                                 aria-label="Salin tautan">
                                 <i class="fa-solid fa-link"></i>
                             </a>

@@ -86,7 +86,7 @@ class PublicDownloadsTest extends TestCase
     public function test_public_navigation_and_footer_link_to_downloads(): void
     {
         $html = $this->get('/kebijakan-privasi')->assertOk()->getContent();
-        $this->assertSame(3, substr_count($html, 'href="'.route('public.downloads.index').'"'));
+        $this->assertSame(4, substr_count($html, 'href="'.route('public.downloads.index').'"'));
         $this->assertStringContainsString('public-mobile-download', $html);
     }
 }

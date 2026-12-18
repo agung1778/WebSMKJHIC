@@ -19,7 +19,7 @@
                 extend: {
                     fontFamily: { sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
                     colors: {
-                        brand: '#63CD00',
+                        brand: '#76c442',
                         'brand-strong': '#4FB800',
                         'brand-deep': '#3E9B00',
                         'brand-soft': '#EFF9E3',
@@ -339,7 +339,7 @@
                     {{-- Profile --}}
                     <div class="dropdown">
                         <button type="button" class="icon-btn profile-menu-button" data-dropdown aria-label="Menu profil" style="width:auto;padding:3px 8px 3px 4px;gap:8px">
-                            <span style="width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#282829,#3E3E40);color:#63CD00;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;overflow:hidden">
+                            <span style="width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#282829,#3E3E40);color:#76c442;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;overflow:hidden">
                                 @if($hasAvatar)
                                     <img src="{{ \Storage::disk('public')->url($user->avatar) }}" alt="" style="width:100%;height:100%;object-fit:cover" />
                                 @else

@@ -67,7 +67,7 @@
                                 loading="lazy" onerror="this.remove()">
                         @else
                             <div class="absolute inset-0 flex items-center justify-center text-9xl font-bold"
-                                style="background: linear-gradient(145deg, #282829, #1f2937); color:#63cd00;">
+                                style="background: linear-gradient(145deg, #282829, #1f2937); color:#76c442;">
                                 {{ $initial }}
                             </div>
                         @endif
@@ -90,19 +90,19 @@
                     <div class="mt-6 space-y-2.5">
                         @if (!empty($teacher->position))
                             <div class="flex items-center gap-3 text-sm text-gray-600">
-                                <i class="fas fa-briefcase text-[#63cd00] w-4 text-center"></i>
+                                <i class="fas fa-briefcase text-[#426f2d] w-4 text-center"></i>
                                 <span class="font-medium">{{ $teacher->position }}</span>
                             </div>
                         @endif
                         @if (!empty($teacher->additional_duties))
                             <div class="flex items-center gap-3 text-sm text-gray-600">
-                                <i class="fas fa-list-check text-[#63cd00] w-4 text-center"></i>
+                                <i class="fas fa-list-check text-[#426f2d] w-4 text-center"></i>
                                 <span class="font-medium">{{ $teacher->additional_duties }}</span>
                             </div>
                         @endif
                         @if (!empty($teacher->subject))
                             <div class="flex items-center gap-3 text-sm text-gray-600">
-                                <i class="fas fa-book-open text-[#63cd00] w-4 text-center"></i>
+                                <i class="fas fa-book-open text-[#426f2d] w-4 text-center"></i>
                                 <span class="font-medium">{{ $teacher->subject }}</span>
                             </div>
                         @endif
@@ -196,7 +196,7 @@
 
                     <div class="mt-8 flex flex-wrap items-center gap-3">
                         <a href="{{ route('public.teachers.index') }}"
-                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#1c1c1d] hover:bg-[#63cd00] hover:text-[#1c1c1d] transition-all duration-200 shadow-sm">
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#1c1c1d] hover:bg-[#76c442] hover:text-[#1c1c1d] transition-all duration-200 shadow-sm">
                             <i class="fas fa-arrow-left text-xs"></i>
                             {{ __('Kembali ke Daftar Guru') }}
                         </a>

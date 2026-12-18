@@ -24,9 +24,9 @@
             @else
                 <div class="absolute inset-0">
                     <div class="absolute -top-24 -right-16 w-96 h-96 rounded-full opacity-25"
-                        style="background: radial-gradient(circle, #63cd00 0%, transparent 70%)"></div>
+                        style="background: radial-gradient(circle, #76c442 0%, transparent 70%)"></div>
                     <div class="absolute bottom-0 left-0 w-full h-2/3"
-                        style="background: radial-gradient(ellipse at bottom left, rgba(99,205,0,.18) 0%, transparent 60%)"></div>
+                        style="background: radial-gradient(ellipse at bottom left, rgba(118,196,66,.18) 0%, transparent 60%)"></div>
                 </div>
             @endif
 
@@ -36,7 +36,7 @@
             <div class="relative z-10 h-full max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
                 <span
                     class="inline-flex items-center gap-2 w-fit text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white bg-black/60 backdrop-blur border border-white/20 rounded-full px-3.5 sm:px-4 py-1 sm:py-1.5 mb-2.5 sm:mb-4 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-[#63cd00] shadow-sm shadow-[#63cd00]/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#76c442] shadow-sm shadow-[#76c442]/80"></span>
                     Media & Informasi
                 </span>
                 <h1 class="text-white text-2xl sm:text-3xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-sm">Berita & Informasi Terbaru</h1>
@@ -47,7 +47,7 @@
 
                 <div class="mt-5 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
                     <a href="#daftarBerita"
-                        class="inline-flex items-center gap-2 bg-[#63cd00] text-[#1c1c1d] font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#59E300] hover:-translate-y-0.5 transition-all duration-300 shadow-md">
+                        class="inline-flex items-center gap-2 bg-[#76c442] text-[#25351b] font-bold text-xs sm:text-sm lg:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#426f2d] hover:text-white hover:-translate-y-0.5 transition-all duration-300 shadow-md">
                         <i class="fa-solid fa-newspaper"></i> Lihat Berita
                     </a>
                     <a href="{{ route('public.achievement.index') }}"
@@ -70,7 +70,7 @@
                         </li>
                         <li class="flex items-center gap-1.5 sm:gap-2.5">
                             <i class="fa-solid fa-chevron-right text-white/40 text-[10px]"></i>
-                            <span class="inline-flex items-center font-medium text-[#63cd00]">Berita</span>
+                            <span class="inline-flex items-center font-medium text-[#426f2d]">Berita</span>
                         </li>
                     </ol>
                 </nav>
@@ -95,7 +95,7 @@
             {{-- Berita unggulan (paling baru, hanya di halaman 1) --}}
             @if ($featured)
                 <a href="{{ route('public.news.show', $featured) }}"
-                    class="group mt-10 block bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#63cd00] hover:shadow-xl">
+                    class="group mt-10 block bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#76c442] hover:shadow-xl">
                     <div class="grid md:grid-cols-2">
                         <div class="relative overflow-hidden aspect-[16/10] md:aspect-auto md:h-full nw-card__thumb">
                             @if ($featured->image)
@@ -165,7 +165,7 @@
                     </a>
                 @empty
                     <div class="col-span-full border-2 border-dashed border-gray-300 rounded-2xl p-14 text-center bg-gray-50">
-                        <div class="w-14 h-14 mx-auto rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#63cd00] text-xl mb-3">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#426f2d] text-xl mb-3">
                             <i class="fa-solid fa-newspaper"></i>
                         </div>
                         <p class="text-gray-600 font-semibold">Belum ada berita yang dipublikasikan.</p>

@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <meta name="theme-color" content="#63cd00">
+    <meta name="theme-color" content="#76c442">
     <meta name="description"
         content="@yield('description', 'Situs web resmi SMK Amaliah 1 & 2 Ciawi-Bogor. Temukan informasi tentang jurusan kejuruan, pendaftaran siswa baru (SPMB), fasilitas, guru & staf, serta prestasi sekolah.')">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -96,7 +96,9 @@
         }
 
         .nav-link {
-            @apply relative text-white px-3 py-2 transition-colors duration-300 flex items-center text-[15px];
+            @apply relative px-3 py-2 transition-colors duration-300 flex items-center text-[15px];
+            color: #fff;
+            text-shadow: 0 1px 2px rgb(0 0 0 / 55%);
         }
 
         .nav-link::after {
@@ -105,12 +107,12 @@
         }
 
         .nav-link:hover {
-            color: #EEFFD9;
+            color: #f0f8e8;
         }
 
         .nav-link:hover::after {
             @apply w-full;
-            background-color: #EEFFD9;
+            background-color: #f0f8e8;
         }
 
         .nav-active {
@@ -139,8 +141,8 @@
         }
 
         .top-bar-active {
-            @apply text-[#63cd00] font-semibold;
-            border-bottom: 2px solid #63cd00;
+            @apply text-[#426f2d] font-semibold;
+            border-bottom: 2px solid #76c442;
             padding-bottom: 4px;
         }
 
@@ -175,23 +177,42 @@
         .public-main-nav > .group:last-child .dropdown-content { right: 0; left: auto; }
         .public-main-nav .group:focus-within .dropdown-content { opacity: 1; transform: translateY(0); visibility: visible; }
         .public-mobile-download { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+        @media (max-width: 639px) {
+            header .public-mobile-menu-scroll {
+                max-height: calc(100dvh - 150px - env(safe-area-inset-bottom, 0px));
+            }
+        }
         .public-back-to-top { background: #237c2b; border: 1px solid #fff; box-shadow: none; }
         .public-back-to-top:hover { background: #196322; }
-        .public-back-to-top:focus-visible { outline: 3px solid #63cd00; outline-offset: 3px; }
+        .public-back-to-top:focus-visible { outline: 3px solid #76c442; outline-offset: 3px; }
+        .public-back-to-top-wrap { bottom: 24px; }
+        @media (max-width: 639px) {
+            .public-back-to-top-wrap {
+                bottom: calc(106px + env(safe-area-inset-bottom, 0px));
+                right: 16px;
+                left: auto;
+                transform: none;
+            }
+            .public-back-to-top { width: 36px; height: 36px; }
+        }
         .navbar-spacer {
             height: 72px;
             width: 100%;
             pointer-events: none;
         }
+        /* Fallback sebelum JS mengukur tinggi navbar pada halaman selain Home. */
+        .navbar-spacer--inner { height: 61px; }
         @media (min-width: 640px) {
             .navbar-spacer {
                 height: 80px;
             }
+            .navbar-spacer--inner { height: 73px; }
         }
         @media (min-width: 1024px) {
             .navbar-spacer {
                 height: 135px;
             }
+            .navbar-spacer--inner { height: 121px; }
         }
         @media (max-width: 1023px) {
             .public-brand { flex: 1 1 0; }
@@ -252,7 +273,7 @@
 
 <body class="bg-gray-50 Poppins">
     @php
-        $amaliahGreen = '#63cd00';
+        $amaliahGreen = '#76c442';
         $amaliahDark = '#282829';
         $amaliahBlue = '#E0E7FF';
         $hasImages = isset($mainImages) && $mainImages->isNotEmpty();
@@ -261,7 +282,7 @@
     {{-- WRAPPER UNTUK MODAL SEARCH --}}
     <div class="relative z-[999]" x-data="{ searchModalOpen: false }" @keydown.escape.window="searchModalOpen = false">
 
-        <header x-data="{ mobileMenuOpen: false }" class="fixed top-0 inset-x-0 bg-white shadow-md" style="z-index: 99999 !important; transform: translate3d(0,0,0); -webkit-transform: translate3d(0,0,0);">
+        <header id="public-site-header" x-data="{ mobileMenuOpen: false }" class="fixed top-0 inset-x-0 bg-white shadow-md" style="z-index: 99999 !important; transform: translate3d(0,0,0); -webkit-transform: translate3d(0,0,0);">
             {{-- TOP BAR --}}
             <div class="border-b border-gray-200">
                 <div class="public-header-row max-w-screen-xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
@@ -270,7 +291,7 @@
                     <a href="{{ route('home') }}" class="public-brand group cursor-pointer no-underline transition-opacity duration-200 hover:opacity-95" aria-label="Beranda SMK AMALIAH 1&2 CIAWI">
                         <img src="{{ asset('assets/logo/amaliah.webp') }}" alt="Logo SMK Amaliah" class="h-9 w-9 sm:h-12 sm:w-12 flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
                         <div class="public-brand-text flex flex-col min-w-0">
-                            <span class="text-gray-900 font-times text-[13px] xs:text-sm sm:text-base font-bold leading-tight whitespace-nowrap group-hover:text-[#63cd00] transition-colors">SMK AMALIAH 1&2 CIAWI</span>
+                            <span class="text-gray-900 font-times text-[13px] xs:text-sm sm:text-base font-bold leading-tight whitespace-nowrap group-hover:text-[#426f2d] transition-colors">SMK AMALIAH 1&2 CIAWI</span>
                             <span class="text-[9.5px] xs:text-[10px] sm:text-xs font-times text-gray-600 whitespace-nowrap"><i>Tauhid Is Our Fundament</i></span>
                         </div>
                     </a>
@@ -287,13 +308,13 @@
                         {{-- Grup 3: Tautan Cepat --}}
                         <div class="public-quick-links flex items-center text-sm text-gray-700">
                             <a href="https://ppdb.smkamaliah.sch.id"
-                                class="hover:text-[#63cd00] transition-colors whitespace-nowrap ">Info SPMB</a>
+                                class="hover:text-[#426f2d] transition-colors whitespace-nowrap ">Info SPMB</a>
                             <a href="https://www.instagram.com/bkksmkamaliah/"
-                                class="hover:text-[#63cd00] transition-colors whitespace-nowrap">Info BKK</a>
+                                class="hover:text-[#426f2d] transition-colors whitespace-nowrap">Info BKK</a>
                             <a href="https://lms.smkamaliah.sch.id"
-                                class="hover:text-[#63cd00] transition-colors whitespace-nowrap">E-Learning</a>
+                                class="hover:text-[#426f2d] transition-colors whitespace-nowrap">E-Learning</a>
                             <a href="https://nonton.smkamaliah.sch.id/"
-                                class="hover:text-[#63cd00] transition-colors whitespace-nowrap">AM Movie</a>
+                                class="hover:text-[#426f2d] transition-colors whitespace-nowrap">AM Movie</a>
                         </div>
 
                         {{-- Grup 4: Tombol Contact Us (Style Baru) --}}
@@ -305,7 +326,7 @@
 
                     {{-- Tombol Mobile Tools: Search & Hamburger --}}
                     <div class="flex items-center gap-1 lg:hidden">
-                        <button @click="searchModalOpen = true" class="text-gray-700 hover:text-[#63cd00] p-2 text-lg transition-colors flex items-center justify-center w-10 h-10 rounded-lg hover:bg-gray-100"
+                        <button @click="searchModalOpen = true" class="text-gray-700 hover:text-[#426f2d] p-2 text-lg transition-colors flex items-center justify-center w-10 h-10 rounded-lg hover:bg-gray-100"
                             aria-label="Cari di website">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </button>
@@ -319,7 +340,7 @@
             </div>
 
             {{-- MAIN NAV (HIJAU - Desktop) --}}
-            <nav class="bg-[#63cd00] hidden lg:block text-white">
+            <nav class="bg-[#76c442] hidden lg:block text-white">
                 <div class="public-main-nav max-w-screen-xl mx-auto flex items-center justify-center px-4">
                     <a href="/" class="nav-link {{ Request::is('/') ? 'nav-active' : '' }}">Home</a>
                     <div class="relative group">
@@ -327,17 +348,17 @@
                                 class="fa-solid fa-chevron-down ml-1.5 text-xs"></i></button>
                         <div class="absolute dropdown-content bg-white shadow-lg mt-2 rounded-md py-1 w-48 z-10">
                             <a href="{{ route('public.about.index') }}"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">About</a>
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">About</a>
                             <a href="{{ route('public.partners.index') }}"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">Industry
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">Industry
                                 Partners</a>
                             <a href="{{ route('public.teachers.index') }}"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">Teacher
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">Teacher
                                 & Staff</a>
                             <a href="{{ route('public.testimonials.index') }}"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">Testimonials</a>
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">Testimonials</a>
                             <a href="{{ route('public.news.index') }}"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">
                                 News</a>
                         </div>
                     </div>
@@ -350,18 +371,18 @@
                                 class="fa-solid fa-chevron-down ml-1.5 text-xs"></i></button>
                         <div class="absolute dropdown-content bg-white shadow-lg mt-2 rounded-md py-1 w-48 z-10">
                             <a href="{{ route('public.achievement.index') }}"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">Achievements</a>
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">Achievements</a>
                             <a href="{{ route('public.pkk.index') }}"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">Karya Siswa (PKK)</a>
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">Karya Siswa (PKK)</a>
                             <a href="{{ route('public.program.index') }}"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">School
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">School
                                 Programs</a>
                             <a href="{{ route('public.extracurricular.index') }}"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">Extracurricular</a>
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">Extracurricular</a>
                             <a href="https://elib.smkamaliah.sch.id/"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">E-Library</a>
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">E-Library</a>
                             <a href="https://yourdisc710.itch.io/amaliah-tour"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">Virtual
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">Virtual
                                 Tour</a>
                         </div>
                     </div>
@@ -374,11 +395,11 @@
                                 class="fa-solid fa-chevron-down ml-1.5 text-xs"></i></button>
                         <div class="absolute dropdown-content bg-white shadow-lg mt-2 rounded-md py-1 w-48 z-10">
                             <a href="{{ route('public.help.faq') }}"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">FAQs</a>
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">FAQs</a>
                             <a href="https://forms.gle/sveGZa9nd9uX62YE9"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">Feedback</a>
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">Feedback</a>
                             <a href="https://wa.me/6285649011449"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">Contact
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">Contact
                                 Us</a>
                         </div>
                     </div>
@@ -402,7 +423,7 @@
                 x-transition:leave="transition ease-in duration-200"
                 x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-4"
                 class="lg:hidden bg-white w-full absolute inset-x-0 top-full shadow-2xl z-50 border-t border-gray-100">
-                <div class="flex flex-col space-y-1 p-4 text-sm max-h-[calc(100dvh-70px)] overflow-y-auto" style="-webkit-overflow-scrolling: touch;">
+                <div class="public-mobile-menu-scroll flex flex-col space-y-1 p-4 text-sm max-h-[calc(100dvh-70px)] overflow-y-auto" style="-webkit-overflow-scrolling: touch;">
                     {{-- Quick Search on Mobile Drawer --}}
                     <button @click="searchModalOpen = true; mobileMenuOpen = false"
                         class="w-full flex items-center gap-3 bg-gray-100 hover:bg-gray-200 text-gray-500 rounded-xl px-4 py-2.5 text-sm transition-colors mb-2">
@@ -411,88 +432,90 @@
                     </button>
 
                     <a href="/"
-                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#59E300]">Home</a>
+                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">Home</a>
                     <div x-data="{ open: false }">
                         <button @click="open = !open"
-                            class="w-full flex justify-between items-center px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#59E300]"><span>Discover
+                            class="w-full flex justify-between items-center px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#426f2d]"><span>Discover
                                 Amaliah</span><i class="fa-solid fa-chevron-down text-xs transition-transform"
                                 :class="{ 'rotate-180': open }"></i></button>
                         <div x-show="open" x-transition class="pl-6 pt-2 pb-1 space-y-1">
                             <a href="{{ route('public.about.index') }}"
-                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#59E300]">About</a>
+                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">About</a>
                             <a href="{{ route('public.partners.index') }}"
-                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#59E300]">Industry
+                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">Industry
                                 Partners</a>
                             <a href="{{ route('public.teachers.index') }}"
-                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#59E300]">Teacher
+                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">Teacher
                                 & Staff</a>
                             <a href="{{ route('public.testimonials.index') }}"
-                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#59E300]">Testimonials</a>
+                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">Testimonials</a>
                             <a href="{{ route('public.news.index') }}"
-                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#59E300]">News</a>
+                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">News</a>
 
                         </div>
                     </div>
                     {{-- Ini adalah link, bukan dropdown --}}
                     <a href="{{ route('public.majors.index') }}"
-                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#59E300]">
+                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">
                         Major Competency
                     </a>
                     <div x-data="{ open: false }">
                         <button @click="open = !open"
-                            class="w-full flex justify-between items-center px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#59E300]"><span>Education
+                            class="w-full flex justify-between items-center px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#426f2d]"><span>Education
                                 Preview</span><i class="fa-solid fa-chevron-down text-xs transition-transform"
                                 :class="{ 'rotate-180': open }"></i></button>
                         <div x-show="open" x-transition class="pl-6 pt-2 pb-1 space-y-1">
                             <a href="{{ route('public.achievement.index') }}"
-                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#59E300]">Achievements</a>
+                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">Achievements</a>
                             <a href="{{ route('public.pkk.index') }}"
-                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#59E300]">Karya Siswa (PKK)</a>
+                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">Karya Siswa (PKK)</a>
                             <a href="{{ route('public.program.index') }}"
-                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#59E300]">School
+                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">School
                                 Programs</a>
                             <a href="{{ route('public.extracurricular.index') }}"
-                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#59E300]">Extracurriculars</a>
+                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">Extracurriculars</a>
                             <a href="https://elib.smkamaliah.sch.id/"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">E-Library</a>
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">E-Library</a>
                             <a href="https://yourdisc710.itch.io/amaliah-tour"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">Virtual
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">Virtual
                                 Tour</a>
                         </div>
                     </div>
                     <a href="{{ route('public.facilities.index') }}"
-                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#59E300]">Facilitation</a>
+                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">Facilitation</a>
                     <div x-data="{ open: false }">
                         <button @click="open = !open"
-                            class="w-full flex justify-between items-center px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#59E300]"><span>Help
+                            class="w-full flex justify-between items-center px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#426f2d]"><span>Help
                                 Center</span><i class="fa-solid fa-chevron-down text-xs transition-transform"
                                 :class="{ 'rotate-180': open }"></i></button>
                         <div x-show="open" x-transition class="pl-6 pt-2 pb-1 space-y-1"><a
                                 href="{{ route('public.help.faq') }}"
-                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#59E300]">FAQs</a>
+                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">FAQs</a>
                             <a href="https://forms.gle/sveGZa9nd9uX62YE9"
-                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#59E300]">Feedback</a><a
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#426f2d]">Feedback</a><a
                                 href="https://wa.me/6285649011449"
-                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#59E300]">Contact</a>
+                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">Contact</a>
+                            <a href="{{ route('public.traffic.index') }}"
+                                class="block px-4 py-2 text-gray-600 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">Traffic Web</a>
                         </div>
                     </div>
                     <a href="{{ route('public.downloads.index') }}"
-                        class="public-mobile-download px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#59E300]" @if(request()->routeIs('public.downloads.*')) aria-current="page" @endif>
+                        class="public-mobile-download px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#426f2d]" @if(request()->routeIs('public.downloads.*')) aria-current="page" @endif>
                         <i class="fa-solid fa-download" aria-hidden="true"></i> Pusat Unduhan
                     </a>
 
 
                     <hr class="my-2">
                     <a href="https://ppdb.smkamaliah.sch.id"
-                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#59E300]">Info
+                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">Info
                         PPDB</a>
                     <a href="https://www.instagram.com/bkksmkamaliah/"
-                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#59E300]">Info
+                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">Info
                         BKK</a>
                     <a href="https://lms.smkamaliah.sch.id"
-                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#59E300]">E-Learning</a>
+                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">E-Learning</a>
                     <a href="https://nonton.smkamaliah.sch.id/"
-                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#59E300]">AM
+                        class="block px-4 py-3 text-gray-700 rounded-md hover:bg-gray-100 hover:text-[#426f2d]">AM
                         Movie</a>
                     <a href="https://wa.me/6285649011449"
                         class="block px-4 py-3 text-[#50B70E] font-semibold rounded-md hover:bg-gray-100">Contact
@@ -502,7 +525,19 @@
         </header>
 
         {{-- Spacer agar konten tidak tertutup fixed header --}}
-        <div class="navbar-spacer" aria-hidden="true"></div>
+        <div class="navbar-spacer {{ request()->routeIs('home') ? '' : 'navbar-spacer--inner' }}" aria-hidden="true"></div>
+        @unless(request()->routeIs('home'))
+            <script>
+                (() => {
+                    const header = document.getElementById('public-site-header');
+                    const spacer = document.querySelector('.navbar-spacer--inner');
+                    const syncSpacer = () => { spacer.style.height = `${header.getBoundingClientRect().height}px`; };
+                    syncSpacer();
+                    if (window.ResizeObserver) new ResizeObserver(syncSpacer).observe(header);
+                    window.addEventListener('resize', syncSpacer);
+                })();
+            </script>
+        @endunless
 
         {{-- MODAL PENCARIAN --}}
         <div x-show="searchModalOpen" x-cloak x-transition:enter="transition ease-out duration-300"
@@ -519,7 +554,7 @@
 
                 <form action="{{ route('search') }}" method="GET" class="relative">
                     <input type="search" name="query"
-                        class="w-full border-0 rounded-xl py-4 pl-12 pr-6 text-black placeholder-gray-400 focus:ring-2 focus:ring-[#63cd00] text-lg"
+                        class="w-full border-0 rounded-xl py-4 pl-12 pr-6 text-black placeholder-gray-400 focus:ring-2 focus:ring-[#76c442] text-lg"
                         placeholder="Ketikkan pencarian Anda..." autocomplete="off" autofocus>
                     <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
                         <i class="fa-solid fa-magnifying-glass"></i>
@@ -531,11 +566,12 @@
                 </form>
             </div>
         </div>
+        @include('partials.mobile-bottom-nav')
     </div>
     <main>
             @php
                 // Definisikan variabel warna dan nomor WhatsApp Anda
-                $amaliahGreen = '#63cd00';
+                $amaliahGreen = '#76c442';
                 $whatsappNumber = '6285649011449'; // Ganti dengan nomor Anda
                 $whatsappMessage = 'Halo, saya ingin bertanya tentang informasi SMK Amaliah 1 & 2 Ciawi';
             @endphp
@@ -544,10 +580,10 @@
             {{-- TOMBOL CEPAT & WIDGET (WHATSAPP, UP BUTTON) --}}
             {{-- ================================================================= --}}
 
-            {{-- TOMBOL KEMBALI KE ATAS (POSISI BAWAH KIRI AGAR TIDAK MENGHALANGI KONTEN TENGAH MAUPUN FLOATING TOOLS KANAN) --}}
+            {{-- Tombol kembali ke atas di tengah pada desktop, dan di sudut pada ponsel. --}}
             <div x-data="{ shown: false }"
                 x-init="window.addEventListener('scroll', () => { shown = window.scrollY > 300 })"
-                class="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-40" x-show="shown" x-cloak x-transition>
+                class="public-back-to-top-wrap fixed left-1/2 -translate-x-1/2 z-40" x-show="shown" x-cloak x-transition>
                 <button @click="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Kembali ke atas"
                     class="public-back-to-top w-10 h-10 sm:w-11 sm:h-11 rounded-full text-white flex items-center justify-center transition-all shadow-md hover:scale-105">
                     <i class="fas fa-arrow-up text-sm sm:text-base"></i>
@@ -571,7 +607,7 @@
                 left: 0;
                 right: 0;
                 height: 4px;
-                background: linear-gradient(90deg, #63cd00 0%, #8ef03a 50%, #63cd00 100%);
+                background: linear-gradient(90deg, #76c442 0%, #a9d977 50%, #76c442 100%);
             }
 
             .ft-footer::after {
@@ -581,7 +617,7 @@
                 right: 0;
                 width: min(420px, 100%);
                 height: min(420px, 100%);
-                background: radial-gradient(circle, rgba(99, 205, 0, 0.14) 0%, transparent 65%);
+                background: radial-gradient(circle, rgba(118, 196, 66, 0.14) 0%, transparent 65%);
                 pointer-events: none;
             }
 
@@ -650,7 +686,7 @@
 
             .ft-brand__loc {
                 display: block;
-                color: #63cd00;
+                color: #76c442;
                 font-size: 0.7rem;
                 font-weight: 600;
                 letter-spacing: 0.05em;
@@ -688,9 +724,9 @@
 
             .ft-social:hover {
                 transform: translateY(-2px);
-                background: #63cd00;
-                color: #ffffff;
-                box-shadow: 0 8px 16px -6px rgba(99, 205, 0, 0.6);
+                background: #76c442;
+                color: #25351b;
+                box-shadow: 0 8px 16px -6px rgba(118, 196, 66, 0.6);
             }
 
             .ft-col__title {
@@ -712,7 +748,7 @@
                 width: 1.75rem;
                 height: 2.5px;
                 border-radius: 9999px;
-                background: #63cd00;
+                background: #76c442;
             }
 
             .ft-links {
@@ -735,7 +771,7 @@
             }
 
             .ft-link i {
-                color: #63cd00;
+                color: #76c442;
                 font-size: 0.625rem;
                 transition: transform 0.2s ease;
             }
@@ -772,8 +808,8 @@
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                background: rgba(99, 205, 0, 0.12);
-                color: #63cd00;
+                background: rgba(118, 196, 66, 0.12);
+                color: #76c442;
                 font-size: 0.75rem;
             }
 
@@ -784,7 +820,7 @@
             }
 
             .ft-contact__item a:hover {
-                color: #63cd00;
+                color: #76c442;
             }
 
             .ft-contact__nums {
@@ -844,7 +880,7 @@
             }
 
             .ft-legal a:hover {
-                color: #63cd00;
+                color: #76c442;
             }
 
             .ft-legal__dot {

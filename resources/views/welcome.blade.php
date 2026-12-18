@@ -102,7 +102,7 @@
         }
         .major-card:hover {
             background-color: #242426;
-            border-color: rgba(99, 205, 0, 0.4);
+            border-color: rgba(118, 196, 66, 0.4);
             transform: translateY(-4px);
             box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.5);
         }
@@ -262,7 +262,7 @@
                             <button @click="showVideo = true"
                                 class="hero-watch-video-btn flex items-center gap-1.5 sm:gap-2 bg-black/60 backdrop-blur-md text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full hover:bg-black/80 transition-all duration-300 text-xs sm:text-sm shadow-lg border border-white/10 cursor-pointer"
                                 aria-label="Tonton video profil">
-                                <svg xmlns="https://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 text-[#63cd00]" viewBox="0 0 20 20" fill="currentColor">
+                                <svg xmlns="https://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 text-[#426f2d]" viewBox="0 0 20 20" fill="currentColor">
                                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
                                 </svg>
                                 <span class="font-semibold text-xs sm:text-sm">Watch Video</span>
@@ -328,14 +328,14 @@
                             ],
                         ];
 
-                        $amaliahGreen = $amaliahGreen ?? '#63cd00';
+                        $amaliahGreen = $amaliahGreen ?? '#76c442';
                         $amaliahDark = $amaliahDark ?? '#282829';
                     @endphp
 
                     {{-- Loop untuk menampilkan setiap kartu fitur --}}
                     @foreach ($fitur as $item)
                         <a href="{{ $item['link'] }}"
-                            class="group bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl flex flex-col items-start border-2 border-transparent hover:border-[#63cd00] transition-all duration-300 shadow-sm hover:shadow-md transform hover:-translate-y-0.5 h-full">
+                            class="group bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl flex flex-col items-start border-2 border-transparent hover:border-[#76c442] transition-all duration-300 shadow-sm hover:shadow-md transform hover:-translate-y-0.5 h-full">
 
                             {{-- Bagian Ikon --}}
                             <div class="p-2 sm:p-3 rounded-lg sm:rounded-xl mb-2 sm:mb-3 transition-transform duration-300 group-hover:scale-105" style="background-color: {{ $amaliahGreen }};">
@@ -613,7 +613,7 @@
                                 {{-- Loop data dari controller (DUPLIKASI 1) --}}
                                 @forelse ($partners as $partner)
                                     <div class="text-center">
-                                        <div class="bg-white h-20 sm:h-24 w-full rounded-xl mb-1.5 sm:mb-3 flex items-center justify-center p-2 sm:p-3 border border-gray-200 shadow-sm hover:border-[#63cd00] transition-colors">
+                                        <div class="bg-white h-20 sm:h-24 w-full rounded-xl mb-1.5 sm:mb-3 flex items-center justify-center p-2 sm:p-3 border border-gray-200 shadow-sm hover:border-[#76c442] transition-colors">
                                             @if (!empty($partner->logo))
                                                 <img src="{{ img_url($partner->logo, 160, 90) }}" alt="Logo {{ $partner->name }}" loading="lazy" width="160" height="90"
                                                     class="max-h-full max-w-full object-contain">
@@ -631,7 +631,7 @@
                                 {{-- Loop data dari controller (DUPLIKASI 2 - Untuk Efek Mulus) --}}
                                 @forelse ($partners as $partner)
                                     <div class="text-center">
-                                        <div class="bg-white h-20 sm:h-24 w-full rounded-xl mb-1.5 sm:mb-3 flex items-center justify-center p-2 sm:p-3 border border-gray-200 shadow-sm hover:border-[#63cd00] transition-colors">
+                                        <div class="bg-white h-20 sm:h-24 w-full rounded-xl mb-1.5 sm:mb-3 flex items-center justify-center p-2 sm:p-3 border border-gray-200 shadow-sm hover:border-[#76c442] transition-colors">
                                             @if (!empty($partner->logo))
                                                 <img src="{{ img_url($partner->logo, 160, 90) }}" alt="Logo {{ $partner->name }}" loading="lazy" width="160" height="90"
                                                     class="max-h-full max-w-full object-contain">
@@ -820,7 +820,7 @@
                             @foreach($schoolTabs as $tabKey => $tabData)
                                 <button type="button"
                                     @click="setTab('{{ $tabKey }}')"
-                                    :class="activeTab === '{{ $tabKey }}' ? 'bg-[#63cd00] text-black font-bold shadow-lg shadow-[#63cd00]/25' : 'bg-white/10 text-white hover:bg-white/20'"
+                                    :class="activeTab === '{{ $tabKey }}' ? 'bg-[#76c442] text-[#25351b] font-bold shadow-lg shadow-[#76c442]/25' : 'bg-white/10 text-white hover:bg-white/20'"
                                     class="px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold rounded-full transition-all duration-300 cursor-pointer flex items-center gap-2">
                                     <span>{{ $tabData['label'] }}</span>
                                     @if($tabData['leaders']->count() > 1)
@@ -850,7 +850,7 @@
                                 {{-- Selector / Switcher Pimpinan (Tampil seragam di semua kategori agar tinggi tetap fix tanpa lompat) --}}
                                 <div class="flex items-center justify-center gap-2 mb-6 sm:mb-8 min-h-[38px] flex-wrap">
                                     <button type="button" @click="prevLeader()" aria-label="Pemimpin sebelumnya"
-                                        class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-[#63cd00] text-white hover:text-black flex items-center justify-center text-xs transition-colors cursor-pointer mr-1">
+                                        class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-[#76c442] text-white hover:text-black flex items-center justify-center text-xs transition-colors cursor-pointer mr-1">
                                         <i class="fa-solid fa-chevron-left text-[10px] sm:text-xs"></i>
                                     </button>
 
@@ -860,9 +860,9 @@
                                             $leadInitial = strtoupper(substr(trim($lead->name), 0, 1));
                                         @endphp
                                         <button type="button" @click="setLeader('{{ $tabKey }}', {{ $idx }})"
-                                            :class="activeLeaderIndex['{{ $tabKey }}'] === {{ $idx }} ? 'bg-[#63cd00]/20 border-[#63cd00] text-white ring-1 ring-[#63cd00]/50' : 'bg-white/5 border-white/10 text-gray-300 hover:bg-white/10'"
+                                            :class="activeLeaderIndex['{{ $tabKey }}'] === {{ $idx }} ? 'bg-[#76c442]/20 border-[#76c442] text-white ring-1 ring-[#76c442]/50' : 'bg-white/5 border-white/10 text-gray-300 hover:bg-white/10'"
                                             class="px-3 py-1.5 rounded-full border text-[11px] sm:text-xs font-medium flex items-center gap-2 transition-all cursor-pointer">
-                                            <span class="w-5 h-5 rounded-full overflow-hidden bg-[#63cd00] text-black font-bold flex items-center justify-center text-[10px] flex-shrink-0">
+                                            <span class="w-5 h-5 rounded-full overflow-hidden bg-[#76c442] text-[#25351b] font-bold flex items-center justify-center text-[10px] flex-shrink-0">
                                                 @if($leadThumb)
                                                     <img src="{{ $leadThumb }}" alt="{{ $lead->name }}" class="w-full h-full object-cover">
                                                 @else
@@ -874,7 +874,7 @@
                                     @endforeach
 
                                     <button type="button" @click="nextLeader()" aria-label="Pemimpin berikutnya"
-                                        class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-[#63cd00] text-white hover:text-black flex items-center justify-center text-xs transition-colors cursor-pointer ml-1">
+                                        class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-[#76c442] text-white hover:text-black flex items-center justify-center text-xs transition-colors cursor-pointer ml-1">
                                         <i class="fa-solid fa-chevron-right text-[10px] sm:text-xs"></i>
                                     </button>
                                 </div>
@@ -905,7 +905,7 @@
                                                             class="w-full h-full object-cover rounded-full"
                                                             loading="lazy">
                                                     @else
-                                                        <div class="w-full h-full rounded-full bg-gradient-to-tr from-[#2d6600] to-[#63cd00] flex items-center justify-center text-white text-5xl sm:text-7xl font-extrabold shadow-inner select-none">
+                                                        <div class="w-full h-full rounded-full bg-gradient-to-tr from-[#426f2d] to-[#76c442] flex items-center justify-center text-white text-5xl sm:text-7xl font-extrabold shadow-inner select-none">
                                                             {{ $leadInitial }}
                                                         </div>
                                                     @endif
@@ -914,13 +914,13 @@
 
                                             {{-- TEKS: Pada Mobile di Bawah (order-2), Pada Desktop di Kiri (lg:order-1) --}}
                                             <div class="order-2 lg:order-1 text-center lg:text-left flex flex-col justify-center">
-                                                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#63cd00]/15 text-[#63cd00] border border-[#63cd00]/30 mb-2.5 w-fit mx-auto lg:mx-0">
+                                                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#76c442]/15 text-[#d2eab8] border border-[#76c442]/30 mb-2.5 w-fit mx-auto lg:mx-0">
                                                     <i class="fa-solid fa-school text-[10px]"></i> {{ $tabData['label'] }}
                                                 </div>
                                                 <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-normal line-clamp-1">
                                                     {{ $lead->name }}
                                                 </h3>
-                                                <p class="text-sm sm:text-base text-[#63cd00] mt-1 mb-2 font-semibold line-clamp-1">
+                                                <p class="text-sm sm:text-base text-[#d2eab8] mt-1 mb-2 font-semibold line-clamp-1">
                                                     {{ $lead->position }}
                                                 </p>
                                                 {{-- Kotak Kutipan dengan min-height fix agar tidak memicu naik turun layout --}}
@@ -934,19 +934,19 @@
                                                 <div class="flex items-center space-x-3 mt-3 sm:mt-4 justify-center lg:justify-start">
                                                     @if(!empty($lead->facebook_url))
                                                         <a href="{{ $lead->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
-                                                            class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-700 hover:bg-[#63cd00] hover:text-black text-white transition-all">
+                                                            class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-700 hover:bg-[#76c442] hover:text-[#25351b] text-white transition-all">
                                                             <i class="fab fa-facebook-f text-sm"></i>
                                                         </a>
                                                     @endif
                                                     @if(!empty($lead->instagram_url))
                                                         <a href="{{ $lead->instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                                                            class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-700 hover:bg-[#63cd00] hover:text-black text-white transition-all">
+                                                            class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-700 hover:bg-[#76c442] hover:text-[#25351b] text-white transition-all">
                                                             <i class="fab fa-instagram text-sm"></i>
                                                         </a>
                                                     @endif
                                                     @if(!empty($lead->linkedin_url))
                                                         <a href="{{ $lead->linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
-                                                            class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-700 hover:bg-[#63cd00] hover:text-black text-white transition-all">
+                                                            class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-700 hover:bg-[#76c442] hover:text-[#25351b] text-white transition-all">
                                                             <i class="fab fa-linkedin-in text-sm"></i>
                                                         </a>
                                                     @endif
@@ -1173,7 +1173,7 @@
                             @foreach($majorTabs as $tabKey => $tabData)
                                 <button type="button"
                                     @click="setTab('{{ $tabKey }}')"
-                                    :class="activeTab === '{{ $tabKey }}' ? 'bg-[#63cd00] text-black font-bold shadow-lg shadow-[#63cd00]/25' : 'bg-white/10 text-white hover:bg-white/20'"
+                                    :class="activeTab === '{{ $tabKey }}' ? 'bg-[#76c442] text-[#25351b] font-bold shadow-lg shadow-[#76c442]/25' : 'bg-white/10 text-white hover:bg-white/20'"
                                     class="px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold rounded-full transition-all duration-300 cursor-pointer flex items-center gap-2">
                                     <span>{{ $tabData['label'] }}</span>
                                     <span class="text-[10px] px-1.5 py-0.2 rounded-full font-bold"
@@ -1193,7 +1193,7 @@
                             {{-- Gambar Grid Jurusan Dinamis --}}
                             <div class="flex flex-col space-y-3">
                                 {{-- Badge Kategori Aktif --}}
-                                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#63cd00]/15 text-[#63cd00] border border-[#63cd00]/30 w-fit">
+                                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#76c442]/15 text-[#d2eab8] border border-[#76c442]/30 w-fit">
                                     <i class="fa-solid fa-graduation-cap text-[10px]"></i>
                                     <span x-text="categoryLabels[activeTab]"></span>
                                 </div>
@@ -1221,12 +1221,12 @@
                             {{-- Tombol Navigasi Statis --}}
                             <div class="mt-4 flex items-center space-x-2.5">
                                 <button @click="scrollSlider('prev')"
-                                    class="bg-[#1e1e1f] hover:bg-[#63cd00] text-white hover:text-black border border-white/10 w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-105 active:scale-95 cursor-pointer"
+                                    class="bg-[#1e1e1f] hover:bg-[#76c442] text-white hover:text-black border border-white/10 w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-105 active:scale-95 cursor-pointer"
                                     aria-label="Sebelumnya">
                                     <i class="fas fa-chevron-left text-xs"></i>
                                 </button>
                                 <button @click="scrollSlider('next')"
-                                    class="bg-[#1e1e1f] hover:bg-[#63cd00] text-white hover:text-black border border-white/10 w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-105 active:scale-95 cursor-pointer"
+                                    class="bg-[#1e1e1f] hover:bg-[#76c442] text-white hover:text-black border border-white/10 w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-105 active:scale-95 cursor-pointer"
                                     aria-label="Selanjutnya">
                                     <i class="fas fa-chevron-right text-xs"></i>
                                 </button>
@@ -1281,13 +1281,13 @@
                                                     <img src="{{ $majorImg }}" alt="Gambar Jurusan {{ $major->name }}" loading="lazy" width="700" height="375"
                                                         class="major-card-img">
                                                     @if($major->tag)
-                                                        <span class="absolute top-2 right-2 bg-black/70 backdrop-blur-md text-[9px] font-semibold text-[#63cd00] px-2 py-0.5 rounded-full border border-white/10">
+                                                        <span class="absolute top-2 right-2 bg-black/70 backdrop-blur-md text-[9px] font-semibold text-[#d2eab8] px-2 py-0.5 rounded-full border border-white/10">
                                                             {{ $major->tag }}
                                                         </span>
                                                     @endif
                                                 </div>
 
-                                                <h3 class="text-sm sm:text-base font-bold text-white group-hover:text-[#63cd00] transition-colors line-clamp-1">
+                                                <h3 class="text-sm sm:text-base font-bold text-white group-hover:text-[#d2eab8] transition-colors line-clamp-1">
                                                     {{ $major->name }}
                                                 </h3>
 
@@ -1297,10 +1297,10 @@
 
                                                 <a href="{{ route('public.majors.show', $major) }}"
                                                     class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between group/btn text-[11px] sm:text-xs">
-                                                    <span class="font-semibold text-white group-hover:text-[#63cd00] transition-colors">
+                                                    <span class="font-semibold text-white group-hover:text-[#d2eab8] transition-colors">
                                                         Selengkapnya
                                                     </span>
-                                                    <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 group-hover:bg-[#63cd00] flex items-center justify-center transition-all duration-300 text-white group-hover:text-black">
+                                                    <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 group-hover:bg-[#76c442] flex items-center justify-center transition-all duration-300 text-white group-hover:text-black">
                                                         <i class="fas fa-arrow-right text-[10px] transition-transform duration-300 group-hover/btn:-rotate-45"></i>
                                                     </div>
                                                 </a>
@@ -1314,12 +1314,12 @@
                         {{-- Tombol Navigasi (Hanya tampil di mobile) --}}
                         <div class="lg:hidden mt-2 flex items-center justify-center space-x-2.5">
                             <button @click="scrollSlider('prev')"
-                                class="bg-[#1e1e1f] hover:bg-[#63cd00] text-white hover:text-black border border-white/10 w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 shadow-sm active:scale-95"
+                                class="bg-[#1e1e1f] hover:bg-[#76c442] text-white hover:text-black border border-white/10 w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 shadow-sm active:scale-95"
                                 aria-label="Geser ke kiri">
                                 <i class="fas fa-chevron-left text-[11px]"></i>
                             </button>
                             <button @click="scrollSlider('next')"
-                                class="bg-[#1e1e1f] hover:bg-[#63cd00] text-white hover:text-black border border-white/10 w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 shadow-sm active:scale-95"
+                                class="bg-[#1e1e1f] hover:bg-[#76c442] text-white hover:text-black border border-white/10 w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 shadow-sm active:scale-95"
                                 aria-label="Geser ke kanan">
                                 <i class="fas fa-chevron-right text-[11px]"></i>
                             </button>
@@ -1610,7 +1610,7 @@
                                     x-transition:enter-end="opacity-100 translate-y-0"
                                     class="absolute inset-0 bg-white border border-gray-200 rounded-xl sm:rounded-2xl shadow-sm px-5 py-4 sm:px-12 sm:py-7 text-center h-full flex flex-col justify-between select-none"
                                     @if(!$loop->first) style="display: none;" @endif>
-                                    <div class="ts-quote text-[#63cd00] text-xl sm:text-3xl flex-shrink-0"><i class="fas fa-quote-left"></i></div>
+                                    <div class="ts-quote text-[#426f2d] text-xl sm:text-3xl flex-shrink-0"><i class="fas fa-quote-left"></i></div>
                                     <div class="flex-1 flex items-center justify-center my-auto px-1 sm:px-4">
                                         <p class="text-gray-700 text-xs sm:text-base leading-relaxed italic line-clamp-4">"{{ $t->description }}"</p>
                                     </div>
@@ -1660,7 +1660,7 @@
                                 <div class="flex items-center gap-1.5 sm:gap-2">
                                     @foreach ($testimonials as $i => $t)
                                         <button type="button" @click="go({{ $i }})"
-                                            :class="index === {{ $i }} ? 'w-5 sm:w-6 bg-[#63cd00]' : 'w-2 bg-gray-300 hover:bg-gray-400'"
+                                            :class="index === {{ $i }} ? 'w-5 sm:w-6 bg-[#76c442]' : 'w-2 bg-gray-300 hover:bg-gray-400'"
                                             class="h-1.5 sm:h-2 rounded-full transition-all duration-300"
                                             aria-label="Pilih testimoni {{ $i + 1 }}"></button>
                                     @endforeach
@@ -2008,7 +2008,7 @@
 
                     .tiktok-video-link:focus-visible,
                     .tiktok-profile-link:focus-visible {
-                        outline: 3px solid #63cd00;
+                        outline: 3px solid #76c442;
                         outline-offset: 3px;
                     }
 
@@ -2191,7 +2191,7 @@
             </section>
             @php
                 // Definisikan warna utama
-                $amaliahGreen = '#63cd00';
+                $amaliahGreen = '#76c442';
                 $amaliahDark = '#282829';
 
                 // Definisikan informasi kontak

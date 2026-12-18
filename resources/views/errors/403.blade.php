@@ -12,7 +12,7 @@
             theme: {
                 extend: {
                     colors: {
-                        brand: '#63cd00',
+                        brand: '#76c442',
                         'brand-dark': '#4fb800',
                         dark: '#282829',
                     }
@@ -31,10 +31,10 @@
 <body class="flex items-center justify-center min-h-screen px-4 py-10 text-gray-800 antialiased relative overflow-hidden">
     {{-- Glow Background Accents --}}
     <div class="absolute -top-32 -left-32 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-[#63cd00]/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-[#76c442]/15 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="w-full max-w-xl p-6 sm:p-10 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 text-center relative overflow-hidden z-10">
-        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-amber-400 via-[#63cd00] to-amber-500"></div>
+        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-amber-400 via-[#76c442] to-amber-500"></div>
 
         <div class="flex flex-col items-center justify-center mb-6">
             <div class="w-20 h-20 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center p-2.5 shadow-sm mb-4">
@@ -56,7 +56,7 @@
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a href="{{ url('/') }}" 
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#63cd00] hover:bg-[#4fb800] text-white font-semibold rounded-xl text-sm transition-all duration-200 shadow-md hover:shadow-lg focus:outline-none">
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#76c442] hover:bg-[#426f2d] text-[#25351b] hover:text-white font-semibold rounded-xl text-sm transition-all duration-200 shadow-md hover:shadow-lg focus:outline-none">
                 <i class="fa-solid fa-house"></i> Ke Beranda
             </a>
             <a href="{{ route('login') }}" 

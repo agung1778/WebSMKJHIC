@@ -37,7 +37,7 @@
     $ppdbAlign = $ppdbPositions[$setting->popup_position ?? ''] ?? $ppdbPositions['tengah'];
 
     $ppdbThemes = [
-        'hijau' => 'linear-gradient(135deg, #63cd00 0%, #3e9b00 55%, #282829 100%)',
+        'hijau' => 'linear-gradient(135deg, #76c442 0%, #426f2d 55%, #282829 100%)',
         'gelap' => 'linear-gradient(135deg, #3f3f46 0%, #27272a 60%, #18181b 100%)',
         'biru' => 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #172554 100%)',
         'ungu' => 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #3b0764 100%)',
@@ -80,7 +80,7 @@
         position: relative;
         padding: 20px 18px 28px;
         color: #fff;
-        background: linear-gradient(135deg, #63cd00 0%, #3e9b00 55%, #282829 100%);
+        background: linear-gradient(135deg, #76c442 0%, #426f2d 55%, #282829 100%);
     }
 
     .ppdb-popup-banner::after {
@@ -88,7 +88,7 @@
         position: absolute;
         inset: auto 0 0 0;
         height: 6px;
-        background: linear-gradient(90deg, #63cd00 0%, #8ef03a 50%, #63cd00 100%);
+        background: linear-gradient(90deg, #76c442 0%, #a9d977 50%, #76c442 100%);
     }
 
     .ppdb-popup-logo {
@@ -139,7 +139,7 @@
         width: 7px;
         height: 7px;
         border-radius: 9999px;
-        background: #22c55e;
+        background: #628d60;
         flex-shrink: 0;
         animation: ppdb-pulse 1.4s ease-in-out infinite;
     }
@@ -204,7 +204,7 @@
         font-weight: 700;
         letter-spacing: .12em;
         text-transform: uppercase;
-        color: #63cd00;
+        color: #426f2d;
         margin-bottom: .3rem;
     }
 
@@ -242,7 +242,7 @@
 
     .ppdb-popup-item i {
         margin-top: .2rem;
-        color: #63cd00;
+        color: #426f2d;
         flex-shrink: 0;
     }
 
@@ -305,8 +305,8 @@
     }
 
     .ppdb-popup-btn--primary {
-        background: #63cd00;
-        color: #fff;
+        background: #76c442;
+        color: #25351b;
     }
 
     .ppdb-popup-btn--primary:hover {
@@ -331,7 +331,7 @@
     }
 
     .ppdb-popup-note a {
-        color: #63cd00;
+        color: #426f2d;
         font-weight: 600;
         text-decoration: none;
     }
