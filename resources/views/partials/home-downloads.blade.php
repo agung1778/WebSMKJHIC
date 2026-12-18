@@ -33,7 +33,7 @@
         <div>
             <span class="home-downloads__eyebrow"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Berkas Sekolah</span>
             <h2 id="home-downloads-title">Pusat Unduhan</h2>
-            <p class="home-downloads__intro">Butuh logo sekolah, logo perusahaan, atau referensi laporan PKL? Temukan berkas yang kamu perlukan dalam satu tempat.</p>
+            <p class="home-downloads__intro">Butuh logo sekolah, logo perusahaan, referensi laporan PKL, atau berkas umum? Temukan berkas yang kamu perlukan dalam satu tempat.</p>
             <a class="home-downloads__cta" href="{{ route('public.downloads.index') }}">Lihat Unduhan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
         <div class="home-downloads__links">
@@ -50,6 +50,11 @@
             <a class="home-downloads__link" href="{{ route('public.downloads.index', ['kategori' => 'pkl']) }}">
                 <span class="home-downloads__icon"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></span>
                 <span class="home-downloads__label"><strong>Contoh Laporan PKL</strong><span>Temukan referensi sesuai jurusanmu.</span></span>
+                <i class="fa-solid fa-arrow-right home-downloads__arrow" aria-hidden="true"></i>
+            </a>
+            <a class="home-downloads__link" href="{{ route('public.downloads.index', ['kategori' => 'file']) }}">
+                <span class="home-downloads__icon"><i class="fa-regular fa-folder" aria-hidden="true"></i></span>
+                <span class="home-downloads__label"><strong>Berkas Umum</strong><span>Formulir, panduan, dan dokumen lain.</span></span>
                 <i class="fa-solid fa-arrow-right home-downloads__arrow" aria-hidden="true"></i>
             </a>
         </div>

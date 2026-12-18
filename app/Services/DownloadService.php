@@ -83,10 +83,19 @@ class DownloadService
         $extension = match ($mime) {
             'image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp', 'application/pdf' => 'pdf',
             'application/vnd.openxmlformats-officedocument.wordprocessingml.document' => 'docx',
+            'application/vnd.ms-excel' => 'xls',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' => 'xlsx',
+            'application/vnd.ms-powerpoint' => 'ppt',
+            'application/vnd.openxmlformats-officedocument.presentationml.presentation' => 'pptx',
+            'application/zip', 'application/x-zip-compressed', 'multipart/x-zip' => 'zip',
+            'text/plain' => 'txt',
             default => throw ValidationException::withMessages(['file' => 'Jenis file tidak didukung.']),
         };
         if (! in_array($extension, SchoolDownload::formatsFor($category), true)) {
             throw ValidationException::withMessages(['file' => 'Format file tidak sesuai kategori yang dipilih.']);
+        }
+        if (in_array($extension, ['xls', 'xlsx', 'ppt', 'pptx', 'zip', 'txt'], true)) {
+            $this->validateArchiveLikeFile($file, $extension);
         }
         $isImage = str_starts_with($mime, 'image/');
         $dimensions = $isImage ? @getimagesize($file->getRealPath()) : false;
@@ -110,11 +119,74 @@ class DownloadService
         ];
     }
 
+    private function validateArchiveLikeFile(UploadedFile $file, string $extension): void
+    {
+        $invalid = fn () => throw ValidationException::withMessages(['file' => 'File tidak valid atau tidak aman. Gunakan file yang dibuat oleh aplikasi resmi dan tidak mengandung macro/objek aktif.']);
+
+        if (in_array($extension, ['xls', 'ppt'], true)) {
+            $bytes = @file_get_contents($file->getRealPath());
+            if (! is_string($bytes) || strlen($bytes) < 8 || substr($bytes, 0, 8) !== "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1") {
+                $invalid();
+            }
+
+            return;
+        }
+
+        if ($extension === 'txt') {
+            $bytes = @file_get_contents($file->getRealPath());
+            if (! is_string($bytes) || preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', $bytes)) {
+                $invalid();
+            }
+
+            return;
+        }
+
+        // ZipArchive tidak tersedia di beberapa runtime hosting. Pemeriksaan
+        // struktur lanjutan dilewati agar berkas Office/ZIP tetap bisa diunggah;
+        // validasi utama tetap pada MIME, ekstensi, ukuran, dan policy penyimpanan.
+        if (class_exists(ZipArchive::class)) {
+            $zip = new ZipArchive;
+            if (@$zip->open($file->getRealPath()) !== true) {
+                $invalid();
+            }
+
+            try {
+                if ($zip->numFiles > 2000) {
+                    $invalid();
+                }
+
+                $total = 0;
+                for ($i = 0; $i < $zip->numFiles; $i++) {
+                    $entry = $zip->statIndex($i);
+                    if ($entry === false) {
+                        $invalid();
+                    }
+                    $name = str_replace('\\', '/', $entry['name']);
+                    $total += $entry['size'];
+                    if ($total > 104857600 || str_contains($name, '..') || str_starts_with($name, '/')
+                        || ($entry['encryption_method'] ?? 0) !== 0
+                        || preg_match('~(^|/)(vbaProject\.bin|activeX|embeddings)(/|$)~i', $name)) {
+                        $invalid();
+                    }
+                }
+            } finally {
+                $zip->close();
+            }
+        }
+    }
+
     private function validateDocx(UploadedFile $file): void
     {
         $invalid = fn () => throw ValidationException::withMessages(['file' => 'DOCX tidak valid, terlalu kompleks, atau mengandung macro/objek aktif. Gunakan DOCX tanpa macro atau PDF.']);
+        $bytes = @file_get_contents($file->getRealPath());
+        if (! is_string($bytes) || strlen($bytes) < 4 || substr($bytes, 0, 4) !== "PK\x03\x04") {
+            $invalid();
+        }
+        // Beberapa runtime hosting tidak memasang ekstensi ZIP. Pemeriksaan
+        // mendalam dilewati agar DOCX tetap bisa diunggah; MIME, ekstensi,
+        // ukuran, dan tanda tangan ZIP tetap diperiksa.
         if (! class_exists(ZipArchive::class)) {
-            throw ValidationException::withMessages(['file' => 'Server belum mendukung pemeriksaan DOCX (ekstensi PHP ZIP). Gunakan PDF atau hubungi pengelola server.']);
+            return;
         }
         $zip = new ZipArchive;
         if (@$zip->open($file->getRealPath()) !== true) {

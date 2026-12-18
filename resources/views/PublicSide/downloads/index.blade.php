@@ -1,13 +1,14 @@
 @extends('layouts.public-app')
 
 @section('title', 'Pusat Unduhan — SMK Amaliah 1 & 2')
-@section('description', 'Unduh logo sekolah, logo perusahaan mitra industri, dan contoh laporan PKL resmi SMK Amaliah 1 & 2 Ciawi-Bogor.')
+@section('description', 'Unduh logo sekolah, logo perusahaan mitra industri, contoh laporan PKL, dan berkas umum resmi SMK Amaliah 1 & 2 Ciawi-Bogor.')
 
 @php
     $totalDownloads = count($downloads);
     $countSchool = collect($downloads)->where('category_label', 'Logo Sekolah')->count();
     $countPartner = collect($downloads)->where('category_label', 'Logo Perusahaan')->count();
     $countPkl = collect($downloads)->where('category_label', 'Laporan PKL')->count();
+    $countFile = collect($downloads)->where('category_label', 'Berkas Umum')->count();
 @endphp
 
 @section('content')
@@ -91,7 +92,7 @@
                     Pusat Unduhan <span class="text-[#00875a]">Sekolah</span>
                 </h1>
                 <p class="mt-2.5 sm:mt-4 max-w-2xl text-white/90 text-sm sm:text-base lg:text-lg leading-relaxed">
-                    Temukan logo sekolah, logo perusahaan, dan contoh laporan PKL yang disediakan pengelola SMK Amaliah 1 &amp; 2. Semua berkas dapat diunduh tanpa login dalam kualitas asli.
+                    Temukan logo sekolah, logo perusahaan, contoh laporan PKL, dan berkas umum yang disediakan pengelola SMK Amaliah 1 &amp; 2. Semua berkas dapat diunduh tanpa login dalam kualitas asli.
                 </p>
             </div>
 
@@ -118,7 +119,7 @@
         {{-- ============================ STATISTIK (SESUAI GAMBAR 1) ============================ --}}
         <section class="bg-white border-b border-gray-100">
             <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-6">
                     <div class="group bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 text-center shadow-xs hover:border-[#00875a] hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                         <div class="mx-auto w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#e6f4ea] border border-[#00875a]/30 flex items-center justify-center shadow-xs group-hover:bg-[#00875a] group-hover:border-[#00875a] transition-colors duration-300">
                             <i class="fa-solid fa-folder-open text-[#00875a] group-hover:text-white transition-colors duration-300 text-base sm:text-lg"></i>
@@ -157,6 +158,16 @@
                             {{ $countPkl }}
                         </div>
                         <div class="mt-1 text-xs sm:text-sm font-semibold text-gray-700 leading-snug">Laporan PKL</div>
+                    </div>
+
+                    <div class="group bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 text-center shadow-xs hover:border-[#00875a] hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                        <div class="mx-auto w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#e6f4ea] border border-[#00875a]/30 flex items-center justify-center shadow-xs group-hover:bg-[#00875a] group-hover:border-[#00875a] transition-colors duration-300">
+                            <i class="fa-solid fa-folder text-[#00875a] group-hover:text-white transition-colors duration-300 text-base sm:text-lg"></i>
+                        </div>
+                        <div class="mt-2.5 sm:mt-3 text-2xl sm:text-3xl font-extrabold text-[#1c1c1d] tracking-tight">
+                            {{ $countFile }}
+                        </div>
+                        <div class="mt-1 text-xs sm:text-sm font-semibold text-gray-700 leading-snug">Berkas Umum</div>
                     </div>
                 </div>
             </div>
@@ -230,7 +241,7 @@
 
                 <section class="download-note" aria-labelledby="download-note-title">
                     <h2 id="download-note-title"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Panduan penggunaan</h2>
-                    <p>Setiap unduhan menggunakan file asli dari pengelola sekolah. Logo sekolah dan perusahaan tersedia sesuai versi yang diunggah. Contoh laporan PKL hanya menjadi panduan; sesuaikan isi dan formatnya dengan arahan sekolah atau pembimbing. Berkas PDF dan DOCX diunduh sebagai lampiran.</p>
+                    <p>Setiap unduhan menggunakan file asli dari pengelola sekolah. Logo sekolah dan perusahaan tersedia sesuai versi yang diunggah. Contoh laporan PKL hanya menjadi panduan; sesuaikan isi dan formatnya dengan arahan sekolah atau pembimbing. Berkas umum seperti PDF, DOCX, XLS, PPT, ZIP, dan TXT diunduh sebagai lampiran.</p>
                 </section>
             </div>
         </section>

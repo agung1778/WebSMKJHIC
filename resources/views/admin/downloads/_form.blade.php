@@ -30,10 +30,11 @@
             <x-admin-components::field name="description" label="Deskripsi" type="textarea" :rows="3" :value="$item?->description" placeholder="Jelaskan isi berkas, versi, atau petunjuk penggunaannya." />
             <x-admin-components::field name="sort_order" label="Urutan Tampil" type="number" :required="true" :min="0" :max="9999" :value="$item?->sort_order ?? 0" hint="Angka lebih kecil ditampilkan lebih dahulu." />
         </section>
-        <section class="form-section space-y-5" x-effect="$el.querySelector('input[type=file]').accept = category === 'pkl' ? '.pdf,.docx' : '.png,.jpg,.jpeg,.webp,.pdf'">
+        <section class="form-section space-y-5" x-effect="$el.querySelector('input[type=file]').accept = category === 'pkl' ? '.pdf,.docx' : (category === 'file' ? '.pdf,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.txt' : '.png,.jpg,.jpeg,.webp,.pdf')">
             <h2 class="form-section-title"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> File Asli</h2>
-            <p class="field-hint">Logo sekolah/perusahaan: PNG, JPG, WebP, atau PDF. Contoh laporan PKL: PDF atau DOCX tanpa macro. Maksimal 10 MB. File tidak dikompresi, diubah ukurannya, atau dikonversi.</p>
+            <p class="field-hint">Logo sekolah/perusahaan: PNG, JPG, WebP, atau PDF. Contoh laporan PKL: PDF atau DOCX tanpa macro. Berkas Umum: PDF, DOCX, XLS/XLSX, PPT/PPTX, ZIP, atau TXT. Maksimal 10 MB. File tidak dikompresi, diubah ukurannya, atau dikonversi.</p>
             <p class="field-hint" x-show="category === 'pkl'" x-cloak>Gunakan contoh laporan yang sudah diizinkan untuk dibagikan dan tidak memuat data pribadi siswa atau perusahaan.</p>
+            <p class="field-hint" x-show="category === 'file'" x-cloak>Gunakan berkas umum untuk panduan, formulir, atau dokumen lain yang tidak termasuk logo/laporan PKL. Hindari file dengan macro/objek aktif.</p>
             @if($item)
                 <div style="overflow-wrap:anywhere">
                     <strong>{{ $item->original_name }}</strong>
@@ -50,7 +51,7 @@
                     @endif
                 </div>
             @endif
-            <x-admin-components::dropzone name="file" :label="$item ? 'Ganti File' : 'Pilih File'" accept=".png,.jpg,.jpeg,.webp,.pdf,.docx" :required="!$item"
+            <x-admin-components::dropzone name="file" :label="$item ? 'Ganti File' : 'Pilih File'" accept=".png,.jpg,.jpeg,.webp,.pdf,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.txt" :required="!$item"
                 :hint="$item ? 'Kosongkan jika tidak mengganti file. File lama dihapus setelah file pengganti berhasil disimpan.' : 'Pengunjung akan mendapatkan file asli yang Anda unggah.'" />
         </section>
     </div>
@@ -63,16 +64,20 @@
         </label>
         @error('is_active')<p class="field-error">{{ $message }}</p>@enderror
         <p class="field-hint">Berkas yang disembunyikan tidak dapat dilihat atau diunduh oleh pengunjung. Admin tetap dapat mengunduhnya.</p>
-        <div x-show="category !== 'pkl'">
-        <input type="hidden" name="dark_preview" value="0">
-        <label class="flex items-start gap-3" for="logo-dark-preview">
-            <input type="checkbox" id="logo-dark-preview" name="dark_preview" value="1" @checked((bool) old('dark_preview', $item?->dark_preview ?? false))>
-            <span>Gunakan latar pratinjau gelap</span>
-        </label>
-        @error('dark_preview')<p class="field-error">{{ $message }}</p>@enderror
-        <p class="field-hint">Gunakan untuk logo putih atau transparan. Ini hanya mengubah latar tampilan, bukan isi file asli.</p>
+        @if($item?->category === 'logo' || $item?->category === 'company_logo' || old('category') === 'logo' || old('category') === 'company_logo')
+        <div x-show="category === 'logo' || category === 'company_logo'">
+            <input type="hidden" name="dark_preview" value="0">
+            <label class="flex items-start gap-3" for="logo-dark-preview">
+                <input type="checkbox" id="logo-dark-preview" name="dark_preview" value="1" @checked((bool) old('dark_preview', $item?->dark_preview ?? false))>
+                <span>Gunakan latar pratinjau gelap</span>
+            </label>
+            @error('dark_preview')<p class="field-error">{{ $message }}</p>@enderror
+            <p class="field-hint">Gunakan untuk logo putih atau transparan. Ini hanya mengubah latar tampilan, bukan isi file asli.</p>
         </div>
-        <p class="field-hint">PDF dan DOCX ditampilkan dengan ikon dokumen dan diunduh sebagai lampiran, bukan dijalankan di browser.</p>
+        @else
+            <input type="hidden" name="dark_preview" value="0">
+        @endif
+        <p class="field-hint">Dokumen ditampilkan dengan ikon dan diunduh sebagai lampiran, bukan dijalankan di browser.</p>
     </section>
 </div>
 <div class="form-actions mt-6">

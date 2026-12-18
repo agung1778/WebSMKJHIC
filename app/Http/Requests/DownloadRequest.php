@@ -28,10 +28,6 @@ class DownloadRequest extends FormRequest
 
     public function rules(): array
     {
-        $fileTypes = $this->input('category') === 'pkl'
-            ? ['mimetypes:application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/zip,application/x-zip-compressed', 'extensions:pdf,docx']
-            : ['mimes:png,jpg,jpeg,webp,pdf', 'extensions:png,jpg,jpeg,webp,pdf'];
-
         return [
             'category' => ['required', 'string', Rule::in(array_keys(SchoolDownload::categories()))],
             'major_id' => ['nullable', 'integer', Rule::exists('majors', 'id')],
@@ -39,7 +35,7 @@ class DownloadRequest extends FormRequest
             'description' => ['nullable', 'string', 'max:1000'],
             'file' => [
                 $this->isMethod('POST') ? 'required' : 'nullable',
-                'file', ...$fileTypes, 'max:10240',
+                'file', 'max:10240',
             ],
             'is_active' => ['required', 'boolean'],
             'dark_preview' => ['required', 'boolean'],
@@ -74,7 +70,7 @@ class DownloadRequest extends FormRequest
     {
         return [
             'file.required' => 'Pilih file yang akan diunggah.',
-            'file.mimes' => 'Logo harus berupa PNG, JPG, WebP, atau PDF. SVG dan file aplikasi tidak diizinkan.',
+            'file.mimes' => 'Format tidak diizinkan untuk kategori ini. Logo: PNG/JPG/WebP/PDF; Berkas Umum: PDF, DOCX, XLS/XLSX, PPT/PPTX, ZIP, atau TXT.',
             'file.mimetypes' => 'Contoh laporan PKL harus berupa PDF atau DOCX yang valid.',
             'file.extensions' => 'Ekstensi file tidak sesuai kategori yang dipilih.',
             'file.max' => 'Ukuran file maksimal 10 MB.',

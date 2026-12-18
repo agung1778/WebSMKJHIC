@@ -15,6 +15,8 @@ class HomeDownloadsTest extends TestCase
             ->assertSee(route('public.downloads.index', ['kategori' => 'logo']), false)
             ->assertSee(route('public.downloads.index', ['kategori' => 'company_logo']), false)
             ->assertSee(route('public.downloads.index', ['kategori' => 'pkl']), false)
+            ->assertSee(route('public.downloads.index', ['kategori' => 'file']), false)
+            ->assertSee('Berkas Umum')
             ->assertSee('aria-labelledby="home-downloads-title"', false);
     }
 

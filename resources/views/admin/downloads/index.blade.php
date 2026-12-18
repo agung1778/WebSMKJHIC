@@ -4,7 +4,7 @@
 @section('content')
     <div class="space-y-6 fade-up">
         <x-admin-components::page-header icon="fa-solid fa-download" kicker="Website" title="Pusat Unduhan"
-            subtitle="Kelola logo sekolah, logo perusahaan, dan berkas contoh laporan PKL siswa.">
+            subtitle="Kelola logo sekolah, logo perusahaan, contoh laporan PKL siswa, dan berkas umum.">
             <x-slot:actions>
                 <a href="{{ route('public.downloads.index') }}" target="_blank" rel="noopener" class="app-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Halaman Publik</a>
                 <a href="{{ route('admin.downloads.create') }}" class="app-btn app-btn-primary"><i class="fa-solid fa-plus"></i> Tambah Berkas</a>
@@ -67,7 +67,7 @@
                         </td>
                         <td data-label="Kategori">
                             <div>
-                                <span class="badge {{ $logo->category === 'pkl' ? 'badge-amber' : ($logo->category === 'company_logo' ? 'badge-teal' : 'badge-brand') }}">
+                                <span class="badge {{ $logo->category === 'pkl' ? 'badge-amber' : ($logo->category === 'company_logo' ? 'badge-teal' : ($logo->category === 'file' ? 'badge-archived' : 'badge-brand')) }}">
                                     {{ $logo->category_label }}
                                 </span>
                                 @if($logo->major_label)
@@ -108,7 +108,7 @@
                 @empty
                     <tr data-row data-empty><td colspan="5">
                         <x-admin-components::empty-state icon="fa-solid fa-folder-open" title="Belum ada berkas"
-                            :description="$majorFilter !== null ? 'Belum ada laporan PKL untuk jurusan yang dipilih. Pilih filter lain atau tambahkan berkas.' : 'Tambahkan logo sekolah, logo perusahaan, atau contoh laporan PKL.'"
+                            :description="$majorFilter !== null ? 'Belum ada laporan PKL untuk jurusan yang dipilih. Pilih filter lain atau tambahkan berkas.' : 'Tambahkan logo sekolah, logo perusahaan, contoh laporan PKL, atau berkas umum.'"
                             action-label="Tambah Berkas" :action-url="route('admin.downloads.create')" />
                     </td></tr>
                 @endforelse

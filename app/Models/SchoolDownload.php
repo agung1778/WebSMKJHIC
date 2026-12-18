@@ -32,6 +32,7 @@ class SchoolDownload extends Model
             'logo' => 'Logo Sekolah',
             'company_logo' => 'Logo Perusahaan',
             'pkl' => 'Contoh Laporan PKL',
+            'file' => 'Berkas Umum',
         ];
     }
 
@@ -45,13 +46,21 @@ class SchoolDownload extends Model
         return match ($category) {
             'logo', 'company_logo' => ['png', 'jpg', 'jpeg', 'webp', 'pdf'],
             'pkl' => ['pdf', 'docx'],
+            'file' => ['pdf', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'txt'],
             default => [],
         };
     }
 
     public function getDocumentIconAttribute(): string
     {
-        return $this->extension === 'docx' ? 'fa-file-word' : 'fa-file-pdf';
+        return match ($this->extension) {
+            'docx' => 'fa-file-word',
+            'xls', 'xlsx' => 'fa-file-excel',
+            'ppt', 'pptx' => 'fa-file-powerpoint',
+            'zip' => 'fa-file-zipper',
+            'txt' => 'fa-file-lines',
+            default => 'fa-file-pdf',
+        };
     }
 
     public function uploadedBy(): BelongsTo

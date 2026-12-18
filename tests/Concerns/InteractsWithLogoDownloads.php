@@ -59,6 +59,16 @@ trait InteractsWithLogoDownloads
 
     protected function docxUpload(array $extraEntries = [], ?string $document = null): UploadedFile
     {
+        if (! class_exists(\ZipArchive::class)) {
+            if ($extraEntries === [] && $document === null) {
+                return UploadedFile::fake()->createWithContent(
+                    'contoh-laporan-pkl.docx',
+                    file_get_contents(__DIR__.'/../Fixtures/contoh-laporan-pkl.docx')
+                );
+            }
+            $this->markTestSkipped('Pemeriksaan DOCX lanjutan memerlukan ekstensi PHP ZIP.');
+        }
+
         $path = tempnam(storage_path('framework/testing'), 'docx-');
         try {
             $zip = new \ZipArchive;

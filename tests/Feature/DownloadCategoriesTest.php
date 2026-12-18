@@ -82,6 +82,35 @@ class DownloadCategoriesTest extends TestCase
         $this->assertSame(1, SchoolDownload::count());
     }
 
+    public function test_admin_uploads_general_pdf_and_txt_files(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+
+        foreach ([
+            ['panduan-umum.pdf', "%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n", 'pdf'],
+            ['catatan-umum.txt', "Catatan umum sekolah.\n", 'txt'],
+        ] as [$name, $contents, $extension]) {
+            $path = tempnam(sys_get_temp_dir(), 'general-download-');
+            file_put_contents($path, $contents);
+            try {
+                $file = new UploadedFile($path, $name, null, null, true);
+                $this->post(route('admin.downloads.store'), $this->logoAttributes([
+                    'category' => 'file', 'name' => 'Berkas '.$name, 'file' => $file,
+                ]))->assertRedirect(route('admin.downloads.index'))->assertSessionHasNoErrors();
+            } finally {
+                if (is_file($path)) {
+                    unlink($path);
+                }
+            }
+            $this->assertDatabaseHas('logo_downloads', [
+                'category' => 'file', 'extension' => $extension, 'original_name' => $name,
+            ]);
+        }
+
+        $this->get('/unduhan?kategori=file')->assertOk()
+            ->assertSee('Berkas Umum')->assertSee('Berkas panduan-umum.pdf')->assertSee('Berkas catatan-umum.txt');
+    }
+
     public function test_disguised_macro_oversized_xml_and_invalid_docx_are_rejected(): void
     {
         $this->actingAs(User::factory()->create(['role' => 'admin']));
